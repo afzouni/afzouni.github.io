@@ -23,7 +23,7 @@ Dates are not refreshed merely because the site is rebuilt. An optional `updated
 - GitHub Pages should use **GitHub Actions** as its publishing source. The older branch deployment was still observed in earlier runs; deleting theme files does not change that repository setting. Avoid parallel source/artifact deployments.
 - The owner subsequently confirmed Google Search Console setup was complete. Submit `https://afzouni.ir/sitemap.xml`, and inspect the homepage plus representative writings. Search Console, real-user Core Web Vitals, and actual Google-selected canonicals were not accessible in this session. Local schema checks are not Google's Rich Results Test.
 - These are the author’s republications of writings also available on Virgool/Shargh. They retain a self-canonical and a clear original-source link. Google may still choose another version in a duplicate cluster; no blanket external canonical or noindex was applied to the author’s archive.
-- Eight presentation pages now have their original PDFs; only the Spark “Building for millions” talk lacks its PDF, and detailed notes remain limited. Attach the original PDFs and authentic summaries when available; no filler text was added to make those pages appear substantive.
+- All nine presentation pages now have their PDFs with corrected document Info and XMP metadata; detailed notes remain limited. Attach the original PDFs and authentic summaries when available; no filler text was added to make those pages appear substantive.
 - Historical technical articles keep their original publication dates. Their technical instructions were not recertified against current software versions in this SEO task.
 
 ## Maintaining metadata

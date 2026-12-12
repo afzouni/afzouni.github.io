@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "online-gold-regulation",
+    "title": "زورآوری؛ داستان رگولاتوری طلای آنلاین",
+    "author": "سید مصطفی افزونی",
+    "year": 1405,
+    "pages": 58,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "financial-democratization",
+    "title": "نقش طلای آنلاین در دموکراتیزه‌کردن دارایی",
+    "author": "سید مصطفی افزونی",
+    "year": 1404,
+    "pages": 22,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "resilience-in-uncertainty",
+    "title": "پایداری در ناپایداری؛ روایت و درس‌هایی از جنگ ۱۲ روزه",
+    "author": "سید مصطفی افزونی",
+    "year": 1404,
+    "pages": 36,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "cpanel-to-kubernetes",
+    "title": "تجربهٔ مهاجرت زیرساخت از cPanel تا Kubernetes",
+    "author": "سید مصطفی افزونی",
+    "year": 1404,
+    "pages": 90,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "building-for-millions",
+    "title": "چگونه محصولی برای ۲.۵ میلیون کاربر ساختیم؟",
+    "author": "سید مصطفی افزونی",
+    "year": 1403,
+    "pages": 54,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "devops-in-a-traditional-business",
+    "title": "تجربهٔ پیاده‌سازی DevOps در یک کسب‌وکار سنتی",
+    "author": "سید مصطفی افزونی",
+    "year": 1402,
+    "pages": 39,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "code-deploy-and-action",
+    "title": "کد، دپلوی… و حرکت؛ یک نگاه کوتاه به DevOps",
+    "author": "سید مصطفی افزونی",
+    "year": 1402,
+    "pages": 105,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "devops-roadmap",
+    "title": "دواپس و نقشهٔ راه",
+    "author": "سید مصطفی افزونی",
+    "year": 1401,
+    "pages": 34,
+    "pageContentUnchanged": true
+  },
+  {
+    "slug": "docker-containers-kubernetes",
+    "title": "داکر، کانتینر و کوبرنتیز",
+    "author": "سید مصطفی افزونی",
+    "year": 1401,
+    "pages": 85,
+    "pageContentUnchanged": true
+  }
+]

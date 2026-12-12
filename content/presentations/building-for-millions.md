@@ -10,5 +10,6 @@ status: published
 order: 50
 description: ارائهٔ «چگونه محصولی برای ۲.۵ میلیون کاربر ساختیم؟» از سید مصطفی افزونی
   در اسپارک، دانشگاه صنعتی شریف.
+pdf: /files/building-for-millions.pdf
 ---
 

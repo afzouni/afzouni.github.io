@@ -244,7 +244,8 @@ def build():
             pdf_viewer = ''
             source_footer = ''
             if item.get('pdf'):
-                pdf_url = quote(item['pdf'], safe='/')
+                pdf_version = sha256((OUT/item['pdf'].lstrip('/')).read_bytes()).hexdigest()[:12]
+                pdf_url = quote(item['pdf'], safe='/')+'?v='+pdf_version
                 resource_links.append(f'<a href="{pdf_url}" type="application/pdf" target="_blank" rel="noopener">مشاهدهٔ PDF</a>')
                 resource_links.append(f'<a href="{pdf_url}" type="application/pdf" download>دانلود PDF</a>')
                 pdf_viewer = f'<div class="pdf-viewer"><iframe src="{pdf_url}#view=FitH" title="{e("نمایش PDF: "+item["title"], quote=True)}" loading="lazy"></iframe></div>'
@@ -278,7 +279,7 @@ def build():
             if item.get('updated'):
                 schema['dateModified'] = item['updated']
             if item.get('pdf'):
-                schema['encoding'] = {'@type':'MediaObject','contentUrl':BASE+quote(item['pdf'], safe='/'),'encodingFormat':'application/pdf'}
+                schema['encoding'] = {'@type':'MediaObject','contentUrl':BASE+pdf_url,'encodingFormat':'application/pdf'}
             page_schema = {'@context':'https://schema.org','@type':'WebPage','@id':BASE+path+'#page','url':BASE+path,'name':item['title'],'inLanguage':'fa','isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+path+'#article'}}
             html = shell(item['title']+' | '+data['name'], item['description'], path, body, [person,schema,page_schema,breadcrumbs(BASE,'/'+kind+'/',heading,item['title'],path)], '../../', image=images[0] if images else None)
             if item.get('date') and kind == 'writings':

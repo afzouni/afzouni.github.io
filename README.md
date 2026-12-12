@@ -133,3 +133,14 @@ For the apex domain, an ANAME/ALIAS pointing to `afzouni.github.io` or the GitHu
 ## SEO
 
 The build generates unique page descriptions, author/article/site structured data, breadcrumb data, social cards, and an image sitemap. It validates metadata and internal links before publication. Images retain their originals with explicit dimensions and progressive loading. See [the SEO audit and account-level follow-up](docs/seo.md).
+
+## PDF document properties
+
+PDF document Info and XMP should agree with the presentation Markdown. The optional maintenance helper updates titles, author, source, document URL, and an explicit Solar Hijri year, while verifying that slide content streams are unchanged. It removes unknown old creation dates rather than inventing event days. The PDF metadata modification timestamp records the actual maintenance operation. Correct original authoring-software information is retained.
+
+```sh
+.venv/bin/python -m pip install -r requirements-maintenance.txt
+.venv/bin/python scripts/update_pdf_metadata.py
+```
+
+Commit the updated PDFs along with the Markdown. This helper is not required for the ordinary site build. PDF links include a content version so browsers fetch the replacement after its metadata changes.

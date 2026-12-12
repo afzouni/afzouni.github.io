@@ -136,7 +136,7 @@ class PublishingTests(unittest.TestCase):
             self.assertIn('slides.pdf',html)
             self.assertIn('application/pdf',html)
             self.assertIn('<iframe ', html)
-            self.assertIn('src="/files/slides.pdf#view=FitH"', html)
+            self.assertRegex(html, r'src="/files/slides\.pdf\?v=[a-f0-9]{12}#view=FitH"')
             self.assertIn(' download>', html)
             article_html = (self.root/'dist/writings/article/index.html').read_text()
             self.assertGreater(article_html.index('class="article-source"'), article_html.index('متن منتشرشده.'))
