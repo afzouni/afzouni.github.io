@@ -239,6 +239,13 @@ def build():
                 schema['encoding'] = {'@type':'MediaObject','contentUrl':BASE+quote(item['pdf'], safe='/'),'encodingFormat':'application/pdf'}
             (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, body, [person,schema], '../../'))
             urls.append(path)
+            for alias in item.get('aliases', []):
+                old_dest = OUT/kind/alias
+                old_dest.mkdir(parents=True)
+                redirect_body = f'<main id="content" class="article"><h1>{text(item["title"])}</h1><p><a href="{path}">ادامه به یادداشت</a></p></main>'
+                redirect_html = shell(item['title'], item['description'], path, redirect_body, person, '../../')
+                redirect_html = redirect_html.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={path}">')
+                (old_dest/'index.html').write_text(redirect_html)
     (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in urls)+'</urlset>\n')
     (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
     (OUT/'404.html').write_text(shell('صفحه پیدا نشد | سید مصطفی افزونی','صفحهٔ موردنظر پیدا نشد.','/404.html','<main id="content"><h1>صفحه پیدا نشد.</h1><p>ممکن است نشانی تغییر کرده باشد.</p><a href="/">بازگشت به صفحهٔ اصلی</a></main>',person, '/').replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n  <meta name="theme-color"'))

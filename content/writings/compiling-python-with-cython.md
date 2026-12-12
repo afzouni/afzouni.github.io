@@ -9,9 +9,11 @@ status: published
 order: 130
 originalUrl: https://virgool.ir/coderlife/%DA%A9%D8%A7%D9%85%D9%BE%D8%A7%DB%8C%D9%84-%D9%88-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA-%D8%A7%D8%B2-%D9%BE%D8%A7%DB%8C%D8%AA%D9%88%D9%86-cython-tvq9jc2je2ib
 linkLabel: نسخهٔ اصلی در ویرگول
+aliases:
+- tvq9jc2je2ib
 ---
 
-![کامپایل و حفاظت از پایتون](/files/tvq9jc2je2ib-c868678dc8.jpeg)
+![کامپایل و حفاظت از پایتون](/files/compiling-python-with-cython-c868678dc8.jpeg)
 
 *کامپایل و حفاظت از پایتون*
 
@@ -70,13 +72,13 @@ setup(
 python3 compile.py build_ext --inplace
 ```
 
-![کامپایل سورس‌کد پایتون](/files/tvq9jc2je2ib-922281e228.png)
+![کامپایل سورس‌کد پایتون](/files/compiling-python-with-cython-922281e228.png)
 
 *کامپایل سورس‌کد پایتون*
 
 پس از اجرای این دستور، فایل‌های زیر ساخته خواهند شد:
 
-![فایل‌های ساخته‌شده ](/files/tvq9jc2je2ib-27f97f9d6d.png)
+![فایل‌های ساخته‌شده ](/files/compiling-python-with-cython-27f97f9d6d.png)
 
 *فایل‌های ساخته‌شده*
 

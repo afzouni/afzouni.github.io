@@ -56,6 +56,11 @@ class PublishingTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 read_markdown(path)
 
+    def test_aliases_cannot_overwrite_published_routes(self):
+        self.item('presentations', 'talk', aliases=['talk'])
+        with self.assertRaisesRegex(ValueError, 'conflicting alias'):
+            load_content(self.root)
+
     def test_existing_content_migrated_without_loss(self):
         data = load_content(ROOT)
         self.assertEqual([len(data[k]) for k in ['writings','presentations','conversations']], [13,7,1])
@@ -108,7 +113,7 @@ class PublishingTests(unittest.TestCase):
 
     def test_full_build_has_pdf_page_and_excludes_drafts(self):
         shutil.copytree(ROOT/'assets',self.root/'assets')
-        article = self.item('writings','article',kind='local',originalUrl='https://virgool.ir/@afzouni/original')
+        article = self.item('writings','article',kind='local',originalUrl='https://virgool.ir/@afzouni/original',aliases=['old-article'])
         self.body(article, '## عنوان\n\nمتن منتشرشده.')
         talk = self.item('presentations','talk',pdf='/files/slides.pdf')
         # Header-only binary fixture tests asset routing, not PDF rendering.
@@ -126,6 +131,10 @@ class PublishingTests(unittest.TestCase):
             article_html = (self.root/'dist/writings/article/index.html').read_text()
             self.assertGreater(article_html.index('class="article-source"'), article_html.index('متن منتشرشده.'))
             self.assertIn('https://virgool.ir/@afzouni/original', article_html)
+            redirect = (self.root/'dist/writings/old-article/index.html').read_text()
+            self.assertIn('http-equiv="refresh"', redirect)
+            self.assertIn('url=/writings/article/', redirect)
+            self.assertNotIn('/writings/old-article/', (self.root/'dist/sitemap.xml').read_text())
             self.assertTrue((self.root/'dist/files/slides.pdf').exists())
             self.assertFalse((self.root/'dist/writings/secret').exists())
             self.assertFalse((self.root/'dist/files/secret.pdf').exists())

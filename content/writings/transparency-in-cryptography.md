@@ -9,9 +9,11 @@ status: published
 order: 90
 originalUrl: https://virgool.ir/@afzouni/%D8%B4%D9%81%D8%A7%D9%81%DB%8C%D8%AA-%D8%AF%D8%B1-%D8%B1%D9%85%D8%B2%D9%86%DA%AF%D8%A7%D8%B1%DB%8C-%DB%8C%DA%A9-%D8%A7%D8%B5%D9%84-%D8%A7%D8%B3%D8%A7%D8%B3%DB%8C-dotpsb9yfhei
 linkLabel: نسخهٔ اصلی در ویرگول
+aliases:
+- dotpsb9yfhei
 ---
 
-![](/files/dotpsb9yfhei-044abd3ead.png)
+![](/files/transparency-in-cryptography-044abd3ead.png)
 
 #### در ابتدا یک تعریف کلی از رمزنگاری (Cryptography) ارائه می‌شود:
 
@@ -61,7 +63,7 @@ linkLabel: نسخهٔ اصلی در ویرگول
 
 امروزه طبق همین اصل اساسی آقای کرکهوف، هیچ چیز پنهانی در الگوریتم‌ها وجود ندارد، مثلا RSA یا AES بصورت عمومی منتشرشده و در دسترس همگان است.
 
-![](/files/dotpsb9yfhei-e12761c0db.jpeg)
+![](/files/transparency-in-cryptography-e12761c0db.jpeg)
 
 ### دو مثال واقعی
 
@@ -77,6 +79,6 @@ linkLabel: نسخهٔ اصلی در ویرگول
 
 *پی‌نوشت: فیلم زیبای [The Imitation Game](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FThe_Imitation_Game&si=dotpsb9yfhei&st=post&k=jtYPh77zpBzs7VeYIoL3vAup7ovGSBXX1KKQJtj5Xu8%3D) داستان شکستن انیگما را به تصویر کشیده است.*
 
-![ماشین انیگما](/files/dotpsb9yfhei-430ac6ffa4.jpeg)
+![ماشین انیگما](/files/transparency-in-cryptography-430ac6ffa4.jpeg)
 
 *ماشین انیگما*

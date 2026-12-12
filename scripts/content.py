@@ -124,6 +124,15 @@ def collection(root, name, topics):
         if item['_local'] and not item.get('description'):
             item['description'] = item['title']
         result.append(item)
+    routes = {item['slug'] for item in result}
+    for item in result:
+        aliases = item.get('aliases', [])
+        if not isinstance(aliases, list):
+            raise ValueError(f"{item['_source']}: aliases must be a list of old slugs")
+        for alias in aliases:
+            if not isinstance(alias, str) or not SLUG.fullmatch(alias) or alias in routes:
+                raise ValueError(f"{item['_source']}: invalid or conflicting alias {alias!r}")
+            routes.add(alias)
     return sorted(result, key=lambda item: (item.get('order', 1000), item['slug']))
 
 

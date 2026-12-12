@@ -9,6 +9,8 @@ status: published
 order: 40
 originalUrl: https://virgool.ir/@afzouni/%D8%B9%D9%88%D8%B6-%DA%A9%D8%B1%D8%AF%D9%86-%D9%BE%D8%B3-%D8%B2%D9%85%DB%8C%D9%86%D9%87-%DB%8C-%DA%AF%D8%B1%D8%A7%D8%A8grub-%D9%84%DB%8C%D9%86%D9%88%DA%A9%D8%B3-qbaitonswmeq
 linkLabel: نسخهٔ اصلی در ویرگول
+aliases:
+- qbaitonswmeq
 ---
 
 این مقاله در مورد آموزش تعویض عکس GRUB لینوکس است. همون صفحه‌ی اولی که برای انتخاب سیستم‌عامل و بوت هست :)
@@ -21,7 +23,7 @@ linkLabel: نسخهٔ اصلی در ویرگول
 
 یک تصویر دلخواه ترجیحا با فرمت PNG انتخاب کنید. توصیه می‌کنم **نسبت** سایز تصویر با تصویر مانیتور یکی باشد. مثلا من یک تصویر با نسبت 16:9 و با لوگوی ویرگول ساختم.
 
-![تصویر PNG با نسبت 16:9](/files/qbaitonswmeq-b2140ef083.png)
+![تصویر PNG با نسبت 16:9](/files/changing-the-grub-background-b2140ef083.png)
 
 *تصویر PNG با نسبت 16:9*
 

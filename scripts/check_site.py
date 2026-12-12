@@ -18,9 +18,12 @@ class Page(HTMLParser):
         self.json_script = False
         self.json_text = ''
         self.canonical = None
+        self.redirect = False
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == 'meta' and values.get('http-equiv') == 'refresh':
+            self.redirect = True
         if 'id' in values:
             self.ids.append(values['id'])
         if tag in ['h1','h2','h3','h4','h5','h6']:
@@ -82,7 +85,7 @@ def check_site(root):
                 raise ValueError(f'{css}: missing stylesheet asset {link}')
     sitemap = ET.parse(root/'sitemap.xml')
     locations = [entry.text for entry in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-    canonical = [page.canonical for path,page in parsed.items() if path.name != '404.html']
+    canonical = [page.canonical for path,page in parsed.items() if path.name != '404.html' and not page.redirect]
     if set(locations) != set(canonical) or len(locations) != len(set(locations)):
         raise ValueError('sitemap.xml does not match published pages')
     if list(root.rglob('*.md')) or list(root.rglob('meta.json')) or list(root.rglob('settings.json')):

@@ -9,15 +9,17 @@ status: published
 order: 110
 originalUrl: https://virgool.ir/@afzouni/%DA%A9%D8%A7%D9%86%D8%AA%DB%8C%D9%86%D8%B1-container-%D8%AF%D8%B1-%D9%84%DB%8C%D9%86%D9%88%DA%A9%D8%B3-%D8%A8%D9%87-%D8%A8%DB%8C%D8%A7%D9%86-%D8%B3%D8%A7%D8%AF%D9%87-o7rvxgua47bx
 linkLabel: نسخهٔ اصلی در ویرگول
+aliases:
+- o7rvxgua47bx
 ---
 
-![کانتینر (Container) در لینوکس به بیان ساده](/files/o7rvxgua47bx-669e7dbf5b.jpeg)
+![کانتینر (Container) در لینوکس به بیان ساده](/files/linux-containers-explained-669e7dbf5b.jpeg)
 
 *کانتینر (Container) در لینوکس به بیان ساده*
 
 فرض کنید می‌خواهیم پکیج و سرویس‌های مختلفی را روی یک سیستم‌عامل نصب کنیم که به آن‌ها اختصارا app می‌گوییم. طبیعی است که هر App کتابخانه‌ها و نیازمندی‌های متفاوتی دارد که به آن‌ها dependency گفته می‌شود. ممکن است app هایی داشته باشیم که به dependency با نام یکسان اما ورژن‌های متفاوت نیازمند باشند. همچنین این dependency ها ممکن است خودشان نیز dependency داشته باشند. این مورد در شکل زیر نشان داده شده است.
 
-![وضعیت Dependency ها (البته شکل برای معماری میکروسرویس است)](/files/o7rvxgua47bx-da3e1f8542.png)
+![وضعیت Dependency ها (البته شکل برای معماری میکروسرویس است)](/files/linux-containers-explained-da3e1f8542.png)
 
 *وضعیت Dependency ها (البته شکل برای معماری میکروسرویس است)*
 
@@ -64,7 +66,7 @@ The following packages have unmet dependencies...
 
 شکل زیر تفاوت کانتینر و VM را بخوبی نشان می‌دهد:
 
-![تفاوت کانتینر و ماشین مجازی (VM)](/files/o7rvxgua47bx-610b53c659.png)
+![تفاوت کانتینر و ماشین مجازی (VM)](/files/linux-containers-explained-610b53c659.png)
 
 *تفاوت کانتینر و ماشین مجازی (VM)*
 
@@ -76,7 +78,7 @@ uname -srvm
 
 نتیجه:
 
-![کانتینر از کرنل هاست اصلی استفاده می‌کند](/files/o7rvxgua47bx-6129967350.png)
+![کانتینر از کرنل هاست اصلی استفاده می‌کند](/files/linux-containers-explained-6129967350.png)
 
 *کانتینر از کرنل هاست اصلی استفاده می‌کند*
 
@@ -88,7 +90,7 @@ uname -srvm
 
 کانتینر در باربری (از جمله باربری دریایی) تحولی را بوجود آورد. یعنی تولیدکننده بار خود را در یک ساختار مشخص (کانتینر) ریخته و ارسال می‌کند. داخل کانتینر هرچیزی می‌تواند باشد: عروسک، تلفن همراه، لپ‌تاپ، کفش و ... که ساختار و نحوه ارسال آن کاملا مستقل از جنس ارسالی است.
 
-![](/files/o7rvxgua47bx-90631c747e.png)
+![](/files/linux-containers-explained-90631c747e.png)
 
 ### کانتینر چگونه کار می‌کند؟
 

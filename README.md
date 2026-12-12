@@ -79,6 +79,7 @@ Images and other supported attachments can also live in `public/files/`, referen
 | `date` | Optional Gregorian date, `YYYY-MM-DD`. Quote dates for clarity. |
 | `year` | Optional integer Jalali year. Use this when only the year is known. |
 | `description` | Optional search description; defaults to the title on local pages. |
+| `aliases` | Optional list of previous filename slugs. Generates noindex redirects to the current page; old routes stay out of the sitemap. |
 | `order` | Optional integer; lower values come first, then filename. Default: `1000`. |
 | `pdf` | Optional local PDF path under `/files/`. |
 | `url`, `originalUrl`, `recordingUrl` | Optional HTTPS source or recording links. |

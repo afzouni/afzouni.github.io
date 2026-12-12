@@ -9,9 +9,11 @@ status: published
 order: 30
 originalUrl: https://virgool.ir/@afzouni/%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%DA%98%DB%8C-3-2-1-%D8%A8%D8%B1%D8%A7%DB%8C-backup%D8%A8%DA%A9-%D8%A2%D9%BE-lwc1ohdumzdh
 linkLabel: نسخهٔ اصلی در ویرگول
+aliases:
+- lwc1ohdumzdh
 ---
 
-![unsplash.com/photos/M5tzZtFCOfs](/files/lwc1ohdumzdh-1a0a81333b.jpg)
+![unsplash.com/photos/M5tzZtFCOfs](/files/the-3-2-1-backup-strategy-1a0a81333b.jpg)
 
 *unsplash.com/photos/M5tzZtFCOfs*
 
@@ -47,7 +49,7 @@ linkLabel: نسخهٔ اصلی در ویرگول
 
 پس حتما یک/۱ نسخه از دیتا باید خارج از محل بقیه‌ی بک‌آپ‌ها نگهداری شود.
 
-![unsplash.com/photos/Rdsc2L517iQ](/files/lwc1ohdumzdh-aaec399492.jpg)
+![unsplash.com/photos/Rdsc2L517iQ](/files/the-3-2-1-backup-strategy-aaec399492.jpg)
 
 *unsplash.com/photos/Rdsc2L517iQ*
 

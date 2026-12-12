@@ -9,9 +9,11 @@ status: published
 order: 120
 originalUrl: https://virgool.ir/@afzouni/%D8%B3%D8%B1%D9%88%DB%8C%D8%B3-%D9%BE%D8%A7%DB%8C%D8%AA%D9%88%D9%86-flask-%D8%AF%D8%B1-%D9%85%D8%AD%DB%8C%D8%B7-%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA%DB%8C-production-shpet47t3nfg
 linkLabel: نسخهٔ اصلی در ویرگول
+aliases:
+- shpet47t3nfg
 ---
 
-![پیاده‌سازی سرویس پایتون Flask در عملیات؛ Production](/files/shpet47t3nfg-e5c682c02d.png)
+![پیاده‌سازی سرویس پایتون Flask در عملیات؛ Production](/files/deploying-flask-in-production-e5c682c02d.png)
 
 *پیاده‌سازی سرویس پایتون Flask در عملیات؛ Production*
 
@@ -33,7 +35,7 @@ linkLabel: نسخهٔ اصلی در ویرگول
 
 معماری پیشنهادی برای یک وب‌سرویس‌ اینگونه است:
 
-![معماری پیشنهادی](/files/shpet47t3nfg-cd9529dda2.png)
+![معماری پیشنهادی](/files/deploying-flask-in-production-cd9529dda2.png)
 
 *معماری پیشنهادی*
 
@@ -86,7 +88,7 @@ if __name__ == &quot__main__&quot:
 
 این کد ساده زمانی که اجرا شود، روی پورت ۵۰۰۰ (پیش‌فرض) یک وب‌سرور را راه‌اندازی می‌کند:
 
-![وب‌سرور داخلی Flask](/files/shpet47t3nfg-116911d217.png)
+![وب‌سرور داخلی Flask](/files/deploying-flask-in-production-116911d217.png)
 
 *وب‌سرور داخلی Flask*
 
@@ -96,7 +98,7 @@ if __name__ == &quot__main__&quot:
 
 اگر در مرورگر آدرس را وارد کنیم طبیعتا نتیجه زیر مشاهده می‌شود:
 
-![ریسپانس وب‌سرور ](/files/shpet47t3nfg-6f7f858a4f.png)
+![ریسپانس وب‌سرور ](/files/deploying-flask-in-production-6f7f858a4f.png)
 
 *ریسپانس وب‌سرور*
 
@@ -128,7 +130,7 @@ pip3 install gunicorn
 ‫‪gunicorn‬‬ ‫‪‫‪-w 4 --bind‬‬ ‫‪127.0.0.1:5000‬‬ --pid /tmp/webapp.pid  ‫‪webapp:app‬‬
 ```
 
-![نتیجه اجرای gunicorn](/files/shpet47t3nfg-d44fd80540.png)
+![نتیجه اجرای gunicorn](/files/deploying-flask-in-production-d44fd80540.png)
 
 *نتیجه اجرای gunicorn*
 
@@ -137,7 +139,7 @@ pip3 install gunicorn
 - پارامتر w تعداد worker یا همان پروسس‌ها را مشخص می‌کند. دقت کنید این‌ها Thread نیستند، پروسس‌های فرزند از یک پروسس اصلی هستند (در اینجا 734)؛ یعنی یک gunicorn اصلی داریم که چهار پروسس موازی را بعنوان فرزند از آبجکت app تشکیل داده است.<br>
   همچنین اگر برنامه‌ی شما Multi-thread باشد thread ها بعنوان فرزند برای هر worker ایجاد می‌شوند.
 
-![ورکرهای gunicorn](/files/shpet47t3nfg-8a0da404c8.png)
+![ورکرهای gunicorn](/files/deploying-flask-in-production-8a0da404c8.png)
 
 *ورکرهای gunicorn*
 
@@ -206,7 +208,7 @@ service webapp start
 
 حالا اگر به پورت ۵۰۰۰ لوکال‌هاست درخواستی را بفرستیم خروجی زیر را دریافت خواهیم کرد:
 
-![خروجی سرویس webapp](/files/shpet47t3nfg-6b9fb0ef42.png)
+![خروجی سرویس webapp](/files/deploying-flask-in-production-6b9fb0ef42.png)
 
 *خروجی سرویس webapp*
 

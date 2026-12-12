@@ -9,9 +9,11 @@ status: published
 order: 80
 originalUrl: https://virgool.ir/@afzouni/%D8%AD%D8%B3-%D8%AE%D9%88%D8%A8-%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF-%D8%AE%D8%AF%D8%A7%D8%AD%D8%A7%D9%81%D8%B8-%D8%A7%D9%85%D9%86-%D9%BE%D8%B1%D8%AF%D8%A7%D8%B2%D8%A7%D9%86-bl5jbbioon8h
 linkLabel: نسخهٔ اصلی در ویرگول
+aliases:
+- bl5jbbioon8h
 ---
 
-![](/files/bl5jbbioon8h-3f5530fbe0.jpeg)
+![](/files/trust-and-farewell-to-amnpardazan-3f5530fbe0.jpeg)
 
 #### شنبه / اول خرداد ۱۳۹۵ / دانشگاه یزد
 
@@ -43,7 +45,7 @@ linkLabel: نسخهٔ اصلی در ویرگول
 
 خیلی از چیزها خاطرم نیست اما عمیقاً بهترین‌ها را آرزو کرده‌ام.
 
-![](/files/bl5jbbioon8h-8d40468e69.jpeg)
+![](/files/trust-and-farewell-to-amnpardazan-8d40468e69.jpeg)
 
 #### اردی‌بهشت ۱۴۰۰ / نذری در آشپزخانه
 
