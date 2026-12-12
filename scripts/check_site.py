@@ -19,11 +19,25 @@ class Page(HTMLParser):
         self.json_text = ''
         self.canonical = None
         self.redirect = False
+        self.meta = {}
+        self.title = ''
+        self.in_title = False
+        self.canonical_count = 0
+        self.schemas = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == 'meta' and values.get('http-equiv') == 'refresh':
             self.redirect = True
+        if tag == 'title':
+            self.in_title = True
+        if tag == 'meta':
+            key = values.get('name') or values.get('property')
+            if key:
+                self.meta.setdefault(key, []).append(values.get('content', ''))
+        if tag == 'img':
+            self.images.append(values)
         if 'id' in values:
             self.ids.append(values['id'])
         if tag in ['h1','h2','h3','h4','h5','h6']:
@@ -35,17 +49,23 @@ class Page(HTMLParser):
                 self.links.append(values[attr])
         if tag == 'link' and values.get('rel') == 'canonical':
             self.canonical = values.get('href')
+            self.canonical_count += 1
         if tag == 'script' and values.get('type') == 'application/ld+json':
             self.json_script = True
             self.json_text = ''
 
     def handle_data(self, value):
+        if self.in_title:
+            self.title += value
         if self.json_script:
             self.json_text += value
 
     def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
         if tag == 'script' and self.json_script:
-            json.loads(self.json_text)
+            schema = json.loads(self.json_text)
+            self.schemas.extend(schema if isinstance(schema, list) else [schema])
             self.json_script = False
 
 
@@ -57,11 +77,26 @@ def check_site(root):
         page.feed(path.read_text())
         if page.headings.count('h1') != 1 or len(page.ids) != len(set(page.ids)):
             raise ValueError(f'{path}: expected one h1 and unique IDs')
-        if not page.canonical or not page.canonical.startswith('https://'):
+        if page.canonical_count != 1 or not page.canonical or not page.canonical.startswith('https://'):
             raise ValueError(f'{path}: missing canonical URL')
         if not set(page.labelled) <= set(page.ids):
             raise ValueError(f'{path}: aria-labelledby references a missing ID')
+        if not page.title.strip() or len(page.meta.get('description', [])) != 1 or not page.meta['description'][0].strip():
+            raise ValueError(f'{path}: expected a title and exactly one nonempty description')
+        if page.meta.get('og:url') != [page.canonical]:
+            raise ValueError(f'{path}: Open Graph URL must match the canonical')
+        if not page.schemas:
+            raise ValueError(f'{path}: missing structured data')
+        for img in page.images:
+            if 'alt' not in img:
+                raise ValueError(f'{path}: image needs alt text (empty for decorative images)')
+            if img.get('src', '').lower().endswith(('.png','.jpg','.jpeg','.gif','.webp','.avif')) and (not img.get('width','').isdigit() or not img.get('height','').isdigit()):
+                raise ValueError(f'{path}: raster image needs explicit dimensions')
         parsed[path] = page
+    primary = [page for path,page in parsed.items() if path.name != '404.html' and not page.redirect]
+    for field,values in [('titles',[page.title for page in primary]),('descriptions',[page.meta['description'][0] for page in primary])]:
+        if len(values) != len(set(values)):
+            raise ValueError(f'Duplicate page {field}')
     for path, page in parsed.items():
         for link in page.links:
             url = urlsplit(link)

@@ -11,6 +11,8 @@ originalUrl: https://virgool.ir/@afzouni/%D8%B9%D9%88%D8%B6-%DA%A9%D8%B1%D8%AF%D
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - qbaitonswmeq
+description: آموزش تغییر تصویر پس‌زمینهٔ GRUB در لینوکس؛ انتخاب عکس مناسب، تنظیم مسیر
+  تصویر و به‌روزرسانی پیکربندی بوت‌لودر.
 ---
 
 این مقاله در مورد آموزش تعویض عکس GRUB لینوکس است. همون صفحه‌ی اولی که برای انتخاب سیستم‌عامل و بوت هست :)
@@ -76,6 +78,6 @@ done
 ### چند نکته
 
 - حتما از کانفیگ‌ و فایل‌های grub و boot بک‌آپ تهیه کنید.
-- اگر کمی با فتوشاپ کار کرده باشید، وب‌سایت [photopea.com](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fwww.photopea.com%2F&si=qbaitonswmeq&st=post&k=5kp%2FCllWz8flUKsXTq%2BsRQCJZQT2ybAMDlt1T2VBUdg%3D) خیلی کمک کننده است.
+- اگر کمی با فتوشاپ کار کرده باشید، وب‌سایت [photopea.com](https://www.photopea.com/) خیلی کمک کننده است.
 - بسته به سیستم‌عامل شما، احتمالا دایرکتوری etc/default/grub.d/ را داشته باشید و توصیه می‌کنم آنجا یک فایل ساخته و GRUB_BACKGROUND را در آن قرار دهید.
 - این مقاله مسئولیتی در مقابل ترکیدگی سیستم شما ندارد :)

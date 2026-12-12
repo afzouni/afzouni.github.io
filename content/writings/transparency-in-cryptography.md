@@ -11,6 +11,10 @@ originalUrl: https://virgool.ir/@afzouni/%D8%B4%D9%81%D8%A7%D9%81%DB%8C%D8%AA-%D
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - dotpsb9yfhei
+description: چرا امنیت رمزنگاری نباید به پنهان‌بودن الگوریتم وابسته باشد؟ توضیح اصل
+  کرکهوف و نمونه‌هایی از RC4 و ماشین انیگما.
+related:
+- compiling-python-with-cython
 ---
 
 ![](/files/transparency-in-cryptography-044abd3ead.png)
@@ -28,7 +32,7 @@ aliases:
 
 ### اصول شش‌گانه
 
-آقای [آگوست کرکهوف](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Ffa.wikipedia.org%2Fwiki%2F%25D8%25A7%25DA%25AF%25D9%2588%25D8%25B3%25D8%25AA_%25DA%25A9%25D8%25B1%25DA%25A9%25D9%2587%25D9%2588%25D9%2581%25D8%25B3&si=dotpsb9yfhei&st=post&k=eyaxL8zuZhMIWjT31SEgMIHAqQd81PW2PEBocOnfqBE%3D) (Auguste Kerckhoffs) در سال ۱۸۸۳ [شش اصل](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FKerckhoffs%27s_principle&si=dotpsb9yfhei&st=post&k=azpAh2NfLNRUgw5QNyj5t9nDmWgmwDD6QNvO469dMU8%3D) را برای رمزنگاری بیان کرد:
+آقای [آگوست کرکهوف](https://fa.wikipedia.org/wiki/%D8%A7%DA%AF%D9%88%D8%B3%D8%AA_%DA%A9%D8%B1%DA%A9%D9%87%D9%88%D9%81%D8%B3) (Auguste Kerckhoffs) در سال ۱۸۸۳ [شش اصل](https://en.wikipedia.org/wiki/Kerckhoffs's_principle) را برای رمزنگاری بیان کرد:
 
 1. سیستم رمزنگاری در عمل نباید قابل شکستن باشد، هرچند از نظر تئوری بتوان آن را شکست.
 2. سیستم رمزنگاری نباید هیچ چیز پنهانی و محرمانه‌ای داشته باشد و فقط **کلید رمز** بایدمخفی شود. جزئیات سیستم، الگوریتم و ... باید در معرض دسترس و دید همه و حتی دشمنان باشد. **(اصل اساسی کرکهوف)**
@@ -69,7 +73,7 @@ aliases:
 
 #### الگوریتم RC4
 
-جزئیات الگوریتم [RC4](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FRC4&si=dotpsb9yfhei&st=post&k=Q11JLl5PDu5kSQh5TIfbzrQz9Ofn%2BWITkci%2BOa%2Bc1EU%3D) تا شش سال مخفی بود تا اینکه در سال ۱۹۹۴ در اینترنت و لیست‌های ایمیل سایبرپانک (Cypherpunk) بصورت ناشناس منشر شد.
+جزئیات الگوریتم [RC4](https://en.wikipedia.org/wiki/RC4) تا شش سال مخفی بود تا اینکه در سال ۱۹۹۴ در اینترنت و لیست‌های ایمیل سایبرپانک (Cypherpunk) بصورت ناشناس منشر شد.
 
 زمانی که جزئیات RC4 فاش شد، برخی متوجه شدند در آن اشکالاتی وجود دارد اما در آن زمان سخت‌افزارها و نرم‌افزارهای زیادی از RC4 استفاده می‌کردند و امکان تغییر/بروزرسانی آن‌ها در زمان کم وجود نداشت.
 
@@ -77,7 +81,7 @@ aliases:
 
 [ماشین انیگما](https://l.vrgl.ir/r?ad=1&l=%2F%2Fen.wikipedia.org%2Fwiki%2FEnigma_machine&si=dotpsb9yfhei&st=post&k=EaDPPRvqtnt9hPaTA3ljP6p2nn%2B0%2FqyBj1NzqvFgL3M%3D) دستگاه رمزنگار آلمانی‌ها در جنگ‌جهانی دوم بوده و زمانی که به دست متفقین افتاد و لو رفت. امنیت انیگما مبتنی بر پیچیدگی و کلیدهای رمز روزانه بود، نه روشی که استفاده می‌کرد، که آن هم شکسته شد.
 
-*پی‌نوشت: فیلم زیبای [The Imitation Game](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FThe_Imitation_Game&si=dotpsb9yfhei&st=post&k=jtYPh77zpBzs7VeYIoL3vAup7ovGSBXX1KKQJtj5Xu8%3D) داستان شکستن انیگما را به تصویر کشیده است.*
+*پی‌نوشت: فیلم زیبای [The Imitation Game](https://en.wikipedia.org/wiki/The_Imitation_Game) داستان شکستن انیگما را به تصویر کشیده است.*
 
 ![ماشین انیگما](/files/transparency-in-cryptography-430ac6ffa4.jpeg)
 

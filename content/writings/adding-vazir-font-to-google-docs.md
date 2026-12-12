@@ -11,25 +11,27 @@ originalUrl: https://virgool.ir/@afzouni/%D8%A7%D8%B6%D8%A7%D9%81%D9%87-%DA%A9%D
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - r81lqrmpkn5g
+description: راهنمای افزودن فونت وزیرمتن (Vazirmatn) به Google Docs با تصویر مراحل
+  انتخاب فونت؛ همراه با روش قدیمی استفاده از افزونهٔ Extensis Fonts.
 ---
 
-![](/files/adding-vazir-font-to-google-docs-000b862331.png)
+![صفحهٔ معرفی فونت فارسی وزیرمتن، طراحی صابر راستی‌کردار](/files/adding-vazir-font-to-google-docs-000b862331.png)
 
 #### آپدیت (۲۳/فروردین/۱۴۰۱)
 
 فونت وزیرمتن در قسمت More Fonts اضافه شده و عملا نیازی به این مقاله نیست. از این فونت زیبای فارسی لذت ببریم. بازهم مرسی از آقای صابر راستی‌کردار.
 
-![](/files/adding-vazir-font-to-google-docs-2cc446a430.png)
+![گزینهٔ More fonts در فهرست فونت‌های Google Docs](/files/adding-vazir-font-to-google-docs-2cc446a430.png)
 
-![](/files/adding-vazir-font-to-google-docs-b202fa1d09.png)
+![نتیجهٔ جست‌وجوی Vazirmatn در پنجرهٔ فونت‌های Google Docs](/files/adding-vazir-font-to-google-docs-b202fa1d09.png)
 
 #### آپدیت (۱۵/فروردین/۱۴۰۱)
 
-فونت وزیرمتن برای برخی فرآیند‌های QA (تضمین کیفیت) با یک تاخیر به Google Docs اضافه خواهد شد. این مطلب را اکانت رسمی Google Fonts [اینجا](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Ftwitter.com%2Fgooglefonts%2Fstatus%2F1510604521973563394%3Ft%3DUXGGJhBW0vPHQyRoDQuzYg%26s%3D19&si=r81lqrmpkn5g&st=post&k=0ILEX6kUQjnvbcvYWbGGMcZ7E0rRjBuGx%2BUkZdn3v9I%3D) اعلام کرده است.
+فونت وزیرمتن برای برخی فرآیند‌های QA (تضمین کیفیت) با یک تاخیر به Google Docs اضافه خواهد شد. این مطلب را اکانت رسمی Google Fonts [اینجا](https://twitter.com/googlefonts/status/1510604521973563394?t=UXGGJhBW0vPHQyRoDQuzYg&s=19) اعلام کرده است.
 
-![](/files/adding-vazir-font-to-google-docs-7d51b3dd1e.jpeg)
+![اعلام اضافه‌شدن فونت وزیرمتن به Google Fonts](/files/adding-vazir-font-to-google-docs-7d51b3dd1e.jpeg)
 
-دیروز (۱۲/فروردین/۱۴۰۱) گوگل بطور رسمی فونت وزیرمتن ([Vazirmatn](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Frastikerdar.github.io%2Fvazirmatn%2Ffa&si=r81lqrmpkn5g&st=post&k=%2FJJmWtmBcdttBYzZcUdgFaGJcVxTpzYOkFPCXw4e4Dk%3D)) یا همان [وزیر/Vazir](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Frastikerdar.github.io%2Fvazirmatn%2Ffa&si=r81lqrmpkn5g&st=post&k=%2FJJmWtmBcdttBYzZcUdgFaGJcVxTpzYOkFPCXw4e4Dk%3D) را به گوگل‌فونت اضافه کرده است. این فونت فارسی توسط صابر راستی‌کردار طراحی شده است.
+دیروز (۱۲/فروردین/۱۴۰۱) گوگل بطور رسمی فونت وزیرمتن ([Vazirmatn](https://rastikerdar.github.io/vazirmatn/fa)) یا همان [وزیر/Vazir](https://rastikerdar.github.io/vazirmatn/fa) را به گوگل‌فونت اضافه کرده است. این فونت فارسی توسط صابر راستی‌کردار طراحی شده است.
 
 این اضافه‌شدن منجر به این می‌شود که امکان استفاده از این فونت وزین در سایر سرویس‌های گوگل مثل Google Docs و Google Slides وجود دارد اما این فونت در قسمت More Fonts وجود ندارد (علتش پایین اومده)
 
@@ -47,19 +49,19 @@ aliases:
 
 - در بالای پنجره‌ی بازشده عبارت fonts را جستجو کنید و در نتایج جستجو Extensis Fonts را انتخاب کنید:
 
-![](/files/adding-vazir-font-to-google-docs-0693f327f1.png)
+![جست‌وجوی fonts در فروشگاه افزونه‌های Google Workspace](/files/adding-vazir-font-to-google-docs-0693f327f1.png)
 
 - سپس در نتایج پلاگین Extensis Fonts نمایش داده می‌شود و آن را انتخاب کنید:
 
-![](/files/adding-vazir-font-to-google-docs-4eb526439c.png)
+![انتخاب افزونهٔ Extensis Fonts از نتایج جست‌وجو](/files/adding-vazir-font-to-google-docs-4eb526439c.png)
 
 - در ادامه توضیحات این پلاگین نمایش داده می‌شود و روی Install کلیک کنید:
 
-![](/files/adding-vazir-font-to-google-docs-ede771f6f2.png)
+![صفحهٔ نصب افزونهٔ Extensis Fonts](/files/adding-vazir-font-to-google-docs-ede771f6f2.png)
 
 - در پنجره بعدی روی Continue کلید کنید:
 
-![](/files/adding-vazir-font-to-google-docs-7229cef46b.png)
+![مرحلهٔ ادامهٔ نصب افزونهٔ Extensis Fonts](/files/adding-vazir-font-to-google-docs-7229cef46b.png)
 
 - پس از طی این مراحل پلاگین Extensis Fonts در ورک‌اسپیس شما نصب می‌شود.
 
@@ -69,21 +71,21 @@ aliases:
 
 - از همان منوی Add-ons روی Extensis Fonts و سپس Start کلیک کنید:
 
-![](/files/adding-vazir-font-to-google-docs-eeea1acc00.jpeg)
+![اجرای Extensis Fonts از منوی Add-ons در Google Docs](/files/adding-vazir-font-to-google-docs-eeea1acc00.jpeg)
 
 از پنل سمت راست که باز می‌شود فونت زیبای Vazirmatn را پیدا کنید:
 
-![](/files/adding-vazir-font-to-google-docs-d95484db05.jpeg)
+![انتخاب فونت Vazirmatn از پنل Extensis Fonts](/files/adding-vazir-font-to-google-docs-d95484db05.jpeg)
 
 - فونت وزیرمتن (وزیر) در لیست فونت‌ها اضافه شده است.
 
-![](/files/adding-vazir-font-to-google-docs-9f133303fa.jpeg)
+![فونت وزیرمتن در فهرست فونت‌های سند Google Docs](/files/adding-vazir-font-to-google-docs-9f133303fa.jpeg)
 
 - تمام =)
 
 #### چند نکته
 
-- یک داکیومنت‌ رو با فونت وزیر [اینجا](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fdocs.google.com%2Fdocument%2Fd%2F1IKnmXDIsgWoVYKeevhXTbOSuxHjXycXpMHhwNnLQMxM%2Fedit%3Fusp%3Dsharing&si=r81lqrmpkn5g&st=post&k=n3kpmdhf%2FfLCu47Hc%2B0fXZFAr3NQXvbZRNJ6PfSnaXU%3D) گذاشتم.
+- یک داکیومنت‌ رو با فونت وزیر [اینجا](https://docs.google.com/document/d/1IKnmXDIsgWoVYKeevhXTbOSuxHjXycXpMHhwNnLQMxM/edit?usp=sharing) گذاشتم.
 - اگر این پلاگین نصب نشد راهکار چیست؟ از همون داکیومنت یه کپی بگیرید :|
 - برای Google Slides یا Google Sheets نیازی به فعال‌کردن پلاگین نیست و فقط فونت رو از همون پنل سمت راست اضافه کنید.
 - (آپدیت) این پیام یکی از همکارام هست: فقط برای دیدن فونت‌ها داخل اون پلاگین من نیاز به VPN داشتم.

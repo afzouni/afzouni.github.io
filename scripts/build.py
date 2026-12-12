@@ -12,12 +12,15 @@ from urllib.parse import quote, urlsplit
 
 from content import load_content
 from markdown_content import render as render_markdown
+from seo import article_images, breadcrumbs
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = '--demo' in sys.argv
 TARGET = ROOT / ('dist-demo' if DEMO else 'dist')
 OUT = ROOT / '.build-output'
 BASE = 'https://afzouni.ir'
+SITE_NAME = 'سید مصطفی افزونی'
+SITE_ENGLISH = 'Seyed Mustafa Afzouni'
 CSS_VERSION = sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:10]
 DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
@@ -42,7 +45,19 @@ def jalali(iso):
 def jsonld(data):
     return json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
 
-def shell(title, description, path, body, schema, prefix='./'):
+def shell(title, description, path, body, schema, prefix='./', image=None):
+    graph = list(schema) if isinstance(schema, list) else [schema]
+    graph.append({'@context':'https://schema.org','@type':'WebSite','@id':BASE+'/#website','url':BASE+'/',
+                  'name':SITE_NAME,'alternateName':SITE_ENGLISH,'inLanguage':'fa', 'publisher':{'@id':BASE+'/#person'}})
+    image_tags = ''
+    if image:
+        image_tags = f'<meta property="og:image" content="{e(image["url"], quote=True)}">'
+        image_tags += f'<meta property="og:image:alt" content="{e(image.get("alt") or title, quote=True)}">'
+        image_tags += f'<meta name="twitter:image" content="{e(image["url"], quote=True)}">'
+        image_tags += f'<meta name="twitter:image:alt" content="{e(image.get("alt") or title, quote=True)}">'
+        for key in ['width','height']:
+            if image.get(key):
+                image_tags += f'<meta property="og:image:{key}" content="{image[key]}">'
     return f'''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -53,14 +68,20 @@ def shell(title, description, path, body, schema, prefix='./'):
   <link rel="canonical" href="{BASE}{path}">
   <meta property="og:type" content="{'article' if path.startswith('/writings/') and path != '/writings/' else 'website'}">
   <meta property="og:locale" content="fa_IR">
-  <meta property="og:site_name" content="سید مصطفی افزونی">
+  <meta property="og:site_name" content="{e(SITE_NAME, quote=True)}">
   <meta property="og:title" content="{e(title, quote=True)}">
   <meta property="og:description" content="{e(description, quote=True)}">
   <meta property="og:url" content="{BASE}{path}">
+  <meta name="twitter:card" content="{'summary_large_image' if image else 'summary'}">
+  <meta name="twitter:site" content="@afzouni">
+  <meta name="twitter:title" content="{e(title, quote=True)}">
+  <meta name="twitter:description" content="{e(description, quote=True)}">
+  <meta name="robots" content="max-image-preview:large">
+  {image_tags}
   <meta name="theme-color" content="#000000">
   <link rel="preload" href="{prefix}assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{prefix}assets/style.css?v={CSS_VERSION}">
-  <script type="application/ld+json">{jsonld(schema)}</script>
+  <script type="application/ld+json">{jsonld(graph)}</script>
 </head>
 <body>
   <a class="skip" href="#content">رفتن به محتوا</a>
@@ -128,9 +149,10 @@ def icon(name):
     return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+paths[name]+'</svg>'
 
 def build():
-    global BASE, TOPICS
+    global BASE, TOPICS, SITE_NAME, SITE_ENGLISH
     data = load_content(ROOT)
     BASE = data['siteUrl'].rstrip('/')
+    SITE_NAME, SITE_ENGLISH = data['name'], data['englishName']
     TOPICS = data['topics']
     if DEMO:
         from content import collection
@@ -145,6 +167,7 @@ def build():
     shutil.copytree(ROOT/'assets', OUT/'assets')
     (OUT/'.nojekyll').touch()
     person = {'@context':'https://schema.org', '@type':'Person', '@id':BASE+'/#person', 'name': data['name'], 'alternateName':[data['englishName'],'مصطفی افزونی','Mustafa Afzouni'], 'url':BASE+'/', 'sameAs':[data['linkedin']] + [link['url'] for link in data.get('socialLinks', [])], 'description':data['description']}
+    person['mainEntityOfPage'] = {'@id':BASE+'/#profile'}
     intro = ''.join(f'<p>{text(p)}</p>' for p in data['intro'])
     for work in data.get('workLinks', []):
         intro = intro.replace(work['title'], f'<a href="{e(work["url"], quote=True)}">{e(work["title"])}</a>', 1)
@@ -167,8 +190,9 @@ def build():
     <footer class="personal-footer"><p lang="en" dir="ltr"><abbr title="Excel Engineer">EE</abbr><span>Excel Engineer</span></p><span class="handwritten-name" role="img" aria-label="دست‌خط سید مصطفی افزونی"></span></footer>
   </main>
 '''
-    (OUT/'index.html').write_text(shell(data['name']+' | '+data['englishName'], data['description'], '/', body, person))
+    (OUT/'index.html').write_text(shell(data['name']+' | '+data['englishName'], data['description'], '/', body, [person, {'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/#profile','url':BASE+'/', 'name':data['name'], 'mainEntity':{'@id':BASE+'/#person'},'isPartOf':{'@id':BASE+'/#website'}}]))
     urls = ['/', '/writings/', '/presentations/', '/work/']
+    page_images = {}
     def index_page(path, title, description, content):
         dest = OUT/path.strip('/')
         dest.mkdir(parents=True, exist_ok=True)
@@ -184,8 +208,13 @@ def build():
         page_body = f'''<main id="content" class="collection"><a class="back" href="../">{e(data['name'])}</a>
         <header class="collection-header">{icon({"/writings/":"writing", "/presentations/":"presentation", "/work/":"work"}[path])}<h1>{title}</h1></header>{filters}{content}
         </main>'''
-        schema = {'@context':'https://schema.org', '@type':'CollectionPage', 'name':title, 'url':BASE+path, 'inLanguage':'fa'}
-        html = shell(title+' | '+data['name'], description, path, page_body, [person,schema], '../')
+        schema = {'@context':'https://schema.org', '@type':'CollectionPage', '@id':BASE+path+'#page', 'name':title, 'description':description, 'url':BASE+path, 'inLanguage':'fa', 'isPartOf':{'@id':BASE+'/#website'}}
+        if path in ['/writings/', '/presentations/']:
+            schema['mainEntity'] = {'@type':'ItemList','itemListElement':[
+                {'@type':'ListItem','position':i+1,'name':entry['title'],
+                 'url':BASE+path+entry['slug']+'/' if entry.get('_local') else entry['url']}
+                for i,entry in enumerate(selected)]}
+        html = shell(title+' | '+data['name'], description, path, page_body, [person,schema,breadcrumbs(BASE,path,title)], '../')
         if filters:
             html = html.replace('</body>', f'<script src="../assets/filter.js?v={sha256((ROOT/"assets/filter.js").read_bytes()).hexdigest()[:10]}" defer></script>\n</body>')
         (dest/'index.html').write_text(html)
@@ -194,13 +223,13 @@ def build():
     talks = '<ul>'+entries(data['presentations'], './', title_tag='h2')+'</ul>'
     if data['conversations']:
         talks += '<section aria-labelledby="conversations"><h2 id="conversations">گفت‌وگوها</h2><ul>'+entries(data['conversations'])+'</ul></section>'
-    index_page('/presentations/', 'ارائه‌ها', 'ارائه‌ها و گفت‌وگوهای سید مصطفی افزونی.', talks)
+    index_page('/presentations/', 'ارائه‌ها', 'ارائه‌ها و گفت‌وگوهای سید مصطفی افزونی دربارهٔ زیرساخت، محصول، تاب‌آوری کسب‌وکار و بازار طلای آنلاین؛ همراه با اطلاعات رویدادها و فایل‌های موجود.', talks)
     work_entries = []
     for work in data.get('work', []):
         legal = '<p class="work-legal">'+e(work['legalName'])+'</p>' if work.get('legalName') else ''
         roles = ''.join('<li><span>'+e(role['title'])+'</span><span class="work-period">'+e(role['period'])+'</span></li>' for role in work['roles'])
         work_entries.append(f'''<li class="work-entry"><h2 class="work-name"><a href="{e(work['url'], quote=True)}">{e(work['title'])}</a></h2>{legal}<ul class="work-roles">{roles}</ul></li>''')
-    index_page('/work/', 'فعالیت‌های شغلی', 'مسیر کاری سید مصطفی افزونی؛ از توسعهٔ نرم‌افزار و زیرساخت تا راهبری کسب‌وکار.', '<ul>'+''.join(work_entries)+'</ul>')
+    index_page('/work/', 'فعالیت‌های شغلی', 'فعالیت‌های شغلی سید مصطفی افزونی؛ مدیرعامل لاین و هم‌بنیان‌گذار و رئیس هیئت‌مدیرهٔ طلاین، همراه با سوابق توسعهٔ نرم‌افزار و زیرساخت.', '<ul>'+''.join(work_entries)+'</ul>')
     for kind, heading in [('writings', 'یادداشت‌ها'), ('presentations', 'ارائه‌ها')]:
         for item in data[kind]:
             if not item.get('_local'):
@@ -209,6 +238,8 @@ def build():
             dest = OUT/kind/item['slug']
             dest.mkdir(parents=True)
             content = render_markdown(item, dest)
+            images = article_images(content, BASE)
+            page_images[path] = images
             resource_links = []
             pdf_viewer = ''
             source_footer = ''
@@ -228,16 +259,31 @@ def build():
             if item.get('recordingUrl'):
                 resource_links.append(f'<a href="{e(item["recordingUrl"], quote=True)}">تماشای ارائه</a>')
             resources = '<div class="content-resources">'+''.join(resource_links)+'</div>' if resource_links else ''
+            related_html = ''
+            if kind == 'writings' and item.get('related'):
+                by_slug = {entry['slug']:entry for entry in data['writings'] if entry.get('_local')}
+                links = ''.join(f'<li><a href="/writings/{slug}/">{text(by_slug[slug]["title"])}</a></li>' for slug in item['related'])
+                related_html = '<section class="related-writings" aria-labelledby="related-heading"><h2 id="related-heading">یادداشت‌های مرتبط</h2><ul>'+links+'</ul></section>'
             topics = ''.join(f'<a class="topic-link" href="../?topic={key}">{TOPICS[key]}</a>' for key in item.get('topics', []))
             body = f'''<main id="content" class="article"><nav class="article-nav" aria-label="مسیر صفحه"><a class="back" href="../../">{e(data['name'])}</a><a class="back" href="../">{heading}</a></nav>
             <article><header><h1>{text(item['title'])}</h1><div class="meta"><span>{e(data['name'])}</span><span>{e(item['source'])}</span>{when(item)}{topics}</div></header>
-            {resources}{pdf_viewer}<div class="prose">{content}</div>{source_footer}</article></main>'''
-            schema = {'@context':'https://schema.org', '@type':'Article' if kind == 'writings' else 'CreativeWork', 'headline':item['title'],'name':item['title'], 'author':{'@id':BASE+'/#person'}, 'mainEntityOfPage':BASE+path, 'inLanguage':'fa'}
+            {resources}{pdf_viewer}<div class="prose">{content}</div>{source_footer}</article>{related_html}</main>'''
+            schema = {'@context':'https://schema.org', '@type':'Article' if kind == 'writings' else 'CreativeWork', 'headline':item['title'],'name':item['title'], '@id':BASE+path+'#article', 'url':BASE+path,'description':item['description'],'author':{'@id':BASE+'/#person','@type':'Person','name':data['name'],'url':BASE+'/'}, 'mainEntityOfPage':{'@id':BASE+path+'#page'}, 'inLanguage':'fa', 'isPartOf':{'@id':BASE+'/#website'},'keywords':[TOPICS[key] for key in item.get('topics',[])]}
+            if images:
+                schema['image'] = [image['url'] for image in images]
+            if item.get('originalUrl'):
+                schema['isBasedOn'] = item['originalUrl']
             if item.get('date'):
                 schema['datePublished'] = item['date']
+            if item.get('updated'):
+                schema['dateModified'] = item['updated']
             if item.get('pdf'):
                 schema['encoding'] = {'@type':'MediaObject','contentUrl':BASE+quote(item['pdf'], safe='/'),'encodingFormat':'application/pdf'}
-            (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, body, [person,schema], '../../'))
+            page_schema = {'@context':'https://schema.org','@type':'WebPage','@id':BASE+path+'#page','url':BASE+path,'name':item['title'],'inLanguage':'fa','isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+path+'#article'}}
+            html = shell(item['title']+' | '+data['name'], item['description'], path, body, [person,schema,page_schema,breadcrumbs(BASE,'/'+kind+'/',heading,item['title'],path)], '../../', image=images[0] if images else None)
+            if item.get('date') and kind == 'writings':
+                html = html.replace('</head>', f'<meta property="article:published_time" content="{item["date"]}"></head>')
+            (dest/'index.html').write_text(html)
             urls.append(path)
             for alias in item.get('aliases', []):
                 old_dest = OUT/kind/alias
@@ -246,7 +292,11 @@ def build():
                 redirect_html = shell(item['title'], item['description'], path, redirect_body, person, '../../')
                 redirect_html = redirect_html.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={path}">')
                 (old_dest/'index.html').write_text(redirect_html)
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in urls)+'</urlset>\n')
+    sitemap_entries = []
+    for path in urls:
+        images = ''.join('<image:image><image:loc>'+e(image['url'])+'</image:loc></image:image>' for image in page_images.get(path, []))
+        sitemap_entries.append('<url><loc>'+BASE+path+'</loc>'+images+'</url>')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(sitemap_entries)+'</urlset>\n')
     (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
     (OUT/'404.html').write_text(shell('صفحه پیدا نشد | سید مصطفی افزونی','صفحهٔ موردنظر پیدا نشد.','/404.html','<main id="content"><h1>صفحه پیدا نشد.</h1><p>ممکن است نشانی تغییر کرده باشد.</p><a href="/">بازگشت به صفحهٔ اصلی</a></main>',person, '/').replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n  <meta name="theme-color"'))
     if DEMO:

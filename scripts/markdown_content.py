@@ -8,19 +8,24 @@ from urllib.parse import unquote, urlsplit
 import markdown
 
 from content import public_file
+from seo import image_size
 
 ALLOWED = {'p', 'h2', 'h3', 'h4', 'h5', 'h6', 'br', 'hr', 'strong', 'em', 'ul', 'ol', 'li', 'pre', 'code', 'blockquote', 'a', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'del', 'sup', 'div', 'span', 'dl', 'dt', 'dd', 'abbr'}
 LATIN = re.compile(r'\d+(?:-\d+)+|[A-Za-z][A-Za-z0-9 .+/#-]*[A-Za-z0-9]|[A-Za-z]')
 
 
 class ReadingHTML(HTMLParser):
-    def __init__(self, item):
+    def __init__(self, item, heading_shift=0):
         super().__init__(convert_charrefs=False)
         self.folder = item['_source']
         self.root = item['_root']
         self.output = []
         self.assets = {}
         self.code_depth = 0
+        self.image_number = 0
+        self.heading_shift = heading_shift
+        self.previous_heading = 1
+        self.heading_stack = []
 
     def handle_starttag(self, tag, attrs):
         if tag == 'h1':
@@ -48,7 +53,26 @@ class ReadingHTML(HTMLParser):
             self.code_depth += 1
         if tag == 'table':
             self.output.append('<div class="table-scroll">')
-        self.output.append(self.get_starttag_text())
+        if tag == 'img':
+            values = dict(attrs)
+            source = self.assets.get(unquote(urlsplit(values.get('src', '')).path))
+            if source:
+                size = image_size(source)
+                if size:
+                    values.update(width=str(size[0]), height=str(size[1]))
+            values['decoding'] = 'async'
+            values['loading'] = 'eager' if self.image_number == 0 else 'lazy'
+            if self.image_number == 0:
+                values['fetchpriority'] = 'high'
+            self.image_number += 1
+            self.output.append('<img '+ ' '.join(f'{key}="{escape(value, quote=True)}"' for key,value in values.items() if value is not None)+'>')
+        elif re.fullmatch(r'h[2-6]', tag):
+            level = min(int(tag[1]) - self.heading_shift, self.previous_heading + 1)
+            self.previous_heading = level
+            self.heading_stack.append(level)
+            self.output.append(f'<h{level}>')
+        else:
+            self.output.append(self.get_starttag_text())
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -56,7 +80,8 @@ class ReadingHTML(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ['pre', 'code']:
             self.code_depth -= 1
-        self.output.append(f'</{tag}>')
+        output_tag = 'h'+str(self.heading_stack.pop()) if re.fullmatch(r'h[2-6]', tag) else tag
+        self.output.append(f'</{output_tag}>')
         if tag == 'table':
             self.output.append('</div>')
 
@@ -75,7 +100,8 @@ class ReadingHTML(HTMLParser):
 
 def render(item, dest):
     html = markdown.markdown(item.get('markdown', ''), extensions=['fenced_code', 'tables', 'footnotes', 'sane_lists'], output_format='html')
-    reader = ReadingHTML(item)
+    levels = [int(level) for level in re.findall(r'<h([2-6])(?:>| )', html)]
+    reader = ReadingHTML(item, min(levels)-2 if levels else 0)
     reader.feed(html)
     reader.close()
     assets = dict(reader.assets)

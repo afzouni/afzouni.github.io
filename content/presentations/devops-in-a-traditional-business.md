@@ -8,5 +8,7 @@ topics:
 - technology
 status: published
 order: 60
+description: ارائهٔ سید مصطفی افزونی در رویداد ابرها، پارس‌پک؛ تجربهٔ پیاده‌سازی DevOps
+  در یک کسب‌وکار سنتی.
 ---
 

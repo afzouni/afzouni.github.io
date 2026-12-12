@@ -36,11 +36,16 @@ def validate_item(item, folder, topics):
     for field in ['title', 'source']:
         if not isinstance(item.get(field), str) or not item[field].strip():
             raise ValueError(f'{folder}: {field} is required')
-    if item.get('date'):
-        try:
-            date.fromisoformat(item['date'])
-        except (ValueError, TypeError) as exc:
-            raise ValueError(f'{folder}: date must be YYYY-MM-DD') from exc
+    for field in ['date', 'updated']:
+        if item.get(field):
+            try:
+                date.fromisoformat(item[field])
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f'{folder}: {field} must be YYYY-MM-DD') from exc
+    if item.get('date') and item.get('updated') and item['updated'] < item['date']:
+        raise ValueError(f'{folder}: updated cannot precede publication')
+    if 'description' in item and (not isinstance(item['description'], str) or not item['description'].strip()):
+        raise ValueError(f'{folder}: description must be nonempty text')
     if item.get('year') is not None and (type(item['year']) is not int or not 1200 <= item['year'] <= 1600):
         raise ValueError(f'{folder}: year must be a Jalali year')
     selected = item.get('topics')
@@ -76,8 +81,9 @@ def read_markdown(path):
     if not isinstance(meta, dict):
         raise ValueError(f'{path}: front matter must be a mapping')
     # YAML parses unquoted ISO dates into date objects.
-    if isinstance(meta.get('date'), date):
-        meta['date'] = meta['date'].isoformat()
+    for field in ['date', 'updated']:
+        if isinstance(meta.get(field), date):
+            meta[field] = meta[field].isoformat()
     return meta, ''.join(lines[end+1:]).lstrip('\n')
 
 
@@ -124,6 +130,11 @@ def collection(root, name, topics):
         if item['_local'] and not item.get('description'):
             item['description'] = item['title']
         result.append(item)
+    local_slugs = {item['slug'] for item in result if item['_local']}
+    for item in result:
+        related = item.get('related', [])
+        if not isinstance(related, list) or len(related) > 3 or not all(isinstance(slug,str) for slug in related) or len(set(related)) != len(related) or not set(related) <= local_slugs or item['slug'] in related:
+            raise ValueError(f"{item['_source']}: related must reference up to three other published local entries")
     routes = {item['slug'] for item in result}
     for item in result:
         aliases = item.get('aliases', [])

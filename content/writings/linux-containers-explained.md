@@ -11,6 +11,11 @@ originalUrl: https://virgool.ir/@afzouni/%DA%A9%D8%A7%D9%86%D8%AA%DB%8C%D9%86%D8
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - o7rvxgua47bx
+description: کانتینر در لینوکس چیست و چه تفاوتی با ماشین مجازی دارد؟ توضیح وابستگی‌ها،
+  اشتراک کرنل و نقش namespace و cgroup در ایزوله‌سازی پردازش‌ها.
+related:
+- deploying-flask-in-production
+- the-3-2-1-backup-strategy
 ---
 
 ![کانتینر (Container) در لینوکس به بیان ساده](/files/linux-containers-explained-669e7dbf5b.jpeg)
@@ -90,7 +95,7 @@ uname -srvm
 
 کانتینر در باربری (از جمله باربری دریایی) تحولی را بوجود آورد. یعنی تولیدکننده بار خود را در یک ساختار مشخص (کانتینر) ریخته و ارسال می‌کند. داخل کانتینر هرچیزی می‌تواند باشد: عروسک، تلفن همراه، لپ‌تاپ، کفش و ... که ساختار و نحوه ارسال آن کاملا مستقل از جنس ارسالی است.
 
-![](/files/linux-containers-explained-90631c747e.png)
+![مقایسهٔ بسته‌بندی کانتینری با جداسازی محتوای یک محموله](/files/linux-containers-explained-90631c747e.png)
 
 ### کانتینر چگونه کار می‌کند؟
 

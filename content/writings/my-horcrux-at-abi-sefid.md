@@ -11,6 +11,10 @@ originalUrl: https://virgool.ir/@afzouni/%D8%AC%D8%A7%D9%86-%D9%BE%DB%8C%DA%86-%
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - bazvutppg0q1
+description: روایت یک سفر به اصفهان و پنج روز کار و زندگی در فضای کار اشتراکی آبی‌سفید؛
+  تجربه‌ای دربارهٔ جامعه، اعتماد و هم‌زیستی حرفه‌ای.
+related:
+- trust-and-farewell-to-amnpardazan
 ---
 
 ![](/files/my-horcrux-at-abi-sefid-4ed6d558ce.jpeg)
@@ -42,7 +46,7 @@ aliases:
 #### ایونت ِ پیاده‌روی
 
 تقریبا هرروز عصرها پیاده‌روی دارند. پیاده‌روی روزانه‌ی عصرگاهی در بهارِ دونفره‌ی اصفهانِ زیبا بهترین قسمت است برای معتادین به کار؛ نخ تسبیح هم [آقای راوی](https://virgool.ir/@mrravi_net) است هرچند خودش مخالف میان‌داری فردی است.<br>
-در یک رویدادشان هم شرکت کردم: [فتوواک](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fali2000hos.com%2F%25d9%2581%25d9%2588%25d8%25aa%25d9%2588%25d9%2588%25d8%25a7%25da%25a9-%25d8%25a2%25d8%25a8%25db%258c-%25d8%25b3%25d9%2581%25db%258c%25d8%25af%2F&si=bazvutppg0q1&st=post&k=Ai4nxG%2FdaFFt5VhoTtu9C8AH0DxrzqFD9KAx90bCb5I%3D)، تجربه‌ای عمیقاً عالی. ظاهراً پنج‌شنبه‌ها هم مافیا اجرا (بازی؟) می‌کنند.
+در یک رویدادشان هم شرکت کردم: [فتوواک](https://ali2000hos.com/%d9%81%d9%88%d8%aa%d9%88%d9%88%d8%a7%da%a9-%d8%a2%d8%a8%db%8c-%d8%b3%d9%81%db%8c%d8%af/)، تجربه‌ای عمیقاً عالی. ظاهراً پنج‌شنبه‌ها هم مافیا اجرا (بازی؟) می‌کنند.
 
 ![](/files/my-horcrux-at-abi-sefid-49a05cc1f9.jpeg)
 
@@ -65,4 +69,4 @@ aliases:
 ---
 
 پس از تحریر:<br>
-هرچند [جان‌پیچ](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Ffa.wikipedia.org%2Fwiki%2F%25D8%25AC%25D8%25A7%25D9%2586%25E2%2580%258C%25D9%25BE%25DB%258C%25DA%2586&si=bazvutppg0q1&st=post&k=pF9rmCxrjvAdAXBtAQTRuT7pBB3iGPfEjYnDJ5NFQw0%3D) (هورکراکس) به نوعی بار منفی دارد، اما قسمت مثبتش یعنی اینکه بخاطر علاقه‌ی تام‌ریدل تبدیل به جان‌پیچ شده.
+هرچند [جان‌پیچ](https://fa.wikipedia.org/wiki/%D8%AC%D8%A7%D9%86%E2%80%8C%D9%BE%DB%8C%DA%86) (هورکراکس) به نوعی بار منفی دارد، اما قسمت مثبتش یعنی اینکه بخاطر علاقه‌ی تام‌ریدل تبدیل به جان‌پیچ شده.

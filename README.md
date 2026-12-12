@@ -76,6 +76,8 @@ Images and other supported attachments can also live in `public/files/`, referen
 | `status` | `published` or `draft`. Omitted status defaults to `draft`. |
 | `source` | Required publication, author, event, or venue. |
 | `topics` | Required nonempty list using the keys in `content/settings.json`. Currently `technology`, `business`, and `life`. |
+| `updated` | Optional real editorial modification date, `YYYY-MM-DD`; never set automatically during a rebuild. |
+| `related` | Optional list of up to three other published writing slugs for contextual links. |
 | `date` | Optional Gregorian date, `YYYY-MM-DD`. Quote dates for clarity. |
 | `year` | Optional integer Jalali year. Use this when only the year is known. |
 | `description` | Optional search description; defaults to the title on local pages. |
@@ -127,3 +129,7 @@ GitHub Actions is the automated build-and-publish mechanism for this repository.
 All legacy Jekyll theme files and workflows have been removed. `.nojekyll` is included in the deployment output. If an old “pages build and deployment” workflow still runs, the repository is still configured to deploy from a branch: change Source to GitHub Actions. Deleting source files cannot change that repository setting.
 
 For the apex domain, an ANAME/ALIAS pointing to `afzouni.github.io` or the GitHub Pages A records can be used. See [GitHub’s custom-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). DNS changes are managed at the DNS provider, outside this repository.
+
+## SEO
+
+The build generates unique page descriptions, author/article/site structured data, breadcrumb data, social cards, and an image sitemap. It validates metadata and internal links before publication. Images retain their originals with explicit dimensions and progressive loading. See [the SEO audit and account-level follow-up](docs/seo.md).

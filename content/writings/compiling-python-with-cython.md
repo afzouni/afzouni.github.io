@@ -11,6 +11,11 @@ originalUrl: https://virgool.ir/coderlife/%DA%A9%D8%A7%D9%85%D9%BE%D8%A7%DB%8C%D
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - tvq9jc2je2ib
+description: آموزش استفاده از Cython برای تبدیل کد پایتون به C و ساخت ماژول باینری؛
+  از آماده‌سازی پروژه تا کامپایل و بررسی محدودیت‌های حفاظت از کد.
+related:
+- deploying-flask-in-production
+- transparency-in-cryptography
 ---
 
 ![کامپایل و حفاظت از پایتون](/files/compiling-python-with-cython-c868678dc8.jpeg)
@@ -23,7 +28,7 @@ aliases:
 
 حالا در نظر بگیرید بنا به دلایلی نخواهید از یک اسکریپت خام پایتون استفاده کنید. مثلا کد/ماژول پایتون شما قرار است در سروری بکارگیری شود که مدیریت آن با شما نیست، طبیعتا در این حالت باید از کد خود حفاظت کنید. فایل‌هایی هم که بصورت pyc. در می‌آیند در این زمینه خیلی مفید نخواهد بود...حسب تجربه :)
 
-محافظت از سورس‌کد پایتون کار پیچیده‌ای نیست و ابزار یا (بهتر بگویم) کتابخانه‌ای وجود دارد به اسم [Cython](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fcython.org%2F&si=tvq9jc2je2ib&st=post&k=R3pLXN7ODwIfgg63JDJwWGIWT2qu3JLzXQwcRsJ3JaU%3D).
+محافظت از سورس‌کد پایتون کار پیچیده‌ای نیست و ابزار یا (بهتر بگویم) کتابخانه‌ای وجود دارد به اسم [Cython](https://cython.org/).
 
 ### ۱. معرفی Cython
 
@@ -117,4 +122,4 @@ from parser import cache
 
 هرچند پشتیانی از پایتون ۲ تمام شده اما رویه استفاده از Cython به همین صورت است.
 
-> *توضیح: نوشتار از این [مقاله](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fmedium.com%2F%40xpl%2Fprotecting-python-sources-using-cython-dcd940bb188e&si=tvq9jc2je2ib&st=post&k=vrua877B3PD60RghZhmQw6k4NZbzWrhNsHBbQGNEOEw%3D) گرفته شده است.*
+> *توضیح: نوشتار از این [مقاله](https://medium.com/@xpl/protecting-python-sources-using-cython-dcd940bb188e) گرفته شده است.*

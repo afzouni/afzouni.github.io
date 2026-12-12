@@ -11,6 +11,10 @@ originalUrl: https://virgool.ir/@afzouni/%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%DA
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - lwc1ohdumzdh
+description: استراتژی بک‌آپ ۳-۲-۱ چیست؟ سه نسخه از داده، دو نوع رسانه و یک نسخه خارج
+  از محل؛ راهنمایی برای کاهش ریسک از دست رفتن اطلاعات.
+related:
+- linux-containers-explained
 ---
 
 ![unsplash.com/photos/M5tzZtFCOfs](/files/the-3-2-1-backup-strategy-1a0a81333b.jpg)
@@ -45,7 +49,7 @@ aliases:
 
 #### یک/۱ بک‌آپ خارج از سایت اصلی
 
-تا اینجا سه/۳ نسخه از دیتا داریم، در دو/۲ نوع استوریج مختلف ذخیره شده است. اما اگر همه‌ی این بک‌آپ‌ها در داخل یک دیتاسنتر باشد و دیتاسنتر آتش گرفت ([مثل آتش‌سوزی OVH](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fwww.datacenterdynamics.com%2Fen%2Fnews%2Ffire-destroys-ovhclouds-sbg2-data-center-strasbourg%2F&si=lwc1ohdumzdh&st=post&k=n8Lpgz74SezdL%2B9DFxrv8L6ijUbfiB2%2FJegTYoGSKCI%3D)) باز هم ممکن است کل داده از بین می‌رود و آن لحظه‌ است که فوقع ما وقع. اصطلاحا یک/۱ بک‌آپ باید offsite باشد.
+تا اینجا سه/۳ نسخه از دیتا داریم، در دو/۲ نوع استوریج مختلف ذخیره شده است. اما اگر همه‌ی این بک‌آپ‌ها در داخل یک دیتاسنتر باشد و دیتاسنتر آتش گرفت ([مثل آتش‌سوزی OVH](https://www.datacenterdynamics.com/en/news/fire-destroys-ovhclouds-sbg2-data-center-strasbourg/)) باز هم ممکن است کل داده از بین می‌رود و آن لحظه‌ است که فوقع ما وقع. اصطلاحا یک/۱ بک‌آپ باید offsite باشد.
 
 پس حتما یک/۱ نسخه از دیتا باید خارج از محل بقیه‌ی بک‌آپ‌ها نگهداری شود.
 
@@ -65,6 +69,6 @@ aliases:
 - استفاده از این استراتژی ممکن است برای مقیاس‌های بزرگ جوابگو نباشد. اما برای کسب‌و‌کارهای کوچک و متوسط اثربخش است.
 - انتقاداتی به این شیوه وجود دارد و گفته می‌شود که روش‌هایی مانند 3-2-1-1-0 کارایی بیشتری دارند.
 - یک جایی خوانده بودم یکی از راه‌های خیلی امن برای جلوگیری از باج‌افزار (حتی با وجود بک‌آپ) ریختن بک‌آپ روی ذخیره‌سازهای نوری (مثل CD و DVD) است!
-- برای اطلاعات بیشتر می‌توانید [این مستند](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Fwww.cisa.gov%2Fsites%2Fdefault%2Ffiles%2Fpublications%2Fdata_backup_options.pdf&si=lwc1ohdumzdh&st=post&k=X%2FrKMs3mlU%2B%2B0GwdfLF%2FapbBAilYT6%2Bltcppempw8l8%3D) را مطالعه کنید.
-- تصاویر از [unsplash](https://l.vrgl.ir/r?ad=1&l=https%3A%2F%2Funsplash.com%2Flicense&si=lwc1ohdumzdh&st=post&k=%2B2rzPVl5dpCSFsynf%2F9fZMDxacXw%2BUXby9G9zlgLdK0%3D) گرفته شده است.
+- برای اطلاعات بیشتر می‌توانید [این مستند](https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf) را مطالعه کنید.
+- تصاویر از [unsplash](https://unsplash.com/license) گرفته شده است.
 - سعی می‌کنم در مورد بقیه‌ی نکات بک‌آپ، RTO و RPO در یک نوشتار دیگر مطلبی را آماده کنم.

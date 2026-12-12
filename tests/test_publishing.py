@@ -29,7 +29,7 @@ class PublishingTests(unittest.TestCase):
     def item(self, collection, slug, **values):
         path = self.root/'content'/collection/(slug+'.md')
         path.parent.mkdir(parents=True,exist_ok=True)
-        meta = {'title':'نمونهٔ آزمون','source':'منبع آزمون','topics':['technology'],'status':'published', **values}
+        meta = {'title':f'نمونهٔ {collection} {slug}','source':'منبع آزمون','topics':['technology'],'status':'published', **values}
         path.write_text('---\n'+yaml.safe_dump(meta,allow_unicode=True)+'---\n')
         return path
 

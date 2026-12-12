@@ -11,6 +11,11 @@ originalUrl: https://virgool.ir/@afzouni/%D8%B3%D8%B1%D9%88%DB%8C%D8%B3-%D9%BE%D
 linkLabel: نسخهٔ اصلی در ویرگول
 aliases:
 - shpet47t3nfg
+description: راه‌اندازی Flask در محیط عملیاتی با Gunicorn، سرویس systemd و پراکسی
+  معکوس Nginx یا Apache؛ همراه با معماری، تنظیمات و نمونه‌دستورها.
+related:
+- linux-containers-explained
+- compiling-python-with-cython
 ---
 
 ![پیاده‌سازی سرویس پایتون Flask در عملیات؛ Production](/files/deploying-flask-in-production-e5c682c02d.png)
