@@ -44,7 +44,7 @@ The article starts here. The template supplies the page title.
 Use Markdown paragraphs, lists, links, tables, blockquotes, and fenced code blocks.
 ```
 
-For a link to an externally published writing, use `kind: external` and `url: "https://…"`, leaving the body empty. These entries link directly to the original publisher. For a local republication, use `kind: local`, include the body, and optionally add `originalUrl`.
+For a link to an externally published writing, use `kind: external` and `url: "https://…"`, leaving the body empty. These entries link directly to the original publisher. For a local republication, use `kind: local`, include the body, and optionally add `originalUrl`. The original source link appears at the end of the article; `linkLabel` can customize its label. The existing Virgool entries are local republications with their complete text and images stored in this repository.
 
 ### Presentation
 
@@ -64,7 +64,7 @@ order: 10
 Optional presentation notes or context.
 ```
 
-Upload the actual PDF to `public/files/presentation-slug.pdf`. The front matter path starts with `/files/`, without `public`. PDF, announcement URL, recording URL, and body are all optional. A presentation always gets a page at `/presentations/presentation-slug/`.
+Upload the actual PDF to `public/files/presentation-slug.pdf`. The front matter path starts with `/files/`, without `public`. PDF, announcement URL, recording URL, and body are all optional. A presentation always gets a page at `/presentations/presentation-slug/`. Configuring `pdf` adds an embedded desktop viewer and separate view/download links. On phones (600px and below), the embed is hidden and both links remain available.
 
 Images and other supported attachments can also live in `public/files/`, referenced in Markdown as `![Description](/files/figure.png)`. Only files referenced by published entries are copied; the build does **not** publish the entire `public` directory.
 

@@ -59,10 +59,14 @@ class PublishingTests(unittest.TestCase):
     def test_existing_content_migrated_without_loss(self):
         data = load_content(ROOT)
         self.assertEqual([len(data[k]) for k in ['writings','presentations','conversations']], [13,7,1])
-        local = next(x for x in data['writings'] if x['_local'])
+        local = next(x for x in data['writings'] if x['slug'] == 'digital-economy-regulation')
         self.assertEqual(local['slug'], 'digital-economy-regulation')
         self.assertEqual(local['markdown'].count('\n## '), 6)
-        self.assertEqual(len([x for x in data['writings'] if not x['_local']]), 12)
+        self.assertTrue(all(x['_local'] for x in data['writings']))
+        imported = [x for x in data['writings'] if 'virgool.ir' in x.get('originalUrl', '')]
+        self.assertEqual(len(imported), 12)
+        self.assertEqual(sum(x['markdown'].count('](/files/') for x in imported), 46)
+        self.assertTrue(all(len(x['markdown']) > 1000 for x in imported))
 
     def test_drafts_do_not_require_complete_assets_and_never_publish(self):
         folder = self.item('presentations','unfinished',status='draft',pdf='/files/missing.pdf')
@@ -104,7 +108,7 @@ class PublishingTests(unittest.TestCase):
 
     def test_full_build_has_pdf_page_and_excludes_drafts(self):
         shutil.copytree(ROOT/'assets',self.root/'assets')
-        article = self.item('writings','article',kind='local')
+        article = self.item('writings','article',kind='local',originalUrl='https://virgool.ir/@afzouni/original')
         self.body(article, '## عنوان\n\nمتن منتشرشده.')
         talk = self.item('presentations','talk',pdf='/files/slides.pdf')
         # Header-only binary fixture tests asset routing, not PDF rendering.
@@ -116,6 +120,12 @@ class PublishingTests(unittest.TestCase):
             html = (self.root/'dist/presentations/talk/index.html').read_text()
             self.assertIn('slides.pdf',html)
             self.assertIn('application/pdf',html)
+            self.assertIn('<iframe ', html)
+            self.assertIn('src="/files/slides.pdf#view=FitH"', html)
+            self.assertIn(' download>', html)
+            article_html = (self.root/'dist/writings/article/index.html').read_text()
+            self.assertGreater(article_html.index('class="article-source"'), article_html.index('متن منتشرشده.'))
+            self.assertIn('https://virgool.ir/@afzouni/original', article_html)
             self.assertTrue((self.root/'dist/files/slides.pdf').exists())
             self.assertFalse((self.root/'dist/writings/secret').exists())
             self.assertFalse((self.root/'dist/files/secret.pdf').exists())

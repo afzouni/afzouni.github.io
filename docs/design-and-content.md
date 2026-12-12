@@ -4,4 +4,4 @@ The existing approved design is retained: Persian RTL, local Vazirmatn, black ba
 
 Content lives in flat Markdown files with YAML front matter under `content/writings/`, `content/presentations/`, and `content/conversations/`. Site-wide configuration remains in `content/settings.json`. Referenced attachments live under `public/files/`. Clean directory URLs are generated at build time.
 
-The migrated collection contains 13 writings (12 external links and one local article), seven presentation pages, and one conversation. Presentation PDFs have not yet been supplied; no placeholders are published.
+The migrated collection contains 13 local writings (12 complete Virgool republications with 46 locally stored images, and one author manuscript), seven presentation pages, and one conversation. Presentation PDFs have not yet been supplied; no placeholders are published. When a PDF is configured, its page shows an embedded viewer on desktop and separate open/download links at all sizes. The viewer is hidden at widths of 600px and below. Original writing source links appear after the article body.

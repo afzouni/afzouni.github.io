@@ -210,19 +210,28 @@ def build():
             dest.mkdir(parents=True)
             content = render_markdown(item, dest)
             resource_links = []
+            pdf_viewer = ''
+            source_footer = ''
             if item.get('pdf'):
-                resource_links.append(f'<a href="{quote(item["pdf"], safe="/")}" type="application/pdf">دریافت فایل ارائه (PDF)</a>')
+                pdf_url = quote(item['pdf'], safe='/')
+                resource_links.append(f'<a href="{pdf_url}" type="application/pdf" target="_blank" rel="noopener">مشاهدهٔ PDF</a>')
+                resource_links.append(f'<a href="{pdf_url}" type="application/pdf" download>دانلود PDF</a>')
+                pdf_viewer = f'<div class="pdf-viewer"><iframe src="{pdf_url}#view=FitH" title="{e("نمایش PDF: "+item["title"], quote=True)}" loading="lazy"></iframe></div>'
             original = item.get('originalUrl') or item.get('url')
             if original:
                 label = item.get('linkLabel') or ('نسخهٔ منتشرشده' if kind == 'writings' else 'معرفی رویداد')
-                resource_links.append(f'<a href="{e(original, quote=True)}">{e(label)}</a>')
+                source_link = f'<a href="{e(original, quote=True)}">{e(label)}</a>'
+                if kind == 'writings':
+                    source_footer = '<footer class="article-source">'+source_link+'</footer>'
+                else:
+                    resource_links.append(source_link)
             if item.get('recordingUrl'):
                 resource_links.append(f'<a href="{e(item["recordingUrl"], quote=True)}">تماشای ارائه</a>')
             resources = '<div class="content-resources">'+''.join(resource_links)+'</div>' if resource_links else ''
             topics = ''.join(f'<a class="topic-link" href="../?topic={key}">{TOPICS[key]}</a>' for key in item.get('topics', []))
             body = f'''<main id="content" class="article"><nav class="article-nav" aria-label="مسیر صفحه"><a class="back" href="../../">{e(data['name'])}</a><a class="back" href="../">{heading}</a></nav>
             <article><header><h1>{text(item['title'])}</h1><div class="meta"><span>{e(data['name'])}</span><span>{e(item['source'])}</span>{when(item)}{topics}</div></header>
-            {resources}<div class="prose">{content}</div></article></main>'''
+            {resources}{pdf_viewer}<div class="prose">{content}</div>{source_footer}</article></main>'''
             schema = {'@context':'https://schema.org', '@type':'Article' if kind == 'writings' else 'CreativeWork', 'headline':item['title'],'name':item['title'], 'author':{'@id':BASE+'/#person'}, 'mainEntityOfPage':BASE+path, 'inLanguage':'fa'}
             if item.get('date'):
                 schema['datePublished'] = item['date']

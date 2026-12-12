@@ -7,3 +7,5 @@ The publishing tests cover automatic flat-file discovery, migrated content count
 Every build validates generated links and fragments, unique IDs, a single page title, canonical URLs, JSON-LD, stylesheet resources, sitemap coverage, and exclusion of authoring files.
 
 The existing desktop and mobile design was reviewed before this content-format change. The publishing migration does not change the visual templates or styles.
+
+The Virgool import was compared against each source article: all 12 bodies retain their text (ignoring whitespace), all 46 image occurrences are present, and highlighted code retains its line structure. Images were downloaded from the original source and are published as local assets. The full-build test checks the PDF embed, download control, source-link placement, and draft asset exclusion.
