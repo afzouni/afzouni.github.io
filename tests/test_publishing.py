@@ -1,4 +1,5 @@
 import json
+import yaml
 import shutil
 import sys
 import tempfile
@@ -10,7 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/'scripts'))
 import build
-from content import load_content, local_file
+from content import load_content, read_markdown
 from markdown_content import render
 
 
@@ -26,11 +27,34 @@ class PublishingTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def item(self, collection, slug, **values):
-        folder = self.root/'content'/collection/slug
-        folder.mkdir(parents=True)
+        path = self.root/'content'/collection/(slug+'.md')
+        path.parent.mkdir(parents=True,exist_ok=True)
         meta = {'title':'نمونهٔ آزمون','source':'منبع آزمون','topics':['technology'],'status':'published', **values}
-        (folder/'meta.json').write_text(json.dumps(meta))
-        return folder
+        path.write_text('---\n'+yaml.safe_dump(meta,allow_unicode=True)+'---\n')
+        return path
+
+    def body(self, path, text):
+        path.write_text(path.read_text()+text)
+
+    def asset(self, name, data):
+        path = self.root/'public/files'/name
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(data)
+        return path
+
+    def test_yaml_front_matter_and_automatic_discovery(self):
+        path = self.item('writings','new-article',date='2026-12-12')
+        self.body(path, '## Heading\n\nAutomatically discovered.')
+        # Unquoted ISO dates are valid YAML, too.
+        path.write_text(path.read_text().replace("'2026-12-12'", '2026-12-12'))
+        item = load_content(self.root)['writings'][0]
+        self.assertEqual(item['date'], '2026-12-12')
+        self.assertEqual(item['slug'], 'new-article')
+        self.assertIn('Automatically discovered.', item['markdown'])
+        for invalid in ['No front matter', '---\ntitle: unfinished', '---\n[not, a, mapping]\n---', '---\ntitle: [broken\n---']:
+            path.write_text(invalid)
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                read_markdown(path)
 
     def test_existing_content_migrated_without_loss(self):
         data = load_content(ROOT)
@@ -41,12 +65,12 @@ class PublishingTests(unittest.TestCase):
         self.assertEqual(len([x for x in data['writings'] if not x['_local']]), 12)
 
     def test_drafts_do_not_require_complete_assets_and_never_publish(self):
-        folder = self.item('presentations','unfinished',status='draft',pdf='missing.pdf')
-        (folder/'index.md').write_text('PRIVATE DRAFT CONTENT')
+        folder = self.item('presentations','unfinished',status='draft',pdf='/files/missing.pdf')
+        self.body(folder, 'PRIVATE DRAFT CONTENT')
         self.assertEqual(load_content(self.root)['presentations'], [])
 
-    def test_published_pdf_must_exist_and_be_inside_folder(self):
-        self.item('presentations','talk',pdf='../missing.pdf')
+    def test_published_pdf_must_exist_and_be_inside_public_files(self):
+        self.item('presentations','talk',pdf='/files/../missing.pdf')
         with self.assertRaisesRegex(ValueError, 'attachment'):
             load_content(self.root)
 
@@ -56,46 +80,48 @@ class PublishingTests(unittest.TestCase):
                 folder = self.item('presentations','talk',**{field:value})
                 with self.assertRaises(ValueError):
                     load_content(self.root)
-                shutil.rmtree(folder)
+                folder.unlink()
         self.item('presentations','Bad Slug')
         with self.assertRaises(ValueError):
             load_content(self.root)
 
     def test_markdown_preserves_code_and_copies_only_referenced_assets(self):
         folder = self.item('writings','article',kind='local')
-        (folder/'figure.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
-        (folder/'unreferenced.pdf').write_bytes(b'%PDF-1.4\n')
-        source = '## عنوان\n\nمتن **پررنگ** و Python.\n\n- مورد اول\n- مورد دوم\n\n```python\nprint("hello")\n```\n\n![شکل](figure.svg)\n'
-        (folder/'index.md').write_text(source)
+        self.asset('figure.svg', b'<svg xmlns="http://www.w3.org/2000/svg"/>')
+        self.asset('unreferenced.pdf', b'%PDF-1.4\n')
+        source = '## عنوان\n\nمتن **پررنگ** و Python.\n\n- مورد اول\n- مورد دوم\n\n```python\nprint("hello")\n```\n\n![شکل](/files/figure.svg)\n'
+        self.body(folder, source)
         item = load_content(self.root)['writings'][0]
-        dest = self.root/'output';dest.mkdir()
+        dest = self.root/'output/writings/article';dest.mkdir(parents=True)
         html = render(item,dest)
         self.assertIn('<strong>پررنگ</strong>', html)
         self.assertIn('<ul>', html)
         self.assertIn('<pre><code', html)
         self.assertIn('print("hello")', unescape(html))
-        self.assertTrue((dest/'figure.svg').exists())
-        self.assertFalse((dest/'unreferenced.pdf').exists())
+        self.assertTrue((self.root/'output/files/figure.svg').exists())
+        self.assertFalse((self.root/'output/files/unreferenced.pdf').exists())
         self.assertFalse((dest/'meta.json').exists())
 
     def test_full_build_has_pdf_page_and_excludes_drafts(self):
         shutil.copytree(ROOT/'assets',self.root/'assets')
         article = self.item('writings','article',kind='local')
-        (article/'index.md').write_text('## عنوان\n\nمتن منتشرشده.')
-        talk = self.item('presentations','talk',pdf='slides.pdf')
+        self.body(article, '## عنوان\n\nمتن منتشرشده.')
+        talk = self.item('presentations','talk',pdf='/files/slides.pdf')
         # Header-only binary fixture tests asset routing, not PDF rendering.
-        (talk/'slides.pdf').write_bytes(b'%PDF-1.4\n%%EOF\n')
-        self.item('writings','secret',kind='local',status='draft')
+        self.asset('slides.pdf', b'%PDF-1.4\n%%EOF\n')
+        self.item('writings','secret',kind='local',status='draft',pdf='/files/secret.pdf')
+        self.asset('secret.pdf', b'%PDF-1.4\nPRIVATE DRAFT FILE')
         with patch.multiple(build,ROOT=self.root,TARGET=self.root/'dist',OUT=self.root/'.build-output',DEMO=False):
             build.build()
             html = (self.root/'dist/presentations/talk/index.html').read_text()
             self.assertIn('slides.pdf',html)
             self.assertIn('application/pdf',html)
-            self.assertTrue((self.root/'dist/presentations/talk/slides.pdf').exists())
+            self.assertTrue((self.root/'dist/files/slides.pdf').exists())
             self.assertFalse((self.root/'dist/writings/secret').exists())
+            self.assertFalse((self.root/'dist/files/secret.pdf').exists())
             self.assertFalse(list((self.root/'dist').rglob('meta.json')))
             previous = (self.root/'dist/index.html').read_bytes()
-            (article/'index.md').write_text('# Invalid duplicate title')
+            self.body(article, '\n# Invalid duplicate title')
             with self.assertRaises(ValueError):
                 build.build()
             self.assertEqual((self.root/'dist/index.html').read_bytes(),previous)

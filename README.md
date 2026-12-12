@@ -1,126 +1,128 @@
 # afzouni.ir
 
-وب‌سایت شخصی سید مصطفی افزونی، با همان طراحی تأییدشده: فارسی و راست‌به‌چپ، قلم محلی وزیرمتن، زمینهٔ مشکی، سه دستهٔ موضوعی، فیلتر متنی و دست‌خط در فوتر.
+Source for Seyed Mustafa Afzouni’s personal website. A small Python build turns Markdown entries into static HTML for GitHub Pages. The approved Persian RTL design is preserved. There is no Jekyll, Ruby, database, or admin panel.
 
-محتوا با **Markdown** و تنظیمات **JSON** مدیریت می‌شود. پنل مدیریت، پایگاه داده و سرویس جانبی وجود ندارد. خروجی HTML ایستا برای GitHub Pages ساخته می‌شود.
+## Publish content in GitHub
 
-## انتشار یادداشت در خود گیت‌هاب
-
-۱. در `content/writings/` پوشه‌ای با نام دائمی انگلیسی بسازید؛ مثلاً `my-new-note`.
-۲. فایل‌های `templates/writing/meta.json` و `templates/writing/index.md` را در آن کپی کنید.
-۳. عنوان، منبع، دسته و تاریخ را در `meta.json` و متن را در `index.md` بنویسید.
-۴. تا زمان آماده‌شدن، `status` را `draft` نگه دارید. در پایان آن را `published` کنید.
-۵. تغییر را روی شاخهٔ `master` ثبت کنید. پس از گذر آزمون‌ها، GitHub Actions خروجی را می‌سازد و در GitHub Pages منتشر می‌کند؛ Pages باید یک بار روی GitHub Actions فعال شده باشد.
-
-نشانی این نوشته `/writings/my-new-note/` خواهد بود. برای ثابت‌ماندن لینک، نام پوشه را پس از انتشار تغییر ندهید. فایل‌های خروجی `dist` را دستی ویرایش نکنید.
-
-**پیش‌نویس در سایت منتشر نمی‌شود؛ اما در مخزن عمومی، خود فایل Markdown همچنان قابل‌خواندن است.**
-
-## نوشته‌ای که فقط به نسخهٔ اصلی لینک می‌شود
-
-از `templates/external-writing/meta.json` استفاده کنید؛ مقدار `kind` برابر `external` است. عنوان، نام رسانه و لینک کامل HTTPS را وارد کنید. این نوع نوشته به `index.md` نیاز ندارد و مانند نوشته‌های فعلی ویرگول به منبع اصلی می‌رود.
-
-اگر متن کامل را داخل سایت می‌خواهید، `kind` را `local` بگذارید، متن را در `index.md` بنویسید و لینک انتشار قبلی را در `originalUrl` قرار دهید. عنوان، نویسنده و متن را از منبع اصلی حفظ کنید.
-
-## افزودن ارائه و PDF
-
-پوشه‌ای مانند `content/presentations/my-talk/` بسازید و فایل‌های الگوی `templates/presentation/` را در آن بگذارید:
+Create or edit a Markdown file in the GitHub file editor, then commit it to `master`. The build automatically discovers entries; no list or route registration is required.
 
 ```text
-content/presentations/my-talk/
-├── meta.json
-├── index.md
-└── slides.pdf
+content/
+  settings.json
+  writings/
+    article-slug.md
+  presentations/
+    presentation-slug.md
+  conversations/
+    conversation-slug.md
+public/
+  files/
+    presentation-slug.pdf
 ```
 
-در `meta.json` بنویسید:
+Each entry has one Markdown file containing YAML front matter followed by its body. Filenames use lowercase English letters, numbers, and hyphens. The filename is the permanent URL slug: `content/writings/article-slug.md` becomes `/writings/article-slug/`.
 
-```json
-{
-  "title": "عنوان واقعی ارائه",
-  "status": "draft",
-  "source": "نام رویداد یا میزبان",
-  "date": null,
-  "year": 1405,
-  "description": "توضیح کوتاه و واقعی ارائه",
-  "topics": ["technology"],
-  "order": 100,
-  "pdf": "slides.pdf",
-  "url": null,
-  "recordingUrl": null
-}
-```
-
-`index.md` برای شرح و سرفصل‌هاست و در ارائه‌ها اختیاری است. `url` لینک معرفی رویداد و `recordingUrl` لینک ویدئو است؛ اگر ندارید `null` بگذارید. PDF در همان صفحه، با لینک دریافت نمایش داده می‌شود. فایل یا لینک ساختگی لازم نیست. پیش از `published` کردن، PDF واقعی را بارگذاری کنید؛ فایل گمشده ساخت را متوقف می‌کند.
-
-نشانی صفحه `/presentations/my-talk/` است. اکنون PDF واقعی در منابع دریافت نشده؛ هفت ارائهٔ موجود عنوان، رویداد و زمان تأییدشده و هرجا موجود است لینک معرفی دارند.
-
-## تنظیمات و دسته‌بندی
-
-`content/settings.json` شامل نام، توضیحات جستجو، ایمیل، شبکه‌های اجتماعی، سوابق شغلی و آدرس اصلی سایت است. متن معرفی صفحهٔ اصلی خالی است و همان‌طور می‌ماند.
-
-دسته‌ها حداکثر سه موردند:
-
-| مقدار در `topics` | عنوان |
-| --- | --- |
-| `technology` | فناوری |
-| `business` | کسب‌وکار |
-| `life` | زندگی |
-
-هر مطلب یک یا چند دسته دارد. می‌توانید عنوان فارسی دسته‌ها را در تنظیمات عوض کنید؛ فیلترها نیز به‌روز می‌شوند. `order` ترتیب نمایش را تعیین می‌کند: عدد کمتر بالاتر می‌آید؛ اگر مقدار یکسان باشد، نام پوشه ملاک است. برای تازه‌ترین مطلب، عددی کمتر از بقیه بگذارید.
-
-`date` تاریخ میلادی دقیق به فرم `YYYY-MM-DD` است؛ در سایت به شمسی و با ارقام فارسی نمایش داده می‌شود. اگر فقط سال شمسی را می‌دانید، `date: null` و `year: 1405` بنویسید. تاریخ نامعلوم را حدس نزنید.
-
-## قالب Markdown
-
-عنوان اصلی در `meta.json` است؛ داخل متن با `##` میان‌تیتر بزنید. پاراگراف، لینک، تصویر محلی، فهرست، نقل‌قول، جدول، کد و پانویس پشتیبانی می‌شود. تصویرها و فایل‌های پیوست را در همان پوشهٔ مطلب قرار دهید و با مسیر نسبی لینک کنید:
+### Writing
 
 ```markdown
-## میان‌تیتر
+---
+title: "Article title"
+status: published
+kind: local
+source: "Publication or author"
+date: "2026-12-12"
+year: 1405
+topics: [technology]
+description: "A brief description for search results."
+order: 10
+---
 
-متن با **تأکید** و [لینک منبع](https://example.com).
+The article starts here. The template supplies the page title.
 
-![توضیح تصویر](figure.png)
+## A section heading
 
-- مورد اول
-- مورد دوم
-
-> نقل‌قول
+Use Markdown paragraphs, lists, links, tables, blockquotes, and fenced code blocks.
 ```
 
-فقط پیوست‌هایی که واقعاً در متن یا `pdf` استفاده شده‌اند وارد خروجی می‌شوند؛ فایل‌های Markdown و JSON منتشر نمی‌شوند. متن‌های کد با جهت چپ‌به‌راست و متن‌های ترکیبی با جداسازی مناسب زبان نمایش داده می‌شوند. HTML اجرایی و استایل در متن پذیرفته نمی‌شود.
+For a link to an externally published writing, use `kind: external` and `url: "https://…"`, leaving the body empty. These entries link directly to the original publisher. For a local republication, use `kind: local`, include the body, and optionally add `originalUrl`.
 
-## پیش‌نمایش محلی
+### Presentation
 
-Python 3.9 یا بالاتر:
+```markdown
+---
+title: "Presentation title"
+status: published
+source: "Event or venue"
+year: 1405
+topics: [technology, business]
+pdf: /files/presentation-slug.pdf
+url: "https://example.com/event"
+recordingUrl: "https://example.com/recording"
+order: 10
+---
+
+Optional presentation notes or context.
+```
+
+Upload the actual PDF to `public/files/presentation-slug.pdf`. The front matter path starts with `/files/`, without `public`. PDF, announcement URL, recording URL, and body are all optional. A presentation always gets a page at `/presentations/presentation-slug/`.
+
+Images and other supported attachments can also live in `public/files/`, referenced in Markdown as `![Description](/files/figure.png)`. Only files referenced by published entries are copied; the build does **not** publish the entire `public` directory.
+
+### Metadata and drafts
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Required page or link title. |
+| `status` | `published` or `draft`. Omitted status defaults to `draft`. |
+| `source` | Required publication, author, event, or venue. |
+| `topics` | Required nonempty list using the keys in `content/settings.json`. Currently `technology`, `business`, and `life`. |
+| `date` | Optional Gregorian date, `YYYY-MM-DD`. Quote dates for clarity. |
+| `year` | Optional integer Jalali year. Use this when only the year is known. |
+| `description` | Optional search description; defaults to the title on local pages. |
+| `order` | Optional integer; lower values come first, then filename. Default: `1000`. |
+| `pdf` | Optional local PDF path under `/files/`. |
+| `url`, `originalUrl`, `recordingUrl` | Optional HTTPS source or recording links. |
+
+Draft pages and their associated files are excluded from the deployment artifact. A missing draft attachment does not break the build. An attachment deliberately referenced by another published entry is public. Unreferenced files are excluded too. Source Markdown, front matter, settings, templates, and examples are never copied to the deployed site.
+
+**This repository is public:** draft source and uploaded files remain visible in GitHub and its history. Deployment exclusion does not make repository contents private.
+
+Start from [templates/writing.md](templates/writing.md), [templates/external-writing.md](templates/external-writing.md), or [templates/presentation.md](templates/presentation.md). The optional local helper creates a draft without overwriting an existing file:
+
+```sh
+.venv/bin/python scripts/new_content.py writing article-slug
+.venv/bin/python scripts/new_content.py presentation presentation-slug
+```
+
+## Site settings
+
+Edit `content/settings.json` for the name, social links, career history, category labels, and domain settings. Keep `siteUrl` and `customDomain` consistent. The current canonical URL is `https://afzouni.ir`.
+
+## Local development
+
+Requires Python 3.9 or newer.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python scripts/build.py
-python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+.venv/bin/python -m http.server 8080 --directory dist
 ```
 
-[پیش‌نمایش محلی](http://127.0.0.1:8080/)
+Open `http://localhost:8080/`. The generated `dist/` directory is ignored by Git. Each build validates metadata, Markdown, attachments, generated internal links, and the sitemap before replacing the previous output.
 
-برای ساخت یک پیش‌نویس با دستور:
+Optional examples use `.venv/bin/python scripts/build.py --demo`, generating a separate, non-indexable `dist-demo/`. Examples are never included in production.
 
-```sh
-.venv/bin/python scripts/new_content.py writing my-new-note
-.venv/bin/python scripts/new_content.py external-writing original-article
-.venv/bin/python scripts/new_content.py presentation my-talk
-```
+## GitHub Pages
 
-ویرایش مستقیم فایل‌ها در GitHub همین نتیجه را دارد؛ استفاده از دستور ضروری نیست.
+1. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Do not choose “Deploy from a branch.”
+2. Commit source changes to `master`.
+3. The **Build and publish website** workflow installs pinned dependencies, runs the tests, builds the site, uploads only `dist/`, and deploys it to GitHub Pages. Pull requests run validation without deployment.
+4. Set the custom domain to `afzouni.ir` and enable HTTPS when available.
 
-## ساخت، آزمون و انتشار
+GitHub Actions is the automated build-and-publish mechanism for this repository. GitHub Pages itself serves static HTML; it does not run this Python build. You could build and upload HTML manually instead, but that is unnecessary with this workflow.
 
-- `scripts/build.py`: خواندن محتوای منتشرشده، ساخت در پوشهٔ موقت، بررسی لینک‌ها و جایگزینی خروجی فقط پس از موفقیت. خطا، پیش‌نمایش قبلی را پاک نمی‌کند.
-- `scripts/check_site.py`: لینک‌های داخلی، دارایی‌ها، تیترها، JSON-LD، sitemap و خارج‌ماندن فایل‌های تألیف را بررسی می‌کند.
-- `.github/workflows/pages.yml`: آزمون و ساخت روی درخواست تغییر؛ انتشار فقط روی `master`. اکشن‌های رسمی به شناسهٔ ثابت قفل شده‌اند.
-- `dist/`: تنها خروجی قابل‌انتشار؛ در گیت نگهداری نمی‌شود.
-- `templates/`: الگوهای پیش‌نویس برای کپی‌کردن.
-- `examples/`: نمونه‌های جداگانهٔ توسعه. `scripts/build.py --demo` آن‌ها را به `dist-demo` اضافه می‌کند؛ همهٔ صفحات این خروجی `noindex` هستند. هرگز `dist-demo` را منتشر نکنید.
+All legacy Jekyll theme files and workflows have been removed. `.nojekyll` is included in the deployment output. If an old “pages build and deployment” workflow still runs, the repository is still configured to deploy from a branch: change Source to GitHub Actions. Deleting source files cannot change that repository setting.
 
-راهنمای اتصال دامنه و بررسی مخزن در [docs/deployment.md](docs/deployment.md) است.
+For the apex domain, an ANAME/ALIAS pointing to `afzouni.github.io` or the GitHub Pages A records can be used. See [GitHub’s custom-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). DNS changes are managed at the DNS provider, outside this repository.

@@ -1,30 +1,9 @@
-# مخزن و انتشار
+# Deployment
 
-## وضعیت اولیهٔ بررسی‌شده
+The repository contains the approved static site and its Python build. All legacy Minimal Mistakes/Jekyll theme files, Ruby dependencies, and old workflows were removed. Git history is preserved.
 
-مخزن `afzouni/afzouni.github.io` روی شاخهٔ `master`، در زمان بررسی، نسخهٔ عمومی Minimal Mistakes 4.24.0 بود؛ آخرین تغییر آن به سال ۲۰۲۳ برمی‌گشت. تنظیمات عنوان و نویسنده هنوز نمونه بودند. محتوای شخصی یا دامنهٔ سفارشی تنظیم‌شده پیدا نشد. GitHub API مقدار `has_pages: false` گزارش داد.
+GitHub Pages must use **Settings → Pages → Source → GitHub Actions**. The repository workflow builds and deploys `dist/`; a branch-based Jekyll deployment would overwrite that output. This is a repository setting, not a file in Git.
 
-فایل‌های قالب قدیمی، نمونه‌های مستندات و آزمون‌های Jekyll، وابستگی‌های Ruby/npm، Travis و گردش‌کار خودکار بستن PR با سایت تأییدشده و سیستم انتشار جدید جایگزین شده‌اند. تاریخچهٔ گیت حفظ شده است؛ بازگشت به نسخهٔ قبلی با گیت ممکن است. بازطراحی انجام نشده است.
+`content/settings.json` defines `https://afzouni.ir` as the canonical URL and custom domain. The build emits CNAME and `.nojekyll` into its output. DNS is managed externally.
 
-## GitHub Pages
-
-۱. تغییرات منبع در مخزن قرار بگیرند.
-۲. در Settings → Pages، منبع انتشار **GitHub Actions** انتخاب شود.
-۳. گردش‌کار Build and publish website روی `master` اجرا شود. فقط `dist` به‌عنوان artifact ارسال می‌شود.
-۴. موفقیت build و deploy و لینک نهایی بررسی شود. نتیجهٔ این کار در گزارش نهایی چت مشخص می‌شود؛ وجود این راهنما به‌تنهایی به معنای انتشار نیست.
-
-برای تغییرات روزمره، ثبت فایل‌های Markdown، PDF و JSON روی `master` کافی است. PRها فقط آزمون و ساخت می‌شوند و منتشر نمی‌شوند.
-
-## دامنهٔ afzouni.ir
-
-آدرس اصلی و canonical در `content/settings.json` تعیین شده است. برای دامنهٔ سفارشی، تنظیم دامنه در خود Pages و DNS هم باید درست باشد. در حین آماده‌سازی، کاربر روی شاخهٔ اصلی فایل CNAME با مقدار afzouni.ir اضافه کرد. این تغییر ادغام شد و `customDomain` نیز با همین مقدار در تنظیمات هماهنگ است. قرار دادن مقدار `afzouni.ir` فایل CNAME می‌سازد؛ این فایل به‌تنهایی تنظیمات Pages و DNS را تغییر نمی‌دهد.
-
-اگر انتشار اولیه صرفاً روی github.io انجام شود، مقدار `siteUrl` را تا آماده‌شدن دامنهٔ اصلی به `https://afzouni.github.io` تغییر دهید تا canonical و sitemap با آدرس واقعاً قابل‌دسترسی هماهنگ باشند. پس از اتصال دامنه، آن را به `https://afzouni.ir` برگردانید. دامنهٔ اصلی این مخزن مسیر فرعی ندارد؛ `siteUrl` باید ریشهٔ دامنه باشد.
-
-هیچ رکورد DNS در این پروژه یا این گردش‌کار ویرایش نمی‌شود.
-
-## نتیجهٔ بررسی انتشار
-
-تغییرات روی `master` قرار گرفته‌اند. گردش‌کار `Build and publish website`، شامل شش آزمون، ساخت و deploy، موفق شد. با این حال انتشار خودکار قدیمی Jekyll پس از آن اجرا شد و صفحهٔ README را جای خروجی سایت قرار داد؛ پاسخ HTTP مستقیم سرور این موضوع را تأیید کرد. برای رفع تعارض، منبع Settings → Pages باید به **GitHub Actions** تغییر کند و گردش‌کار جدید دوباره اجرا شود. دسترسی مدیریتی لازم برای تغییر این تنظیم در جلسه موجود نبود.
-
-دامنهٔ `afzouni.ir` در بررسی این محیط resolve نشد؛ اتصال DNS و HTTPS هنوز تأیید نشده است.
+On 2026-12-12, public DNS returned all four GitHub Pages A records for `afzouni.ir`. A certificate-verified HTTPS request routed directly to a GitHub Pages IP succeeded. The local system resolver still had stale DNS, so ordinary local resolution had not caught up. No DNS records were changed by this project.

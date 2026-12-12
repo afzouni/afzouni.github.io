@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the approved design from content/settings.json and Markdown folders."""
+"""Build the approved design from content/settings.json and flat Markdown entries."""
 import json
 from hashlib import sha256
 import re
@@ -10,7 +10,7 @@ from html import escape as e
 from datetime import date
 from urllib.parse import quote, urlsplit
 
-from content import load_content, local_file
+from content import load_content
 from markdown_content import render as render_markdown
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -227,7 +227,7 @@ def build():
             if item.get('date'):
                 schema['datePublished'] = item['date']
             if item.get('pdf'):
-                schema['encoding'] = {'@type':'MediaObject','contentUrl':BASE+path+quote(item['pdf'], safe='/'),'encodingFormat':'application/pdf'}
+                schema['encoding'] = {'@type':'MediaObject','contentUrl':BASE+quote(item['pdf'], safe='/'),'encodingFormat':'application/pdf'}
             (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, body, [person,schema], '../../'))
             urls.append(path)
     (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in urls)+'</urlset>\n')

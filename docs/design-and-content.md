@@ -1,17 +1,7 @@
-# طراحی و محتوا
+# Design and content
 
-طراحی تأییدشده حفظ شده است: زمینهٔ مشکی، رنگ‌های #F0F0FA، #A3A3A3 و #545457، وزیرمتن محلی، ستون خواندن محدود، آیکون‌های SVG، سه ورودی صفحهٔ اصلی و فیلتر موضوعی متنی. معرفی صفحهٔ اصلی خالی است. پترن کم‌رنگ فقط در صفحهٔ اصلی حرکت می‌کند و به تنظیم کاهش حرکت دستگاه احترام می‌گذارد.
+The existing approved design is retained: Persian RTL, local Vazirmatn, black background, restrained white and gray typography, three topic filters, existing navigation and reading components. No biography or skills section has been added.
 
-فوتر وسط‌چین است؛ EE / Excel Engineer بالای دست‌خط اصلی قرار دارد. فایل دست‌خط بدون تغییر پیکسل‌ها کپی شده و از شفافیت آن برای نمایش با رنگ سایت استفاده می‌شود؛ اندازهٔ آن ۹۲ پیکسل در دسکتاپ و ۷۸ پیکسل در موبایل است.
+Content lives in flat Markdown files with YAML front matter under `content/writings/`, `content/presentations/`, and `content/conversations/`. Site-wide configuration remains in `content/settings.json`. Referenced attachments live under `public/files/`. Clean directory URLs are generated at build time.
 
-برای سیستم انتشار، فقط قواعد نمایش عناصر محتوایی Markdown، مثل فهرست، جدول و کد، به همان زبان بصری اضافه شده‌اند. صفحات مقاله و ارائه از قالب خواندن موجود استفاده می‌کنند؛ منبع، تاریخ شمسی، برچسب‌ها و پیوند PDF/ویدئو با همان تایپوگرافی و فاصله‌ها نمایش داده می‌شوند.
-
-## محتوای منتقل‌شده
-
-- ۱۲ نوشتهٔ پروفایل عمومی ویرگول با عنوان و لینک اصلی و تاریخ انتشار واقعی؛ متن کامل آن‌ها کپی نشده است.
-- متن نهایی نویسنده برای یادداشت شرق، بدون تغییر واژه‌ها، به Markdown منتقل شده است. تاریخ دقیق معلوم نیست و فقط سال ۱۴۰۵ درج می‌شود.
-- ۷ ارائه و یک گفت‌وگو با اطلاعات رزومه و منابع قبلاً بررسی‌شده؛ PDF واقعی هنوز دریافت نشده است.
-- سوابق شغلی از رزومه و اصلاح صریح کاربر برای نقش هم‌بنیان‌گذار طلاین.
-- شبکه‌های اجتماعی و ایمیل براساس اطلاعاتی که کاربر داده است.
-
-پیوندهای سند خصوصی، شمارهٔ تلفن، فایل‌های تألیف و پیش‌نویس‌ها به خروجی وب راه ندارند. همهٔ محتواهای منتشرشده از پوشه‌های content به‌صورت خودکار پیدا می‌شوند؛ فهرست دوم یا تغییر کد برای افزودن مطلب لازم نیست.
+The migrated collection contains 13 writings (12 external links and one local article), seven presentation pages, and one conversation. Presentation PDFs have not yet been supplied; no placeholders are published.
