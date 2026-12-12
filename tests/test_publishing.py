@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT/'scripts'))
 import build
 from content import load_content, read_markdown
 from markdown_content import render
+from wait_for_legacy_pages import pending_legacy_runs
 
 
 class PublishingTests(unittest.TestCase):
@@ -60,6 +61,15 @@ class PublishingTests(unittest.TestCase):
         self.item('presentations', 'talk', aliases=['talk'])
         with self.assertRaisesRegex(ValueError, 'conflicting alias'):
             load_content(self.root)
+
+    def test_only_unfinished_legacy_run_for_this_commit_delays_deployment(self):
+        runs = [
+            {'head_sha':'current','name':'pages build and deployment','status':'in_progress'},
+            {'head_sha':'old','name':'pages build and deployment','status':'in_progress'},
+            {'head_sha':'current','name':'Build and publish website','status':'in_progress'},
+            {'head_sha':'current','name':'pages build and deployment','status':'completed'}]
+        self.assertEqual(pending_legacy_runs(runs, 'current'), [runs[0]])
+        self.assertEqual(pending_legacy_runs(runs, 'new'), [])
 
     def test_existing_content_migrated_without_loss(self):
         data = load_content(ROOT)
