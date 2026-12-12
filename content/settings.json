@@ -1,0 +1,112 @@
+{
+  "name": "سید مصطفی افزونی",
+  "englishName": "Seyed Mustafa Afzouni",
+  "description": "وب‌سایت شخصی سید مصطفی افزونی؛ مهندس برق، کارآفرین و مدیر کسب‌وکار. نوشته‌ها، ارائه‌ها و گفت‌وگوها دربارهٔ فناوری، اقتصاد و مدیریت.",
+  "intro": [],
+  "linkedin": "https://www.linkedin.com/in/afzouni",
+  "email": "smafzouni@gmail.com",
+  "workLinks": [
+    {
+      "title": "لاین",
+      "url": "https://lineapp.ir"
+    },
+    {
+      "title": "طلاین",
+      "url": "https://taline.ir"
+    }
+  ],
+  "socialLinks": [
+    {
+      "title": "توییتر",
+      "url": "https://x.com/afzouni"
+    },
+    {
+      "title": "اینستاگرام",
+      "url": "https://www.instagram.com/smafzouni/"
+    },
+    {
+      "title": "تلگرام",
+      "url": "https://t.me/afzouni"
+    }
+  ],
+  "work": [
+    {
+      "title": "لاین",
+      "legalName": "دارایی نوین لیان نیک",
+      "url": "https://lineapp.ir",
+      "roles": [
+        {
+          "title": "مدیرعامل و عضو هیئت‌مدیره",
+          "period": "۱۴۰۵ تا امروز"
+        }
+      ]
+    },
+    {
+      "title": "طلاین",
+      "legalName": "طلوع لیان یزد نیک",
+      "url": "https://taline.ir",
+      "roles": [
+        {
+          "title": "هم‌بنیان‌گذار و رئیس هیئت‌مدیره",
+          "period": "۱۳۹۹ تا امروز"
+        },
+        {
+          "title": "دایرکتور",
+          "period": "۱۴۰۴ تا ۱۴۰۵"
+        },
+        {
+          "title": "مدیر ارشد فنی",
+          "period": "۱۴۰۲ تا ۱۴۰۴"
+        }
+      ]
+    },
+    {
+      "title": "ستون",
+      "legalName": "رایانش ابری واحد هزاردستان",
+      "url": "https://sotoon.ir",
+      "roles": [
+        {
+          "title": "مهندس دواپس و راهبر تیم",
+          "period": "۱۴۰۰ تا ۱۴۰۲"
+        }
+      ]
+    },
+    {
+      "title": "داتین",
+      "legalName": "داتیس آرین قشم",
+      "url": "https://dotin.ir",
+      "roles": [
+        {
+          "title": "مهندس دواپس",
+          "period": "۱۴۰۰"
+        }
+      ]
+    },
+    {
+      "title": "امن‌پردازان کویر یزد",
+      "legalName": null,
+      "url": "https://apk-group.net",
+      "roles": [
+        {
+          "title": "مدیر ارشد فنی",
+          "period": "۱۳۹۹ تا ۱۴۰۰"
+        },
+        {
+          "title": "راهبر تیم",
+          "period": "۱۳۹۷ تا ۱۳۹۹"
+        },
+        {
+          "title": "برنامه‌نویس",
+          "period": "۱۳۹۵ تا ۱۳۹۷"
+        }
+      ]
+    }
+  ],
+  "siteUrl": "https://afzouni.ir",
+  "customDomain": null,
+  "topics": {
+    "technology": "فناوری",
+    "business": "کسب‌وکار",
+    "life": "زندگی"
+  }
+}

@@ -1,274 +1,126 @@
-# [Minimal Mistakes Jekyll theme](https://mmistakes.github.io/minimal-mistakes/)
+# afzouni.ir
 
-[![LICENSE](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://raw.githubusercontent.com/mmistakes/minimal-mistakes/master/LICENSE)
-[![Jekyll](https://img.shields.io/badge/jekyll-%3E%3D%203.7-blue.svg)](https://jekyllrb.com/)
-[![Ruby gem](https://img.shields.io/gem/v/minimal-mistakes-jekyll.svg)](https://rubygems.org/gems/minimal-mistakes-jekyll)
-[![Tip Me via PayPal](https://img.shields.io/badge/PayPal-tip%20me-green.svg?logo=paypal)](https://www.paypal.me/mmistakes)
-[![Donate to this project using Buy Me A Coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg)](https://www.buymeacoffee.com/mmistakes)
+وب‌سایت شخصی سید مصطفی افزونی، با همان طراحی تأییدشده: فارسی و راست‌به‌چپ، قلم محلی وزیرمتن، زمینهٔ مشکی، سه دستهٔ موضوعی، فیلتر متنی و دست‌خط در فوتر.
 
-Minimal Mistakes is a flexible two-column Jekyll theme, perfect for building personal sites, blogs, and portfolios. As the name implies, styling is purposely minimalistic to be enhanced and customized by you :smile:.
+محتوا با **Markdown** و تنظیمات **JSON** مدیریت می‌شود. پنل مدیریت، پایگاه داده و سرویس جانبی وجود ندارد. خروجی HTML ایستا برای GitHub Pages ساخته می‌شود.
 
-:sparkles: See what's new in the [CHANGELOG](CHANGELOG.md).
+## انتشار یادداشت در خود گیت‌هاب
 
-**If you enjoy this theme, please consider sponsoring:**
+۱. در `content/writings/` پوشه‌ای با نام دائمی انگلیسی بسازید؛ مثلاً `my-new-note`.
+۲. فایل‌های `templates/writing/meta.json` و `templates/writing/index.md` را در آن کپی کنید.
+۳. عنوان، منبع، دسته و تاریخ را در `meta.json` و متن را در `index.md` بنویسید.
+۴. تا زمان آماده‌شدن، `status` را `draft` نگه دارید. در پایان آن را `published` کنید.
+۵. تغییر را روی شاخهٔ `master` ثبت کنید. پس از گذر آزمون‌ها، GitHub Actions خروجی را می‌سازد و در GitHub Pages منتشر می‌کند؛ Pages باید یک بار روی GitHub Actions فعال شده باشد.
 
-[!["Buy Me A Coffee"](https://user-images.githubusercontent.com/1376749/120938564-50c59780-c6e1-11eb-814f-22a0399623c5.png)](https://www.buymeacoffee.com/mmistakes)
- [![Support via PayPal](https://cdn.jsdelivr.net/gh/twolfson/paypal-github-button@1.0.0/dist/button.svg)](https://www.paypal.me/mmistakes)
+نشانی این نوشته `/writings/my-new-note/` خواهد بود. برای ثابت‌ماندن لینک، نام پوشه را پس از انتشار تغییر ندهید. فایل‌های خروجی `dist` را دستی ویرایش نکنید.
 
-**Note:** The theme uses the [jekyll-include-cache](https://github.com/benbalter/jekyll-include-cache) plugin which will need to be installed in your `Gemfile` and must be retained in the `plugins` array of `_config.yml`. Otherwise you'll encounter `Unknown tag 'include_cached'` errors at build.
+**پیش‌نویس در سایت منتشر نمی‌شود؛ اما در مخزن عمومی، خود فایل Markdown همچنان قابل‌خواندن است.**
 
-[![Minimal Mistakes live preview][2]][1]
+## نوشته‌ای که فقط به نسخهٔ اصلی لینک می‌شود
 
-[1]: https://mmistakes.github.io/minimal-mistakes/
-[2]: screenshot.png (live preview)
+از `templates/external-writing/meta.json` استفاده کنید؛ مقدار `kind` برابر `external` است. عنوان، نام رسانه و لینک کامل HTTPS را وارد کنید. این نوع نوشته به `index.md` نیاز ندارد و مانند نوشته‌های فعلی ویرگول به منبع اصلی می‌رود.
 
-![layout examples](screenshot-layouts.png)
+اگر متن کامل را داخل سایت می‌خواهید، `kind` را `local` بگذارید، متن را در `index.md` بنویسید و لینک انتشار قبلی را در `originalUrl` قرار دهید. عنوان، نویسنده و متن را از منبع اصلی حفظ کنید.
 
-## Notable features
+## افزودن ارائه و PDF
 
-- Bundled as a "theme gem" for easier installation/upgrading.
-- Compatible with GitHub Pages.
-- Support for Jekyll's built-in Sass/SCSS preprocessor.
-- Nine different skins (color variations).
-- Several responsive layout options (single, archive index, search, splash, and paginated home page).
-- Optimized for search engines with support for [Twitter Cards](https://dev.twitter.com/cards/overview) and [Open Graph](http://ogp.me/) data.
-- Optional [header images](https://mmistakes.github.io/minimal-mistakes/docs/layouts/#headers), [custom sidebars](https://mmistakes.github.io/minimal-mistakes/docs/layouts/#sidebars), [table of contents](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#table-of-contents), [galleries](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#gallery), related posts, [breadcrumb links](https://mmistakes.github.io/minimal-mistakes/docs/configuration/#breadcrumb-navigation-beta), [navigation lists](https://mmistakes.github.io/minimal-mistakes/docs/helpers/#navigation-list), and more.
-- Commenting support (powered by [Disqus](https://disqus.com/), [Facebook](https://developers.facebook.com/docs/plugins/comments), Google+, [Discourse](https://www.discourse.org/), static-based via [Staticman](https://staticman.net/), [utterances](https://utteranc.es/), and [giscus](https://giscus.app/)).
-- [Google Analytics](https://www.google.com/analytics/) support.
-- UI localized text in English (default), Arabic (عربي), Brazilian Portuguese (Português brasileiro), Catalan, Chinese, Danish, Dutch, Finnish, French (Français), German (Deutsch), Greek, Hebrew, Hindi (हिंदी), Hungarian, Indonesian, Irish (Gaeilge), Italian (Italiano), Japanese, Kiswahili, Korean, Malayalam, Myanmar (Burmese), Nepali (Nepalese), Norwegian (Norsk), Persian (فارسی), Polish, Punjabi (ਪੰਜਾਬੀ), Romanian, Russian, Slovak, Spanish (Español), Swedish, Thai, Turkish (Türkçe), and Vietnamese.
+پوشه‌ای مانند `content/presentations/my-talk/` بسازید و فایل‌های الگوی `templates/presentation/` را در آن بگذارید:
 
-## Skins (color variations)
+```text
+content/presentations/my-talk/
+├── meta.json
+├── index.md
+└── slides.pdf
+```
 
-This theme comes in nine different skins (in addition to the default one).
+در `meta.json` بنویسید:
 
-| `air` | `contrast` | `dark` |
-| --- | --- | --- |
-| [![air skin](https://mmistakes.github.io/minimal-mistakes/assets/images/air-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/air-skin-archive-large.png) | [![contrast skin](https://mmistakes.github.io/minimal-mistakes/assets/images/contrast-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/contrast-skin-archive-large.png) | [![dark skin](https://mmistakes.github.io/minimal-mistakes/assets/images/dark-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/dark-skin-archive-large.png) |
+```json
+{
+  "title": "عنوان واقعی ارائه",
+  "status": "draft",
+  "source": "نام رویداد یا میزبان",
+  "date": null,
+  "year": 1405,
+  "description": "توضیح کوتاه و واقعی ارائه",
+  "topics": ["technology"],
+  "order": 100,
+  "pdf": "slides.pdf",
+  "url": null,
+  "recordingUrl": null
+}
+```
 
-| `dirt` | `mint` | `sunrise` |
-| --- | --- | --- |
-| [![dirt skin](https://mmistakes.github.io/minimal-mistakes/assets/images/dirt-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/dirt-skin-archive-large.png) | [![mint skin](https://mmistakes.github.io/minimal-mistakes/assets/images/mint-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/mint-skin-archive-large.png) | [![sunrise skin](https://mmistakes.github.io/minimal-mistakes/assets/images/sunrise-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/sunrise-skin-archive-large.png) |
+`index.md` برای شرح و سرفصل‌هاست و در ارائه‌ها اختیاری است. `url` لینک معرفی رویداد و `recordingUrl` لینک ویدئو است؛ اگر ندارید `null` بگذارید. PDF در همان صفحه، با لینک دریافت نمایش داده می‌شود. فایل یا لینک ساختگی لازم نیست. پیش از `published` کردن، PDF واقعی را بارگذاری کنید؛ فایل گمشده ساخت را متوقف می‌کند.
 
-| `aqua` | `neon` | `plum` |
-| --- | --- | --- |
-| [![aqua skin](https://mmistakes.github.io/minimal-mistakes/assets/images/aqua-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/aqua-skin-archive-large.png) | [![neon skin](https://mmistakes.github.io/minimal-mistakes/assets/images/neon-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/neon-skin-archive-large.png) | [![plum skin](https://mmistakes.github.io/minimal-mistakes/assets/images/plum-skin-archive.png)](https://mmistakes.github.io/minimal-mistakes/assets/images/plum-skin-archive-large.png) |
+نشانی صفحه `/presentations/my-talk/` است. اکنون PDF واقعی در منابع دریافت نشده؛ هفت ارائهٔ موجود عنوان، رویداد و زمان تأییدشده و هرجا موجود است لینک معرفی دارند.
 
-## Demo pages
+## تنظیمات و دسته‌بندی
 
-| Name                                        | Description                                           |
-| ------------------------------------------- | ----------------------------------------------------- |
-| [Post with Header Image][header-image-post] | A post with a large header image. |
-| [HTML Tags and Formatting Post][html-tags-post] | A variety of common markup showing how the theme styles them. |
-| [Syntax Highlighting Post][syntax-post] | Post displaying highlighted code. |
-| [Post with a Gallery][gallery-post] | A post showing several images wrapped in `<figure>` elements. |
-| [Sample Collection Page][sample-collection] | Single page from a collection. |
-| [Categories Archive][categories-archive] | Posts grouped by category. |
-| [Tags Archive][tags-archive] | Posts grouped by tag. |
+`content/settings.json` شامل نام، توضیحات جستجو، ایمیل، شبکه‌های اجتماعی، سوابق شغلی و آدرس اصلی سایت است. متن معرفی صفحهٔ اصلی خالی است و همان‌طور می‌ماند.
 
-Additional sample posts are available under [posts archive][year-archive] on the demo site. Source files for these (and the entire demo site) can be found in [`/docs`](docs).
+دسته‌ها حداکثر سه موردند:
 
-[header-image-post]: https://mmistakes.github.io/minimal-mistakes/layout-header-image-text-readability/
-[gallery-post]: https://mmistakes.github.io/minimal-mistakes/post%20formats/post-gallery/
-[html-tags-post]: https://mmistakes.github.io/minimal-mistakes/markup/markup-html-tags-and-formatting/
-[syntax-post]: https://mmistakes.github.io/minimal-mistakes/markup-syntax-highlighting/
-[sample-collection]: https://mmistakes.github.io/minimal-mistakes/recipes/chocolate-chip-cookies/
-[categories-archive]: https://mmistakes.github.io/minimal-mistakes/categories/
-[tags-archive]: https://mmistakes.github.io/minimal-mistakes/tags/
-[year-archive]: https://mmistakes.github.io/minimal-mistakes/year-archive/
+| مقدار در `topics` | عنوان |
+| --- | --- |
+| `technology` | فناوری |
+| `business` | کسب‌وکار |
+| `life` | زندگی |
 
-## Installation
+هر مطلب یک یا چند دسته دارد. می‌توانید عنوان فارسی دسته‌ها را در تنظیمات عوض کنید؛ فیلترها نیز به‌روز می‌شوند. `order` ترتیب نمایش را تعیین می‌کند: عدد کمتر بالاتر می‌آید؛ اگر مقدار یکسان باشد، نام پوشه ملاک است. برای تازه‌ترین مطلب، عددی کمتر از بقیه بگذارید.
 
-There are three ways to install: as a [gem-based theme](https://jekyllrb.com/docs/themes/#understanding-gem-based-themes), as a [remote theme](https://blog.github.com/2017-11-29-use-any-theme-with-github-pages/) (GitHub Pages compatible), or forking/directly copying all of the theme files into your project.
+`date` تاریخ میلادی دقیق به فرم `YYYY-MM-DD` است؛ در سایت به شمسی و با ارقام فارسی نمایش داده می‌شود. اگر فقط سال شمسی را می‌دانید، `date: null` و `year: 1405` بنویسید. تاریخ نامعلوم را حدس نزنید.
 
-### Gem-based method
+## قالب Markdown
 
-With Gem-based themes, directories such as the `assets`, `_layouts`, `_includes`, and `_sass` are stored in the theme’s gem, hidden from your immediate view. Yet all of the necessary directories will be read and processed during Jekyll’s build process.
+عنوان اصلی در `meta.json` است؛ داخل متن با `##` میان‌تیتر بزنید. پاراگراف، لینک، تصویر محلی، فهرست، نقل‌قول، جدول، کد و پانویس پشتیبانی می‌شود. تصویرها و فایل‌های پیوست را در همان پوشهٔ مطلب قرار دهید و با مسیر نسبی لینک کنید:
 
-This allows for easier installation and updating as you don't have to manage any of the theme files. To install:
+```markdown
+## میان‌تیتر
 
-1. Add the following to your `Gemfile`:
+متن با **تأکید** و [لینک منبع](https://example.com).
 
-   ```ruby
-   gem "minimal-mistakes-jekyll"
-   ```
+![توضیح تصویر](figure.png)
 
-2. Fetch and update bundled gems by running the following [Bundler](http://bundler.io/) command:
+- مورد اول
+- مورد دوم
 
-   ```bash
-   bundle
-   ```
+> نقل‌قول
+```
 
-3. Set the `theme` in your project's Jekyll `_config.yml` file:
+فقط پیوست‌هایی که واقعاً در متن یا `pdf` استفاده شده‌اند وارد خروجی می‌شوند؛ فایل‌های Markdown و JSON منتشر نمی‌شوند. متن‌های کد با جهت چپ‌به‌راست و متن‌های ترکیبی با جداسازی مناسب زبان نمایش داده می‌شوند. HTML اجرایی و استایل در متن پذیرفته نمی‌شود.
 
-   ```yaml
-   theme: minimal-mistakes-jekyll
-   ```
+## پیش‌نمایش محلی
 
-To update the theme run `bundle update`.
+Python 3.9 یا بالاتر:
 
-### Remote theme method
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/build.py
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
 
-Remote themes are similar to Gem-based themes, but do not require `Gemfile` changes or whitelisting making them ideal for sites hosted with GitHub Pages.
+[پیش‌نمایش محلی](http://127.0.0.1:8080/)
 
-To install:
+برای ساخت یک پیش‌نویس با دستور:
 
-1. Create/replace the contents of your `Gemfile` with the following:
+```sh
+.venv/bin/python scripts/new_content.py writing my-new-note
+.venv/bin/python scripts/new_content.py external-writing original-article
+.venv/bin/python scripts/new_content.py presentation my-talk
+```
 
-   ```ruby
-   source "https://rubygems.org"
+ویرایش مستقیم فایل‌ها در GitHub همین نتیجه را دارد؛ استفاده از دستور ضروری نیست.
 
-   gem "github-pages", group: :jekyll_plugins
-   gem "jekyll-include-cache", group: :jekyll_plugins
-   ```
+## ساخت، آزمون و انتشار
 
-2. Add `jekyll-include-cache` to the `plugins` array of your `_config.yml`.
+- `scripts/build.py`: خواندن محتوای منتشرشده، ساخت در پوشهٔ موقت، بررسی لینک‌ها و جایگزینی خروجی فقط پس از موفقیت. خطا، پیش‌نمایش قبلی را پاک نمی‌کند.
+- `scripts/check_site.py`: لینک‌های داخلی، دارایی‌ها، تیترها، JSON-LD، sitemap و خارج‌ماندن فایل‌های تألیف را بررسی می‌کند.
+- `.github/workflows/pages.yml`: آزمون و ساخت روی درخواست تغییر؛ انتشار فقط روی `master`. اکشن‌های رسمی به شناسهٔ ثابت قفل شده‌اند.
+- `dist/`: تنها خروجی قابل‌انتشار؛ در گیت نگهداری نمی‌شود.
+- `templates/`: الگوهای پیش‌نویس برای کپی‌کردن.
+- `examples/`: نمونه‌های جداگانهٔ توسعه. `scripts/build.py --demo` آن‌ها را به `dist-demo` اضافه می‌کند؛ همهٔ صفحات این خروجی `noindex` هستند. هرگز `dist-demo` را منتشر نکنید.
 
-3. Fetch and update bundled gems by running the following [Bundler](http://bundler.io/) command:
-
-   ```bash
-   bundle
-   ```
-
-4. Add `remote_theme: "mmistakes/minimal-mistakes@4.24.0"` to your `_config.yml` file. Remove any other `theme:` or `remote_theme:` entry.
-
-**Looking for an example?** Use the [Minimal Mistakes remote theme starter](https://github.com/mmistakes/mm-github-pages-starter/generate) for the quickest method of getting a GitHub Pages hosted site up and running. Generate a new repository from the starter, replace sample content with your own, and configure as needed.
-
-## Usage
-
-For detailed instructions on how to configure, customize, add/migrate content, and more read the [theme's documentation](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/).
-
----
-
-## Contributing
-
-Found a typo in the documentation or interested in [fixing a bug](https://github.com/mmistakes/minimal-mistakes/issues)? Then by all means [submit an issue](https://github.com/mmistakes/minimal-mistakes/issues/new) or [pull request](https://help.github.com/articles/using-pull-requests/). If this is your first pull request, it may be helpful to read up on the [GitHub Flow](https://guides.github.com/introduction/flow/) first.
-
-For help with using the theme or general Jekyll support questions, please use the [Jekyll Talk forums](https://talk.jekyllrb.com/).
-
-### Pull Requests
-
-When submitting a pull request:
-
-1. Clone the repo.
-2. Create a branch off of `master` and give it a meaningful name (e.g. `my-awesome-new-feature`).
-3. Open a pull request on GitHub and describe the feature or fix.
-
-Theme documentation and demo pages can be found in the [`/docs`](docs) if submitting improvements, typo corrections, etc.
-
-## Development
-
-To set up your environment to develop this theme, run `bundle install`.
-
-To test the theme, run `bundle exec rake preview` and open your browser at `http://localhost:4000/test/`. This starts a Jekyll server using content in the `test/` directory. As modifications are made to the theme and test site, it will regenerate and you should see the changes in the browser after a refresh.
-
----
-
-## Credits
-
-### Creator
-
-**Michael Rose**
-
-- <https://mademistakes.com>
-- <https://twitter.com/mmistakes>
-- <https://github.com/mmistakes>
-
-### Icons + Demo Images:
-
-- [The Noun Project](https://thenounproject.com) -- Garrett Knoll, Arthur Shlain, and [tracy tam](https://thenounproject.com/tracytam)
-- [Font Awesome](http://fontawesome.io/)
-- [Unsplash](https://unsplash.com/)
-
-### Other:
-
-- [Jekyll](http://jekyllrb.com/)
-- [jQuery](http://jquery.com/)
-- [Susy](http://susy.oddbird.net/)
-- [Breakpoint](http://breakpoint-sass.com/)
-- [Magnific Popup](http://dimsemenov.com/plugins/magnific-popup/)
-- [FitVids.JS](http://fitvidsjs.com/)
-- [GreedyNav.js](https://github.com/lukejacksonn/GreedyNav)
-- [Smooth Scroll](https://github.com/cferdinandi/smooth-scroll)
-- [Gumshoe](https://github.com/cferdinandi/gumshoe)
-- [jQuery throttle / debounce](http://benalman.com/projects/jquery-throttle-debounce-plugin/)
-- [Lunr](http://lunrjs.com)
-
----
-
-## License
-
-The MIT License (MIT)
-
-Copyright (c) 2013-2020 Michael Rose and contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-Minimal Mistakes incorporates icons from [The Noun Project](https://thenounproject.com/) 
-creators Garrett Knoll, Arthur Shlain, and tracy tam.
-Icons are distributed under Creative Commons Attribution 3.0 United States (CC BY 3.0 US).
-
-Minimal Mistakes incorporates [Font Awesome](http://fontawesome.io/),
-Copyright (c) 2017 Dave Gandy.
-Font Awesome is distributed under the terms of the [SIL OFL 1.1](http://scripts.sil.org/OFL) 
-and [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates photographs from [Unsplash](https://unsplash.com).
-
-Minimal Mistakes incorporates [Susy](http://susy.oddbird.net/),
-Copyright (c) 2017, Miriam Eric Suzanne.
-Susy is distributed under the terms of the [BSD 3-clause "New" or "Revised" License](https://opensource.org/licenses/BSD-3-Clause).
-
-Minimal Mistakes incorporates [Breakpoint](http://breakpoint-sass.com/).
-Breakpoint is distributed under the terms of the [MIT/GPL Licenses](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [FitVids.js](https://github.com/davatron5000/FitVids.js/),
-Copyright (c) 2013 Dave Rubert and Chris Coyier.
-FitVids is distributed under the terms of the [WTFPL License](http://www.wtfpl.net/).
-
-Minimal Mistakes incorporates [Magnific Popup](http://dimsemenov.com/plugins/magnific-popup/),
-Copyright (c) 2014-2016 Dmitry Semenov, http://dimsemenov.com.
-Magnific Popup is distributed under the terms of the MIT License.
-
-Minimal Mistakes incorporates [Smooth Scroll](http://github.com/cferdinandi/smooth-scroll),
-Copyright (c) 2019 Chris Ferdinandi.
-Smooth Scroll is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [Gumshoejs](http://github.com/cferdinandi/gumshoe),
-Copyright (c) 2019 Chris Ferdinandi.
-Gumshoejs is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [jQuery throttle / debounce](http://benalman.com/projects/jquery-throttle-debounce-plugin/),
-Copyright (c) 2010 "Cowboy" Ben Alman.
-jQuery throttle / debounce is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [GreedyNav.js](https://github.com/lukejacksonn/GreedyNav),
-Copyright (c) 2015 Luke Jackson.
-GreedyNav.js is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [Jekyll Group-By-Array](https://github.com/mushishi78/jekyll-group-by-array),
-Copyright (c) 2015 Max White <mushishi78@gmail.com>.
-Jekyll Group-By-Array is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [@allejo's Pure Liquid Jekyll Table of Contents](https://allejo.io/blog/a-jekyll-toc-in-liquid-only/),
-Copyright (c) 2017 Vladimir Jimenez.
-Pure Liquid Jekyll Table of Contents is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
-
-Minimal Mistakes incorporates [Lunr](http://lunrjs.com),
-Copyright (c) 2018 Oliver Nightingale.
-Lunr is distributed under the terms of the [MIT License](http://opensource.org/licenses/MIT).
+راهنمای اتصال دامنه و بررسی مخزن در [docs/deployment.md](docs/deployment.md) است.

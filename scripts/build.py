@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Build the approved design from content/settings.json and Markdown folders."""
+import json
+from hashlib import sha256
+import re
+import shutil
+import sys
+from pathlib import Path
+from html import escape as e
+from datetime import date
+from urllib.parse import quote, urlsplit
+
+from content import load_content, local_file
+from markdown_content import render as render_markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+DEMO = '--demo' in sys.argv
+TARGET = ROOT / ('dist-demo' if DEMO else 'dist')
+OUT = ROOT / '.build-output'
+BASE = 'https://afzouni.ir'
+CSS_VERSION = sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:10]
+DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
+MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
+
+def jalali(iso):
+    # Gregorian to Jalali, based on the standard 33-year cycle algorithm.
+    gy, gm, gd = map(int, iso.split('-'))
+    gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+    gy2 = gy + 1 if gm > 2 else gy
+    days = 355666 + 365 * gy + (gy2 + 3)//4 - (gy2 + 99)//100 + (gy2 + 399)//400 + gd + gdm[gm-1]
+    jy = -1595 + 33 * (days // 12053)
+    days %= 12053
+    jy += 4 * (days // 1461)
+    days %= 1461
+    if days > 365:
+        jy += (days - 1)//365
+        days = (days - 1)%365
+    jm = 1 + days//31 if days < 186 else 7 + (days-186)//30
+    jd = 1 + days%31 if days < 186 else 1 + (days-186)%30
+    return f'{jd} {MONTHS[jm-1]} {jy}'.translate(DIGITS)
+
+def jsonld(data):
+    return json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
+
+def shell(title, description, path, body, schema, prefix='./'):
+    return f'''<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(description, quote=True)}">
+  <link rel="canonical" href="{BASE}{path}">
+  <meta property="og:type" content="{'article' if path.startswith('/writings/') and path != '/writings/' else 'website'}">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="سید مصطفی افزونی">
+  <meta property="og:title" content="{e(title, quote=True)}">
+  <meta property="og:description" content="{e(description, quote=True)}">
+  <meta property="og:url" content="{BASE}{path}">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="{prefix}assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{prefix}assets/style.css?v={CSS_VERSION}">
+  <script type="application/ld+json">{jsonld(schema)}</script>
+</head>
+<body>
+  <a class="skip" href="#content">رفتن به محتوا</a>
+  {body}
+</body>
+</html>
+'''
+
+def validate(items):
+    slugs = set()
+    for item in items:
+        if item.get('date'):
+            date.fromisoformat(item['date'])
+        if item.get('body'):
+            slug = item['slug']
+            if not slug or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in slug) or slug in slugs:
+                raise ValueError('Local writing needs a unique lowercase ASCII slug')
+            slugs.add(slug)
+        elif item.get('url') and not item['url'].startswith('https://'):
+            raise ValueError('External links need an HTTPS URL')
+
+def text(value):
+    # Isolate Latin runs without accepting HTML from content.
+    return re.sub(r'\d+(?:-\d+)+|[A-Za-z][A-Za-z0-9 .+/#-]*[A-Za-z0-9]|[A-Za-z]',
+                  lambda m: '<bdi lang="en" dir="ltr">'+m.group()+'</bdi>', e(value))
+
+def when(item):
+    if item.get('date'):
+        return f'<time datetime="{e(item["date"])}">{jalali(item["date"])}</time>'
+    if item.get('year'):
+        return f'<span>{str(item["year"]).translate(DIGITS)}</span>'
+    return ''
+
+def prose(blocks):
+    return ''.join('<h2>'+text(b['text'])+'</h2>' if isinstance(b, dict) and b['type']=='heading'
+                   else '<p>'+text(b)+'</p>' for b in blocks)
+
+TOPICS = {'technology': 'فناوری', 'business': 'کسب‌وکار', 'life': 'زندگی'}
+
+def entries(items, writing_prefix='./writings/', title_tag='h3'):
+    result = []
+    for item in items:
+        href = f"{writing_prefix}{item['slug']}/" if item.get('_local') else item.get('url')
+        label = f" aria-label=\"{e(item['title'] + ' — ' + item['linkLabel'], quote=True)}\"" if item.get('linkLabel') and not item.get('_local') else ''
+        title = f'<a href="{e(href, quote=True)}"{label}>{text(item["title"])}</a>' if href else text(item['title'])
+        topics = item.get('topics', [])
+        tags = ''.join(f'<a class="topic-link" href="?topic={key}" data-topic-select="{key}">{TOPICS[key]}</a>' for key in topics)
+        result.append(f'''<li class="entry" data-topics="{' '.join(topics)}">
+          <{title_tag} class="entry-title">{title}</{title_tag}>
+          <div class="meta"><span>{e(item['source'])}</span>{when(item)}{tags}</div>
+        </li>''')
+    return '\n'.join(result)
+
+def icon(name):
+    paths = {
+        'writing': '<path d="M5 3h11l3 3v15H5z"/><path d="M15 3v4h4M9 11h6M9 15h6"/>',
+        'presentation': '<path d="M3 4h18M5 4v12h14V4M12 16v5M8 21l4-3 4 3"/><path d="m8 12 3-3 3 2 3-4"/>',
+        'work': '<rect x="3" y="7" width="18" height="14" rx="1"/><path d="M8 7V3h8v4M3 12c6 4 12 4 18 0M10 14h4"/>',
+        'mail': '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/>',
+        'linkedin': '<path d="M5 9v11M5 4v.1M10 20V9h4v2c2-4 6-2 6 2v7M10 9v11"/>',
+        'twitter': '<path d="m4 3 12 18h4L8 3H4ZM4 21l7-8M20 3l-7 8"/>',
+        'instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.1"/>',
+        'telegram': '<path d="m3 10 18-7-4 18-6-7-4 3 1-5 13-9M8 12l3 2"/>'
+    }
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+paths[name]+'</svg>'
+
+def build():
+    global BASE, TOPICS
+    data = load_content(ROOT)
+    BASE = data['siteUrl'].rstrip('/')
+    TOPICS = data['topics']
+    if DEMO:
+        from content import collection
+        data['writings'] += collection(ROOT / 'examples', 'writings', TOPICS)
+        data['presentations'] += collection(ROOT / 'examples', 'presentations', TOPICS)
+    all_items = data['writings'] + data['presentations'] + data['conversations']
+    validate(all_items)
+    # Stage a complete build before replacing the working preview or deployable output.
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT/'assets', OUT/'assets')
+    (OUT/'.nojekyll').touch()
+    person = {'@context':'https://schema.org', '@type':'Person', '@id':BASE+'/#person', 'name': data['name'], 'alternateName':[data['englishName'],'مصطفی افزونی','Mustafa Afzouni'], 'url':BASE+'/', 'sameAs':[data['linkedin']] + [link['url'] for link in data.get('socialLinks', [])], 'description':data['description']}
+    intro = ''.join(f'<p>{text(p)}</p>' for p in data['intro'])
+    for work in data.get('workLinks', []):
+        intro = intro.replace(work['title'], f'<a href="{e(work["url"], quote=True)}">{e(work["title"])}</a>', 1)
+    if DEMO:
+        intro = '<p><strong>نسخهٔ آزمایشی طراحی — یادداشت نمونه، نوشتهٔ واقعی صاحب سایت نیست.</strong></p>' + intro
+    social_icons = {'توییتر':'twitter', 'اینستاگرام':'instagram', 'تلگرام':'telegram'}
+    socials = ''.join(f'<a href="{e(link["url"], quote=True)}">{icon(social_icons[link["title"]])}<span>{e(link["title"])}</span></a>' for link in data.get('socialLinks', []))
+    body = f'''<div class="ambient" aria-hidden="true"><span></span></div>
+  <main id="content" class="home">
+    <header class="identity"><div><h1>{e(data['name'])}</h1><p class="english" lang="en" dir="ltr">{e(data['englishName'])}</p></div><span class="site-address" lang="en" dir="ltr">{e(urlsplit(BASE).netloc)}</span></header>
+    {('<div class="intro">'+intro+'</div>') if intro else ''}
+    <nav class="home-index" aria-label="بخش‌های سایت">
+      <a href="./writings/">{icon("writing")}<span class="nav-title">یادداشت‌ها</span><span class="nav-caption">متن‌ها و نوشته‌های منتشرشده</span></a>
+      <a href="./presentations/">{icon("presentation")}<span class="nav-title">ارائه‌ها</span><span class="nav-caption">سخنرانی‌ها و گفت‌وگوها</span></a>
+      <a href="./work/">{icon("work")}<span class="nav-title">فعالیت‌های شغلی</span><span class="nav-caption">مسئولیت‌ها و مسیر حرفه‌ای</span></a>
+    </nav>
+    <section class="contact" aria-labelledby="contact"><h2 id="contact">ارتباط</h2>
+      <div class="contact-links"><a href="mailto:{e(data['email'], quote=True)}">{icon("mail")}<bdi dir="ltr" lang="en">{e(data['email'])}</bdi></a><a href="{e(data['linkedin'], quote=True)}">{icon("linkedin")}<span>لینکدین</span></a>{socials}</div>
+    </section>
+    <footer class="personal-footer"><p lang="en" dir="ltr"><abbr title="Excel Engineer">EE</abbr><span>Excel Engineer</span></p><span class="handwritten-name" role="img" aria-label="دست‌خط سید مصطفی افزونی"></span></footer>
+  </main>
+'''
+    (OUT/'index.html').write_text(shell(data['name']+' | '+data['englishName'], data['description'], '/', body, person))
+    urls = ['/', '/writings/', '/presentations/', '/work/']
+    def index_page(path, title, description, content):
+        dest = OUT/path.strip('/')
+        dest.mkdir(parents=True, exist_ok=True)
+        filters = ''
+        if path in ['/writings/', '/presentations/']:
+            selected = data['writings'] if path == '/writings/' else data['presentations'] + data['conversations']
+            keys = [key for key in TOPICS if any(key in item.get('topics', []) for item in selected)]
+            choices = []
+            for i,key in enumerate(keys):
+                separator = ' یا ' if i == len(keys)-1 and i else '، ' if i else ''
+                choices.append(separator+f'<a href="?topic={key}" data-topic-select="{key}">{TOPICS[key]}</a>')
+            filters = '<div class="filter-sentence" data-filter-ui hidden><span>از دریچهٔ '+''.join(choices)+'</span><a class="filter-reset" href="?" data-topic-select="all" hidden>همه را ببین</a></div><p class="filter-status" role="status" aria-live="polite" data-filter-status></p><p class="filter-empty" data-filter-empty hidden>در این موضوع هنوز مطلبی ثبت نشده است.</p>'
+        page_body = f'''<main id="content" class="collection"><a class="back" href="../">{e(data['name'])}</a>
+        <header class="collection-header">{icon({"/writings/":"writing", "/presentations/":"presentation", "/work/":"work"}[path])}<h1>{title}</h1></header>{filters}{content}
+        </main>'''
+        schema = {'@context':'https://schema.org', '@type':'CollectionPage', 'name':title, 'url':BASE+path, 'inLanguage':'fa'}
+        html = shell(title+' | '+data['name'], description, path, page_body, [person,schema], '../')
+        if filters:
+            html = html.replace('</body>', f'<script src="../assets/filter.js?v={sha256((ROOT/"assets/filter.js").read_bytes()).hexdigest()[:10]}" defer></script>\n</body>')
+        (dest/'index.html').write_text(html)
+    index_page('/writings/', 'یادداشت‌ها', 'یادداشت‌های سید مصطفی افزونی دربارهٔ فناوری، اقتصاد و کسب‌وکار.',
+               '<ul>'+entries(data['writings'], './', 'h2')+'</ul>')
+    talks = '<ul>'+entries(data['presentations'], './', title_tag='h2')+'</ul>'
+    if data['conversations']:
+        talks += '<section aria-labelledby="conversations"><h2 id="conversations">گفت‌وگوها</h2><ul>'+entries(data['conversations'])+'</ul></section>'
+    index_page('/presentations/', 'ارائه‌ها', 'ارائه‌ها و گفت‌وگوهای سید مصطفی افزونی.', talks)
+    work_entries = []
+    for work in data.get('work', []):
+        legal = '<p class="work-legal">'+e(work['legalName'])+'</p>' if work.get('legalName') else ''
+        roles = ''.join('<li><span>'+e(role['title'])+'</span><span class="work-period">'+e(role['period'])+'</span></li>' for role in work['roles'])
+        work_entries.append(f'''<li class="work-entry"><h2 class="work-name"><a href="{e(work['url'], quote=True)}">{e(work['title'])}</a></h2>{legal}<ul class="work-roles">{roles}</ul></li>''')
+    index_page('/work/', 'فعالیت‌های شغلی', 'مسیر کاری سید مصطفی افزونی؛ از توسعهٔ نرم‌افزار و زیرساخت تا راهبری کسب‌وکار.', '<ul>'+''.join(work_entries)+'</ul>')
+    for kind, heading in [('writings', 'یادداشت‌ها'), ('presentations', 'ارائه‌ها')]:
+        for item in data[kind]:
+            if not item.get('_local'):
+                continue
+            path = f"/{kind}/{item['slug']}/"
+            dest = OUT/kind/item['slug']
+            dest.mkdir(parents=True)
+            content = render_markdown(item, dest)
+            resource_links = []
+            if item.get('pdf'):
+                resource_links.append(f'<a href="{quote(item["pdf"], safe="/")}" type="application/pdf">دریافت فایل ارائه (PDF)</a>')
+            original = item.get('originalUrl') or item.get('url')
+            if original:
+                label = item.get('linkLabel') or ('نسخهٔ منتشرشده' if kind == 'writings' else 'معرفی رویداد')
+                resource_links.append(f'<a href="{e(original, quote=True)}">{e(label)}</a>')
+            if item.get('recordingUrl'):
+                resource_links.append(f'<a href="{e(item["recordingUrl"], quote=True)}">تماشای ارائه</a>')
+            resources = '<div class="content-resources">'+''.join(resource_links)+'</div>' if resource_links else ''
+            topics = ''.join(f'<a class="topic-link" href="../?topic={key}">{TOPICS[key]}</a>' for key in item.get('topics', []))
+            body = f'''<main id="content" class="article"><nav class="article-nav" aria-label="مسیر صفحه"><a class="back" href="../../">{e(data['name'])}</a><a class="back" href="../">{heading}</a></nav>
+            <article><header><h1>{text(item['title'])}</h1><div class="meta"><span>{e(data['name'])}</span><span>{e(item['source'])}</span>{when(item)}{topics}</div></header>
+            {resources}<div class="prose">{content}</div></article></main>'''
+            schema = {'@context':'https://schema.org', '@type':'Article' if kind == 'writings' else 'CreativeWork', 'headline':item['title'],'name':item['title'], 'author':{'@id':BASE+'/#person'}, 'mainEntityOfPage':BASE+path, 'inLanguage':'fa'}
+            if item.get('date'):
+                schema['datePublished'] = item['date']
+            if item.get('pdf'):
+                schema['encoding'] = {'@type':'MediaObject','contentUrl':BASE+path+quote(item['pdf'], safe='/'),'encodingFormat':'application/pdf'}
+            (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, body, [person,schema], '../../'))
+            urls.append(path)
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc></url>' for p in urls)+'</urlset>\n')
+    (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    (OUT/'404.html').write_text(shell('صفحه پیدا نشد | سید مصطفی افزونی','صفحهٔ موردنظر پیدا نشد.','/404.html','<main id="content"><h1>صفحه پیدا نشد.</h1><p>ممکن است نشانی تغییر کرده باشد.</p><a href="/">بازگشت به صفحهٔ اصلی</a></main>',person, '/').replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n  <meta name="theme-color"'))
+    if DEMO:
+        for page in OUT.rglob('*.html'):
+            page.write_text(page.read_text().replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">'))
+        (OUT/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+    if data.get('customDomain') and not DEMO:
+        domain = data['customDomain']
+        if domain != urlsplit(BASE).netloc:
+            raise ValueError('customDomain must match the siteUrl hostname')
+        (OUT/'CNAME').write_text(domain+'\n')
+    from check_site import check_site
+    check_site(OUT)
+    if TARGET.exists():
+        shutil.rmtree(TARGET)
+    OUT.rename(TARGET)
+    print(f'Built and checked {len(urls)} page(s) in {TARGET}')
+
+if __name__ == '__main__':
+    try:
+        build()
+    except (ValueError, OSError) as exc:
+        print(f'Build failed: {exc}', file=sys.stderr)
+        sys.exit(1)
