@@ -9,5 +9,6 @@ status: published
 order: 10
 description: ارائهٔ «زورآوری؛ داستان رگولاتوری طلای آنلاین» از سید مصطفی افزونی در
   فیناپ ۲۳، دربارهٔ تنظیم‌گری بازار طلای آنلاین.
+pdf: /files/online-gold-regulation.pdf
 ---
 

@@ -19,11 +19,11 @@ Dates are not refreshed merely because the site is rebuilt. An optional `updated
 ## Verified and remaining
 
 - The apex domain responds over HTTPS. HTTP redirects to HTTPS. Public robots.txt and sitemap endpoints were checked. A nonexistent URL returns an actual 404.
-- `www.afzouni.ir` did not resolve during this audit. At the DNS provider, add `www` as a CNAME to `afzouni.github.io`, then verify the redirect and HTTPS certificate. No DNS-provider session is connected here, so this record was not changed.
+- `www.afzouni.ir` did not resolve during the initial audit; the owner subsequently confirmed its redirect was configured. At the DNS provider, add `www` as a CNAME to `afzouni.github.io`, then verify the redirect and HTTPS certificate. No DNS-provider session is connected here, so this record was not changed.
 - GitHub Pages should use **GitHub Actions** as its publishing source. The older branch deployment was still observed in earlier runs; deleting theme files does not change that repository setting. Avoid parallel source/artifact deployments.
-- Verify `afzouni.ir` in Google Search Console, submit `https://afzouni.ir/sitemap.xml`, and inspect the homepage plus representative writings. Search Console, real-user Core Web Vitals, and actual Google-selected canonicals were not accessible in this session. Local schema checks are not Google's Rich Results Test.
+- The owner subsequently confirmed Google Search Console setup was complete. Submit `https://afzouni.ir/sitemap.xml`, and inspect the homepage plus representative writings. Search Console, real-user Core Web Vitals, and actual Google-selected canonicals were not accessible in this session. Local schema checks are not Google's Rich Results Test.
 - These are the author’s republications of writings also available on Virgool/Shargh. They retain a self-canonical and a clear original-source link. Google may still choose another version in a duplicate cluster; no blanket external canonical or noindex was applied to the author’s archive.
-- Presentation pages still lack actual PDFs and detailed notes for most talks. Attach the original PDFs and authentic summaries when available; no filler text was added to make those pages appear substantive.
+- Four presentation pages now have their original PDFs; the other three still lack PDFs, and detailed notes remain limited. Attach the original PDFs and authentic summaries when available; no filler text was added to make those pages appear substantive.
 - Historical technical articles keep their original publication dates. Their technical instructions were not recertified against current software versions in this SEO task.
 
 ## Maintaining metadata

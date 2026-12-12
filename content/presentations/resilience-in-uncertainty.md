@@ -11,5 +11,6 @@ status: published
 order: 30
 description: ارائهٔ «پایداری در ناپایداری» از سید مصطفی افزونی؛ روایت و درس‌هایی از
   جنگ ۱۲ روزه در فیناپ گلد.
+pdf: /files/resilience-in-uncertainty.pdf
 ---
 
