@@ -9,5 +9,6 @@ status: published
 order: 20
 description: ارائهٔ سید مصطفی افزونی در رمزآتی ۲ با موضوع نقش طلای آنلاین در دموکراتیزه‌کردن
   دارایی و دسترسی به آن.
+pdf: /files/financial-democratization.pdf
 ---
 

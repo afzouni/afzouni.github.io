@@ -63,7 +63,7 @@ class PublishingTests(unittest.TestCase):
 
     def test_existing_content_migrated_without_loss(self):
         data = load_content(ROOT)
-        self.assertEqual([len(data[k]) for k in ['writings','presentations','conversations']], [13,7,1])
+        self.assertEqual([len(data[k]) for k in ['writings','presentations','conversations']], [13,9,1])
         local = next(x for x in data['writings'] if x['slug'] == 'digital-economy-regulation')
         self.assertEqual(local['slug'], 'digital-economy-regulation')
         self.assertEqual(local['markdown'].count('\n## '), 6)

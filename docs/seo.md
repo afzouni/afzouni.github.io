@@ -4,7 +4,7 @@ Reviewed on 2026-12-13 (Asia/Tehran). The approved design and author’s article
 
 ## Implemented
 
-- Unique titles and page-specific Persian descriptions across 24 canonical pages. All 13 writings and seven presentations have explicit descriptions in their Markdown front matter. Archive and career descriptions identify their actual content.
+- Unique titles and page-specific Persian descriptions across 26 canonical pages. All 13 writings and nine presentations have explicit descriptions in their Markdown front matter. Archive and career descriptions identify their actual content.
 - Stable HTTPS canonical URLs. Topic query parameters consolidate to their archive URL. Twelve old writing URLs keep immediate redirects and canonical targets, with noindex; they are excluded from the sitemap.
 - Consistent author identity and public social profiles using Person, ProfilePage, and WebSite structured data. Articles include author name and profile URL, publication dates when known, description, original source, and relevant images. Collections expose their entries through ItemList. BreadcrumbList matches the existing page navigation.
 - Open Graph and Twitter cards, with relevant article images and image dimensions where available. Pages without a relevant image do not advertise a fabricated cover.
@@ -23,7 +23,7 @@ Dates are not refreshed merely because the site is rebuilt. An optional `updated
 - GitHub Pages should use **GitHub Actions** as its publishing source. The older branch deployment was still observed in earlier runs; deleting theme files does not change that repository setting. Avoid parallel source/artifact deployments.
 - The owner subsequently confirmed Google Search Console setup was complete. Submit `https://afzouni.ir/sitemap.xml`, and inspect the homepage plus representative writings. Search Console, real-user Core Web Vitals, and actual Google-selected canonicals were not accessible in this session. Local schema checks are not Google's Rich Results Test.
 - These are the author’s republications of writings also available on Virgool/Shargh. They retain a self-canonical and a clear original-source link. Google may still choose another version in a duplicate cluster; no blanket external canonical or noindex was applied to the author’s archive.
-- Four presentation pages now have their original PDFs; the other three still lack PDFs, and detailed notes remain limited. Attach the original PDFs and authentic summaries when available; no filler text was added to make those pages appear substantive.
+- Eight presentation pages now have their original PDFs; only the Spark “Building for millions” talk lacks its PDF, and detailed notes remain limited. Attach the original PDFs and authentic summaries when available; no filler text was added to make those pages appear substantive.
 - Historical technical articles keep their original publication dates. Their technical instructions were not recertified against current software versions in this SEO task.
 
 ## Maintaining metadata
