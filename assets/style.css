@@ -118,7 +118,7 @@ main { position: relative; z-index: 1; }
 @media (max-width: 600px) { .personal-footer { margin-top: 32px; padding-top: 10px; } }
 @media print { .ambient { display: none; } }
 .personal-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.handwritten-name { display: block; width: 132px; height: 132px; flex: 0 0 auto; background-color: var(--foreground); -webkit-mask: url('./handwritten-name-v2.png') center / contain no-repeat; mask: url('./handwritten-name-v2.png') center / contain no-repeat; }
+.handwritten-name { display: block; width: 132px; height: 132px; flex: 0 0 auto; background: var(--background) url('./handwritten-name-v3.png') center / contain no-repeat; }
 @media (max-width: 600px) { .handwritten-name { width: 112px; height: 112px; } }
 .personal-footer { flex-direction: column; justify-content: flex-start; gap: 13px; }
 .personal-footer p { justify-content: center; }
