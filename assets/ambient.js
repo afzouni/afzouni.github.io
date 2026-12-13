@@ -1,5 +1,5 @@
 (() => {
-  const config = { desktop: 30, mobile: 12, duration: 48, opacity: .16, contentOpacity: .45, fontSize: 12, fps: 24 };
+  const config = { desktop: 30, mobile: 12, duration: 48, opacity: .34, contentOpacity: .6, fontSize: 15, fps: 24 };
   const canvas = document.querySelector('canvas.ambient');
   if (!canvas) return;
   const context = canvas.getContext('2d');
