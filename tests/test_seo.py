@@ -94,6 +94,10 @@ class SEOTests(unittest.TestCase):
         self.assertEqual(galton.meta['og:type'], ['article'])
         self.assertIn('<math', (self.output/'en/galton/index.html').read_text())
         self.assertIn('https://afzouni.ir/en/galton/', (self.output/'sitemap.xml').read_text())
+        work = (self.output/'en/work/index.html').read_text()
+        self.assertIn('2020–present', work)
+        self.assertIn('Gregorian years are approximate', work)
+        self.assertNotIn('1405 SH', work)
 
     def test_external_links_and_ambient_pattern_across_pages(self):
         class Anchors(HTMLParser):

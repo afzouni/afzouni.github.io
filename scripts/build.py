@@ -420,7 +420,7 @@ def build():
         work_entries_en.append(f'<li class="work-entry"><h2 class="work-name"><a href="{e(work["url"], quote=True)}">{e(work["title"])}</a></h2>{legal}<ul class="work-roles">{roles}</ul></li>')
     en_work_body = f'''<main id="content" class="collection">{page_top(en_work_path, 'en', en_name)}
       <header class="collection-header">{icon('work')}<h1>Professional work</h1></header>
-      <p class="work-calendar-note">Years follow the Solar Hijri calendar (SH).</p><ul>{''.join(work_entries_en)}</ul></main>'''
+      <p class="work-calendar-note">Gregorian years are approximate because the source records specify years without months.</p><ul>{''.join(work_entries_en)}</ul></main>'''
     en_work_schema = {'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+en_work_path+'#page','name':'Professional work','description':english['workDescription'],'url':BASE+en_work_path,'inLanguage':'en','isPartOf':{'@id':BASE+'/#website'}}
     en_work_dest = en_root/'work'
     en_work_dest.mkdir()

@@ -8,7 +8,7 @@
       "legalName": "Daraei Novin Lian Nik",
       "url": "https://lineapp.ir",
       "roles": [
-        {"title": "CEO and board member", "period": "1405 SH–present"}
+        {"title": "CEO and board member", "period": "2026–present"}
       ]
     },
     {
@@ -16,9 +16,9 @@
       "legalName": "Tolou Lian Yazd Nik",
       "url": "https://taline.ir",
       "roles": [
-        {"title": "Co-founder and chair of the board", "period": "1399 SH–present"},
-        {"title": "Director", "period": "1404–1405 SH"},
-        {"title": "Chief technology officer", "period": "1402–1404 SH"}
+        {"title": "Co-founder and chair of the board", "period": "2020–present"},
+        {"title": "Director", "period": "2025–2026"},
+        {"title": "Chief technology officer", "period": "2023–2025"}
       ]
     },
     {
@@ -26,7 +26,7 @@
       "legalName": "Hezardastan Cloud Computing",
       "url": "https://sotoon.ir",
       "roles": [
-        {"title": "DevOps engineer and team lead", "period": "1400–1402 SH"}
+        {"title": "DevOps engineer and team lead", "period": "2021–2023"}
       ]
     },
     {
@@ -34,7 +34,7 @@
       "legalName": "Datis Arian Qeshm",
       "url": "https://dotin.ir",
       "roles": [
-        {"title": "DevOps engineer", "period": "1400 SH"}
+        {"title": "DevOps engineer", "period": "2021"}
       ]
     },
     {
@@ -42,9 +42,9 @@
       "legalName": null,
       "url": "https://apk-group.net",
       "roles": [
-        {"title": "Chief technology officer", "period": "1399–1400 SH"},
-        {"title": "Team lead", "period": "1397–1399 SH"},
-        {"title": "Software developer", "period": "1395–1397 SH"}
+        {"title": "Chief technology officer", "period": "2020–2021"},
+        {"title": "Team lead", "period": "2018–2020"},
+        {"title": "Software developer", "period": "2016–2018"}
       ]
     }
   ]
