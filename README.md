@@ -64,7 +64,7 @@ order: 10
 Optional presentation notes or context.
 ```
 
-Upload the actual PDF to `public/files/presentation-slug.pdf`. The front matter path starts with `/files/`, without `public`. PDF, announcement URL, recording URL, and body are all optional. A presentation always gets a page at `/presentations/presentation-slug/`. Configuring `pdf` adds a self-hosted PDF.js desktop viewer that displays one page at a time, with previous/next controls, plus separate view/download links. On phones (600px and below), the viewer is hidden and both links remain available. The vendored PDF.js license is in `assets/pdfjs/LICENSE`.
+Upload the actual PDF to `public/files/presentation-slug.pdf`. The front matter path starts with `/files/`, without `public`. PDF, announcement URL, recording URL, and body are all optional. A presentation always gets a page at `/presentations/presentation-slug/`. Configuring `pdf` generates one image per PDF page at build time, preserving the slide layout in the desktop viewer with previous/next controls. Separate links open and download the original PDF. On phones (600px and below), the viewer is hidden and both links remain available. Generated slide images are build artifacts; only the Markdown and optional PDF belong in the source repository.
 
 Images and other supported attachments can also live in `public/files/`, referenced in Markdown as `![Description](/files/figure.png)`. Only files referenced by published entries are copied; the build does **not** publish the entire `public` directory.
 

@@ -13,6 +13,7 @@ from urllib.parse import quote, urlsplit
 from content import load_content
 from markdown_content import render as render_markdown
 from seo import article_images, breadcrumbs
+from slide_images import render_slides
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = '--demo' in sys.argv
@@ -248,14 +249,16 @@ def build():
                 pdf_url = quote(item['pdf'], safe='/')+'?v='+pdf_version
                 resource_links.append(f'<a href="{pdf_url}" type="application/pdf" target="_blank" rel="noopener">مشاهدهٔ PDF</a>')
                 resource_links.append(f'<a href="{pdf_url}" type="application/pdf" download>دانلود PDF</a>')
-                pdf_viewer = f'''<section class="pdf-viewer" data-pdf-url="{e(pdf_url, quote=True)}" aria-label="{e('نمایش صفحه‌به‌صفحهٔ PDF: '+item['title'], quote=True)}">
-                  <div class="pdf-page"><canvas aria-label="صفحهٔ PDF"></canvas></div>
+                slide_path = f'/files/slides/{item["slug"]}-{pdf_version}/'
+                slide_count, (slide_width, slide_height) = render_slides(OUT/item['pdf'].lstrip('/'), OUT/slide_path.lstrip('/'))
+                pdf_viewer = f'''<section class="pdf-viewer" data-slide-path="{slide_path}" data-page-count="{slide_count}" data-slide-title="{e(item['title'], quote=True)}" aria-label="{e('نمایش صفحه‌به‌صفحهٔ PDF: '+item['title'], quote=True)}">
+                  <div class="pdf-page"><img src="{slide_path}1.webp" width="{slide_width}" height="{slide_height}" alt="اسلاید ۱: {e(item['title'], quote=True)}" decoding="async"></div>
                   <nav class="pdf-controls" aria-label="ورق‌زدن ارائه">
                     <button type="button" data-pdf-prev disabled aria-label="صفحهٔ قبل">→</button>
-                    <span class="pdf-count" role="status" aria-live="polite">در حال بارگذاری…</span>
-                    <button type="button" data-pdf-next disabled aria-label="صفحهٔ بعد">←</button>
+                    <span class="pdf-count" role="status" aria-live="polite">صفحهٔ ۱ از {str(slide_count).translate(DIGITS)}</span>
+                    <button type="button" data-pdf-next{' disabled' if slide_count == 1 else ''} aria-label="صفحهٔ بعد">←</button>
                   </nav>
-                  <p class="pdf-error" hidden>نمایش فایل ممکن نشد. از پیوند «مشاهدهٔ PDF» استفاده کنید.</p>
+                  <p class="pdf-error" hidden>نمایش اسلاید ممکن نشد. از پیوند «مشاهدهٔ PDF» استفاده کنید.</p>
                 </section>'''
             original = item.get('originalUrl') or item.get('url')
             if original:

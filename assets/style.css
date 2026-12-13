@@ -155,7 +155,7 @@ main { position: relative; z-index: 1; }
 .article-source { border-top: 1px solid var(--subtle); margin-top: 40px; padding-top: 20px; font-size: 14px; color: var(--muted); }
 .pdf-viewer { margin-block: 28px 40px; }
 .pdf-page { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 340px; border: 1px solid var(--subtle); background: var(--background); }
-.pdf-page canvas { display: block; max-width: 100%; }
+.pdf-page img { display: block; max-width: 100%; height: auto; }
 .pdf-controls { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 14px; }
 .pdf-controls button { width: 40px; height: 40px; border: 1px solid var(--subtle); background: var(--background); color: var(--foreground); font: inherit; cursor: pointer; }
 .pdf-controls button:hover:not(:disabled) { border-color: var(--foreground); }

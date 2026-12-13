@@ -8,7 +8,7 @@ Every build validates generated links and fragments, unique IDs, a single page t
 
 The existing desktop and mobile design was reviewed before this content-format change. The publishing migration does not change the visual templates or styles.
 
-The Virgool import was compared against each source article: all 12 bodies retain their text (ignoring whitespace), all 46 image occurrences are present, and highlighted code retains its line structure. Images were downloaded from the original source and are published as local assets. The full-build test checks the single-page PDF viewer markup, download control, source-link placement, and draft asset exclusion. A browser check confirmed PDF.js rendered page 1 of a 54-page presentation and the next control advanced to page 2.
+The Virgool import was compared against each source article: all 12 bodies retain their text (ignoring whitespace), all 46 image occurrences are present, and highlighted code retains its line structure. Images were downloaded from the original source and are published as local assets. The full-build test checks that a PDF page image is generated, the single-page viewer markup and download link exist, source links follow article text, and draft assets are excluded. A browser check of the earlier PDF.js viewer found its glyph rendering unsuitable for these presentation files, so the viewer now uses rasterized PDF pages.
 
 Readable English filenames replace the original Virgool hashes. Previous writing URLs redirect to the new routes, with noindex and the new canonical URL. Tests cover redirects, sitemap exclusion, and alias conflicts. The Shargh source link was verified against its article title and author.
 

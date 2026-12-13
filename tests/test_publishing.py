@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import fitz
 from html import unescape
 from pathlib import Path
 from unittest.mock import patch
@@ -126,8 +127,10 @@ class PublishingTests(unittest.TestCase):
         article = self.item('writings','article',kind='local',originalUrl='https://virgool.ir/@afzouni/original',aliases=['old-article'])
         self.body(article, '## عنوان\n\nمتن منتشرشده.')
         talk = self.item('presentations','talk',pdf='/files/slides.pdf')
-        # Header-only binary fixture tests asset routing, not PDF rendering.
-        self.asset('slides.pdf', b'%PDF-1.4\n%%EOF\n')
+        with fitz.open() as pdf:
+            page = pdf.new_page(width=400, height=225)
+            page.insert_text((40, 80), 'One slide')
+            self.asset('slides.pdf', pdf.tobytes())
         self.item('writings','secret',kind='local',status='draft',pdf='/files/secret.pdf')
         self.asset('secret.pdf', b'%PDF-1.4\nPRIVATE DRAFT FILE')
         with patch.multiple(build,ROOT=self.root,TARGET=self.root/'dist',OUT=self.root/'.build-output',DEMO=False):
@@ -135,8 +138,10 @@ class PublishingTests(unittest.TestCase):
             html = (self.root/'dist/presentations/talk/index.html').read_text()
             self.assertIn('slides.pdf',html)
             self.assertIn('application/pdf',html)
-            self.assertIn('<canvas aria-label="صفحهٔ PDF">', html)
-            self.assertRegex(html, r'data-pdf-url="/files/slides\.pdf\?v=[a-f0-9]{12}"')
+            self.assertRegex(html, r'data-slide-path="/files/slides/talk-[a-f0-9]{12}/"')
+            self.assertIn('data-page-count="1"', html)
+            self.assertIn('1.webp', html)
+            self.assertTrue(next((self.root/'dist/files/slides').glob('talk-*/1.webp')).is_file())
             self.assertIn('data-pdf-prev', html)
             self.assertIn('data-pdf-next', html)
             self.assertIn('pdf-viewer.js', html)
