@@ -1,5 +1,5 @@
 (() => {
-  const config = { desktop: 30, mobile: 14, symbolRatio: .2, duration: 48, opacity: .34, symbolOpacity: .20, accumulation: 100, mobileAccumulation: 40, fps: 24, steps: 12 };
+  const config = { desktop: 30, mobile: 14, symbolRatio: .2, duration: 48, opacity: .58, symbolOpacity: .38, accumulation: 100, mobileAccumulation: 40, fps: 24, steps: 12 };
   const canvas = document.querySelector('canvas.ambient');
   if (!canvas) return;
   const context = canvas.getContext('2d');
@@ -22,7 +22,7 @@
     const points = [width / 2 + (Math.random() - .5) * 12];
     const stride = Math.min(width * .065, 52);
     for (let i = 0; i < config.steps; i++) points.push(points.at(-1) + (Math.random() < .5 ? -stride : stride));
-    particles.push({ points, age: 0, duration: config.duration * (.85 + Math.random() * .3), symbol: Math.random() < config.symbolRatio ? symbols[Math.floor(Math.random() * symbols.length)] : '', radius: .55 + Math.random() * .35 });
+    particles.push({ points, age: 0, duration: config.duration * (.85 + Math.random() * .3), symbol: Math.random() < config.symbolRatio ? symbols[Math.floor(Math.random() * symbols.length)] : '', radius: 1.2 + Math.random() * .35 });
   }
   function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; }
   function sync() {
@@ -38,7 +38,7 @@
     const limit = mobile ? config.mobile : config.desktop;
     if (elapsed >= next && particles.length < limit) { spawn(); next = elapsed + config.duration / limit; }
     context.clearRect(0, 0, width, height);
-    context.fillStyle = '#F0F0FA'; context.font = '10px Vazirmatn, serif';
+    context.fillStyle = '#F0F0FA'; context.font = '14px Vazirmatn, serif';
     for (const p of particles) {
       p.age += dt;
       const progress = Math.min(p.age / p.duration, 1);
@@ -46,7 +46,7 @@
       const smooth = t * t * (3 - 2 * t);
       const x = p.points[index] + (p.points[index + 1] - p.points[index]) * smooth;
       const y = progress * (height - 20);
-      const quiet = content && x > content.left && x < content.right ? .6 : 1;
+      const quiet = content && x > content.left && x < content.right ? .75 : 1;
       context.globalAlpha = (p.symbol ? config.symbolOpacity * Math.max(0, 1 - progress * 1.3) : config.opacity) * quiet * Math.min(progress * 12, 1);
       if (p.symbol) context.fillText(p.symbol, x, y);
       else { context.beginPath(); context.arc(x, y, p.radius, 0, Math.PI * 2); context.fill(); }
@@ -59,7 +59,7 @@
     particles = particles.filter(p => p.age < p.duration);
     for (const d of deposits) {
       d.age += dt; context.globalAlpha = config.opacity * .65 * Math.sin(Math.PI * Math.min(d.age / d.life, 1));
-      context.beginPath(); context.arc(d.x, d.y, .65, 0, Math.PI * 2); context.fill();
+      context.beginPath(); context.arc(d.x, d.y, 1, 0, Math.PI * 2); context.fill();
     }
     deposits = deposits.filter(d => d.age < d.life);
   }
