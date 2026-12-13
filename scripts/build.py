@@ -248,7 +248,15 @@ def build():
                 pdf_url = quote(item['pdf'], safe='/')+'?v='+pdf_version
                 resource_links.append(f'<a href="{pdf_url}" type="application/pdf" target="_blank" rel="noopener">مشاهدهٔ PDF</a>')
                 resource_links.append(f'<a href="{pdf_url}" type="application/pdf" download>دانلود PDF</a>')
-                pdf_viewer = f'<div class="pdf-viewer"><iframe src="{pdf_url}#view=FitH" title="{e("نمایش PDF: "+item["title"], quote=True)}" loading="lazy"></iframe></div>'
+                pdf_viewer = f'''<section class="pdf-viewer" data-pdf-url="{e(pdf_url, quote=True)}" aria-label="{e('نمایش صفحه‌به‌صفحهٔ PDF: '+item['title'], quote=True)}">
+                  <div class="pdf-page"><canvas aria-label="صفحهٔ PDF"></canvas></div>
+                  <nav class="pdf-controls" aria-label="ورق‌زدن ارائه">
+                    <button type="button" data-pdf-prev disabled aria-label="صفحهٔ قبل">→</button>
+                    <span class="pdf-count" role="status" aria-live="polite">در حال بارگذاری…</span>
+                    <button type="button" data-pdf-next disabled aria-label="صفحهٔ بعد">←</button>
+                  </nav>
+                  <p class="pdf-error" hidden>نمایش فایل ممکن نشد. از پیوند «مشاهدهٔ PDF» استفاده کنید.</p>
+                </section>'''
             original = item.get('originalUrl') or item.get('url')
             if original:
                 label = item.get('linkLabel') or ('نسخهٔ منتشرشده' if kind == 'writings' else 'معرفی رویداد')
@@ -284,6 +292,9 @@ def build():
             html = shell(item['title']+' | '+data['name'], item['description'], path, body, [person,schema,page_schema,breadcrumbs(BASE,'/'+kind+'/',heading,item['title'],path)], '../../', image=images[0] if images else None)
             if item.get('date') and kind == 'writings':
                 html = html.replace('</head>', f'<meta property="article:published_time" content="{item["date"]}"></head>')
+            if item.get('pdf'):
+                viewer_version = sha256((ROOT/'assets/pdf-viewer.js').read_bytes()).hexdigest()[:10]
+                html = html.replace('</body>', f'<script type="module" src="../../assets/pdf-viewer.js?v={viewer_version}"></script>\n</body>')
             (dest/'index.html').write_text(html)
             urls.append(path)
             for alias in item.get('aliases', []):
