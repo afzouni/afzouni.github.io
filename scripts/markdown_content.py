@@ -10,7 +10,7 @@ import markdown
 from content import public_file
 from seo import image_size
 
-ALLOWED = {'p', 'h2', 'h3', 'h4', 'h5', 'h6', 'br', 'hr', 'strong', 'em', 'ul', 'ol', 'li', 'pre', 'code', 'blockquote', 'a', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'del', 'sup', 'div', 'span', 'dl', 'dt', 'dd', 'abbr'}
+ALLOWED = {'p', 'h2', 'h3', 'h4', 'h5', 'h6', 'br', 'hr', 'strong', 'em', 'ul', 'ol', 'li', 'pre', 'code', 'blockquote', 'a', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'del', 'sup', 'div', 'span', 'dl', 'dt', 'dd', 'abbr', 'math', 'mrow', 'mi', 'mn', 'mo', 'mfrac', 'msqrt', 'msup', 'msub', 'msubsup', 'mstyle', 'mtext', 'munder', 'mover', 'munderover'}
 LATIN = re.compile(r'\d+(?:-\d+)+|[A-Za-z][A-Za-z0-9 .+/#-]*[A-Za-z0-9]|[A-Za-z]')
 
 
@@ -22,6 +22,7 @@ class ReadingHTML(HTMLParser):
         self.output = []
         self.assets = {}
         self.code_depth = 0
+        self.math_depth = 0
         self.image_number = 0
         self.heading_shift = heading_shift
         self.previous_heading = 1
@@ -51,6 +52,8 @@ class ReadingHTML(HTMLParser):
                 raise ValueError(f'{self.folder}: local files must use /files/ paths')
         if tag in ['pre', 'code']:
             self.code_depth += 1
+        if tag == 'math':
+            self.math_depth += 1
         if tag == 'table':
             self.output.append('<div class="table-scroll">')
         if tag == 'img':
@@ -80,6 +83,8 @@ class ReadingHTML(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ['pre', 'code']:
             self.code_depth -= 1
+        if tag == 'math':
+            self.math_depth -= 1
         output_tag = 'h'+str(self.heading_stack.pop()) if re.fullmatch(r'h[2-6]', tag) else tag
         self.output.append(f'</{output_tag}>')
         if tag == 'table':
@@ -87,7 +92,7 @@ class ReadingHTML(HTMLParser):
 
     def handle_data(self, value):
         value = escape(value, quote=False)
-        if not self.code_depth:
+        if not self.code_depth and not self.math_depth:
             value = LATIN.sub(lambda match: '<bdi lang="en" dir="ltr">'+match.group()+'</bdi>', value)
         self.output.append(value)
 

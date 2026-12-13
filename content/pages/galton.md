@@ -9,18 +9,18 @@ description: مدل ریاضی انیمیشن گالتون، ارتباط توز
 
 فرض کنیم یک ذره در هر مرحله، مستقل از مرحله‌های قبلی، یکی از دو جهت چپ یا راست را انتخاب کند. احتمال هر جهت برابر با یک‌دوم است.
 
-برای مرحلهٔ <span dir="ltr">i</span> متغیر <span dir="ltr">Bᵢ</span> را تعریف می‌کنیم:
+برای مرحلهٔ <span dir="ltr">i</span> متغیر <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>i</mi></msub></mrow></math> را تعریف می‌کنیم:
 
-- اگر حرکت به راست باشد، Bᵢ = ۱.
-- اگر حرکت به چپ باشد، Bᵢ = ۰.
+- اگر حرکت به راست باشد، <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>.
+- اگر حرکت به چپ باشد، <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>.
 
-هر <span dir="ltr">Bᵢ</span> یک متغیر برنولی با پارامتر <span dir="ltr">۱/۲</span> است. تعداد حرکت‌های راست پس از <span dir="ltr">n</span> مرحله برابر است با:
+هر <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>i</mi></msub></mrow></math> یک متغیر برنولی با پارامتر <span dir="ltr">۱/۲</span> است. تعداد حرکت‌های راست پس از <span dir="ltr">n</span> مرحله برابر است با:
 
-<div class="math-formula" dir="ltr">R = B₁ + B₂ + … + Bₙ<br>R ~ Binomial(n, 1/2)</div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></msubsup><msub><mi>B</mi><mi>i</mi></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mi>&#x0007E;</mi><mo>Binomial</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002C;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
-برای اینکه دقیقاً k حرکت راست داشته باشیم، باید k مرحله از n مرحله را برای حرکت راست انتخاب کنیم. تعداد این انتخاب‌ها <span dir="ltr">C(n,k)</span> است. احتمال هر دنبالهٔ مشخص نیز <span dir="ltr">(۱/۲)ⁿ</span> است؛ بنابراین:
+برای اینکه دقیقاً k حرکت راست داشته باشیم، باید k مرحله از n مرحله را برای حرکت راست انتخاب کنیم. تعداد این انتخاب‌ها <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002C;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math> است. احتمال هر دنبالهٔ مشخص نیز <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math> است؛ بنابراین:
 
-<div class="math-formula" dir="ltr">P(R = k) = C(n,k) × (<span class="math-frac"><span>1</span><span>2</span></span>)ⁿ<br>C(n,k) = <span class="math-frac"><span>n!</span><span>k! (n−k)!</span></span></div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x0003D;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>n</mi></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi><mo>&#x00021;</mo></mrow><mrow><mi>k</mi><mo>&#x00021;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x00021;</mo></mrow></mfrac></mrow></math></div>
 
 نزدیک مرکز، ترتیب‌های بیشتری به یک نتیجه می‌رسند. مثلاً در ۱۲ مرحله، رسیدن به ۶ حرکت راست و ۶ حرکت چپ، ۹۲۴ ترتیب ممکن دارد؛ اما ۱۲ حرکت راست فقط یک ترتیب دارد. پس مرکز بسیار محتمل‌تر از کناره‌هاست.
 
@@ -30,19 +30,19 @@ description: مدل ریاضی انیمیشن گالتون، ارتباط توز
 
 برای R با توزیع دوجمله‌ای و احتمال راست‌رفتن p داریم:
 
-<div class="math-formula" dir="ltr">E[R] = np<br>Var(R) = np(1-p)<br>Z = <span class="math-frac"><span>R − np</span><span><span class="math-root">√<span>np(1−p)</span></span></span></span></div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>E</mo><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>n</mi><mi>p</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>R</mi><mo>&#x02212;</mo><mi>n</mi><mi>p</mi></mrow><mrow><msqrt><mrow><mi>n</mi><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow></mfrac></mrow></math></div>
 
 وقتی n بزرگ می‌شود و p ثابت و بین صفر و یک است، توزیع Z به نرمال استاندارد N(0,1) میل می‌کند. در حالت متقارن p = ۱/۲:
 
-<div class="math-formula" dir="ltr">E[R] = <span class="math-frac"><span>n</span><span>2</span></span><br>Var(R) = <span class="math-frac"><span>n</span><span>4</span></span><br>Z = <span class="math-frac"><span>R − n/2</span><span><span class="math-frac"><span><span class="math-root">√<span>n</span></span></span><span>2</span></span></span></span></div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>E</mo><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>R</mi><mo>&#x02212;</mo><mfrac><mi>n</mi><mn>2</mn></mfrac></mrow><mrow><mfrac><mrow><msqrt><mi>n</mi></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mfrac></mrow></math></div>
 
 در نتیجه، برای تعداد مرحلهٔ کافی می‌توان نوشت:
 
-<div class="math-formula" dir="ltr">R ≈ Normal(<span class="math-frac"><span>n</span><span>2</span></span>, <span class="math-frac"><span>n</span><span>4</span></span>)</div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x02248;</mo><mo>Normal</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>&#x0002C;</mo><mfrac><mi>n</mi><mn>4</mn></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
 پارامتر دوم این نمادگذاری واریانس است. چگالی نرمال به‌صورت زیر است:
 
-<div class="math-formula" dir="ltr">f(x) = <span class="math-frac"><span>1</span><span>σ<span class="math-root">√<span>2π</span></span></span></span> × exp(<span class="math-frac"><span>−(x−μ)²</span><span>2σ²</span></span>)</div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003C3;</mi><msqrt><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msqrt></mrow></mfrac><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x02212;</mo><mi>&#x003BC;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 
 عامل نمایی باعث می‌شود بیشترین تراکم نزدیک میانگین باشد و با فاصله‌گرفتن از آن، تراکم به‌طور نرم کاهش یابد؛ همان فرم زنگوله‌ای.
 
@@ -61,17 +61,17 @@ description: مدل ریاضی انیمیشن گالتون، ارتباط توز
 
 هر حرکت راست را +s و هر حرکت چپ را −s می‌گیریم. اگر R بار به راست برویم، تعداد حرکت‌های چپ n−R است. پس جابه‌جایی نهایی برابر است با:
 
-<div class="math-formula" dir="ltr">X = X₀ + s[R - (n-R)]<br>X = X₀ + s(2R-n)</div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><msub><mi>X</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>s</mi><mo stretchy="false">[</mo><mi>R</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><msub><mi>X</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>s</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>R</mi><mo>&#x02212;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 X₀ موقعیت شروع و s طول گام افقی است. اگر موقعیت شروع ثابت باشد:
 
-<div class="math-formula" dir="ltr">E[X] = X₀<br>Var(X) = ns²<br>StandardDeviation(X) = s √(n)</div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>E</mo><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msub><mi>X</mi><mn>0</mn></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>Var</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>n</mi><msup><mi>s</mi><mn>2</mn></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>SD</mo><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>s</mi><msqrt><mi>n</mi></msqrt></mrow></math></div>
 
 در نسخهٔ فعلی n = ۱۲ است. محل شروع در محدوده‌ای باریک به عرض ۱۲ پیکسل پیرامون مرکز صفحه انتخاب می‌شود؛ بنابراین خود X₀ نیز کمی تصادفی است. اگر این پراکندگی یکنواخت و مستقل باشد، واریانس آن ۱۲ پیکسل مربع است و به ns² اضافه می‌شود. نقش آن جلوگیری از هم‌مسیرشدن کامل کاراکترهاست.
 
 طول گام با عرض صفحه تنظیم می‌شود:
 
-<div class="math-formula" dir="ltr">s = min(0.065 × viewportWidth, 52px)</div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mn>0.065</mn><mi>&#x000D7;</mi><mo>viewportWidth</mo><mo>&#x0002C;</mo><mn>52</mn><mo>px</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 عرض معمول پراکندگی نهایی، بدون پراکندگی کوچک ورودی، حدود s√۱۲ است. اندازهٔ فونت و نوع کاراکتر در تصمیم‌های چپ و راست نقشی ندارند.
 
@@ -81,13 +81,13 @@ X₀ موقعیت شروع و s طول گام افقی است. اگر موقعی
 
 تصمیم‌های تصادفی ابتدا مسیر ۱۲مرحله‌ای هر کاراکتر را می‌سازند. برای جلوگیری از پرش، کاراکتر بین دو موقعیت پیاپی نرم حرکت می‌کند. اگر u پیشرفت بین دو مرحله باشد، از تابع زیر استفاده می‌کنیم:
 
-<div class="math-formula" dir="ltr">smoothstep(u) = 3u² - 2u³<br>x(u) = xStart + (xEnd-xStart) × smoothstep(u)</div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>smoothstep</mo><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>3</mn><msup><mi>u</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>2</mn><msup><mi>u</mi><mn>3</mn></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>x</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>x</mi><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>smoothstep</mo><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 
 شیب این تابع در ابتدا و انتهای بازه صفر است. در نتیجه تغییر جهت‌ها نرم دیده می‌شوند. این نرم‌سازی احتمال انتخاب چپ و راست را تغییر نمی‌دهد.
 
 چرخش نیز صرفاً بصری است:
 
-<div class="math-formula" dir="ltr">angle(t) = sin(4πt) × <span class="math-frac"><span>π</span><span>18</span></span></div>
+<div class="math-formula" dir="ltr"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>angle</mo><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mn>4</mn><mi>&#x003C0;</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo><mi>&#x000D7;</mi><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>18</mn></mrow></mfrac></mrow></math></div>
 
 t پیشرفت کل مسیر بین صفر و یک است و π/۱۸ رادیان برابر ۱۰ درجه است. کاراکتر تا حدود ۱۰ درجه به هر سمت متمایل می‌شود و هنگام فرود دوباره زاویهٔ صفر دارد. اندازهٔ آن در طول مسیر ثابت می‌ماند.
 
