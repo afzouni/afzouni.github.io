@@ -108,6 +108,25 @@ def check_site(root):
         parsed[path] = page
     primary = [page for path,page in parsed.items() if path.name != '404.html' and not page.redirect]
     by_canonical = {page.canonical: page for page in primary}
+    shared_entities = {}
+    for page in primary:
+        website = next((schema for schema in page.schemas if schema.get('@type') == 'WebSite'), None)
+        expected_site_name = website.get('alternateName' if page.lang == 'en' else 'name') if website else None
+        if page.meta.get('og:site_name') != [expected_site_name]:
+            raise ValueError(f'{page.canonical}: Open Graph site name does not match page language')
+        for schema in page.schemas:
+            if schema.get('@type') not in {'Person', 'WebSite'}:
+                continue
+            identifier = schema.get('@id')
+            previous = shared_entities.setdefault(identifier, schema)
+            if previous != schema:
+                raise ValueError(f'{page.canonical}: conflicting structured data for {identifier}')
+        for image in page.meta.get('og:image', []):
+            image_url = urlsplit(image)
+            if image_url.hostname == urlsplit(page.canonical).hostname:
+                image_path = root / unquote(image_url.path.lstrip('/'))
+                if not image_path.is_file():
+                    raise ValueError(f'{page.canonical}: missing Open Graph image {image}')
     for path, page in parsed.items():
         if not page.alternates:
             continue

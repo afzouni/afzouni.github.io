@@ -54,7 +54,7 @@ class SEOTests(unittest.TestCase):
         collection = next(x for x in archive.schemas if x['@type'] == 'CollectionPage')
         self.assertEqual(len(collection['mainEntity']['itemListElement']), 13)
         locations = ET.parse(self.output/'sitemap.xml').findall('.//{http://www.google.com/schemas/sitemap-image/1.1}loc')
-        self.assertEqual(len(locations), 46)
+        self.assertEqual(len(locations), 55)
         for loc in locations:
             self.assertTrue((self.output/loc.text.removeprefix('https://afzouni.ir/')).is_file())
 
@@ -75,6 +75,13 @@ class SEOTests(unittest.TestCase):
         self.assertNotIn('datePublished', article)
         self.assertTrue(any(schema['@type'] == 'BreadcrumbList' for schema in page.schemas))
 
+    def test_presentation_uses_its_first_slide_as_share_image(self):
+        page = self.page('presentations/online-gold-regulation/index.html')
+        presentation = next(schema for schema in page.schemas if schema['@type'] == 'CreativeWork')
+        self.assertEqual(page.meta['og:image'], [presentation['image'][0]])
+        self.assertEqual(page.meta['twitter:card'], ['summary_large_image'])
+        self.assertTrue(page.meta['og:image'][0].endswith('/1.webp'))
+
     def test_english_pages_have_reciprocal_languages_and_matching_navigation(self):
         pairs = [('', 'en/'), ('contact/', 'en/contact/'), ('work/', 'en/work/'), ('galton/', 'en/galton/')]
         for persian_path, english_path in pairs:
@@ -94,6 +101,11 @@ class SEOTests(unittest.TestCase):
         self.assertEqual(galton.meta['og:type'], ['article'])
         self.assertIn('<math', (self.output/'en/galton/index.html').read_text())
         self.assertIn('https://afzouni.ir/en/galton/', (self.output/'sitemap.xml').read_text())
+        self.assertEqual(self.page('en/index.html').meta['og:site_name'], ['Seyed Mustafa Afzouni'])
+        self.assertEqual(self.page('index.html').meta['og:site_name'], ['سید مصطفی افزونی'])
+        persian_person = next(schema for schema in self.page('index.html').schemas if schema['@type'] == 'Person')
+        english_person = next(schema for schema in self.page('en/index.html').schemas if schema['@type'] == 'Person')
+        self.assertEqual(english_person, persian_person)
         work = (self.output/'en/work/index.html').read_text()
         self.assertIn('2020–present', work)
         self.assertIn('Gregorian years are approximate', work)

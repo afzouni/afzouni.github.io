@@ -288,7 +288,6 @@ def build():
             dest.mkdir(parents=True)
             content = render_markdown(item, dest)
             images = article_images(content, BASE)
-            page_images[path] = images
             resource_links = []
             pdf_viewer = ''
             source_footer = ''
@@ -299,6 +298,8 @@ def build():
                 resource_links.append(f'<a href="{pdf_url}" type="application/pdf" download>دانلود PDF</a>')
                 slide_path = f'/files/slides/{item["slug"]}-{pdf_version}/'
                 slide_count, (slide_width, slide_height) = render_slides(OUT/item['pdf'].lstrip('/'), OUT/slide_path.lstrip('/'))
+                images.insert(0, {'url': BASE+slide_path+'1.webp', 'alt': 'اسلاید نخست: '+item['title'],
+                                  'width': slide_width, 'height': slide_height})
                 pdf_viewer = f'''<section class="pdf-viewer" data-slide-path="{slide_path}" data-page-count="{slide_count}" data-slide-title="{e(item['title'], quote=True)}" aria-label="{e('نمایش صفحه‌به‌صفحهٔ PDF: '+item['title'], quote=True)}">
                   <div class="pdf-page"><img src="{slide_path}1.webp" width="{slide_width}" height="{slide_height}" alt="اسلاید ۱: {e(item['title'], quote=True)}" decoding="async"></div>
                   <nav class="pdf-controls" aria-label="ورق‌زدن ارائه">
@@ -308,6 +309,7 @@ def build():
                   </nav>
                   <p class="pdf-error" hidden>نمایش اسلاید ممکن نشد. از پیوند «مشاهدهٔ PDF» استفاده کنید.</p>
                 </section>'''
+            page_images[path] = images
             original = item.get('originalUrl') or item.get('url')
             if original:
                 label = item.get('linkLabel') or ('نسخهٔ منتشرشده' if kind == 'writings' else 'معرفی رویداد')
@@ -378,7 +380,7 @@ def build():
     from content import read_json
     english = read_json(ROOT/'content/en/settings.json')
     en_name = data['englishName']
-    person_en = dict(person, name=en_name, description=english['description'])
+    person_en = person
     english_social_names = {'توییتر': 'X (formerly Twitter)', 'اینستاگرام': 'Instagram', 'تلگرام': 'Telegram'}
     english_socials = ''.join(f'<a href="{e(link["url"], quote=True)}">{icon(social_icons[link["title"]])}<span>{english_social_names[link["title"]]}</span></a>' for link in data.get('socialLinks', []))
     english_contacts = f'<div class="contact-links"><a href="mailto:{e(data["email"], quote=True)}">{icon("mail")}<bdi dir="ltr">{e(data["email"])}</bdi></a><a href="{e(data["linkedin"], quote=True)}">{icon("linkedin")}<span>LinkedIn</span></a>{english_socials}</div>'
