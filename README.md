@@ -101,6 +101,8 @@ Start from [templates/writing.md](templates/writing.md), [templates/external-wri
 
 Edit `content/settings.json` for the name, social links, career history, category labels, and domain settings. Keep `siteUrl` and `customDomain` consistent. The current canonical URL is `https://afzouni.ir`.
 
+Four English pages live at `/en/`, `/en/contact/`, `/en/work/`, and `/en/galton/`. Edit `content/en/settings.json` for their descriptions and career text, and `content/pages/en/galton.md` for the English Galton article. Each page links to its Persian counterpart beside the site address, and the build emits reciprocal `hreflang` metadata. Writings and presentations remain in Persian; the English homepage labels those links accordingly.
+
 ## Local development
 
 Requires Python 3.9 or newer.

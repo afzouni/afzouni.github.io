@@ -4,7 +4,7 @@ Reviewed on 2026-12-13 (Asia/Tehran). The approved design and author’s article
 
 ## Implemented
 
-- Unique titles and page-specific Persian descriptions across 28 canonical pages, including the contact page and Galton explainer. All 13 writings and nine presentations have explicit descriptions in their Markdown front matter. Archive and career descriptions identify their actual content.
+- Unique titles and page-specific descriptions across 32 canonical pages, including four English counterparts for the home, contact, professional work, and Galton pages. All 13 writings and nine presentations have explicit descriptions in their Markdown front matter. Archive and career descriptions identify their actual content.
 - Stable HTTPS canonical URLs. Topic query parameters consolidate to their archive URL. Twelve old writing URLs keep immediate redirects and canonical targets, with noindex; they are excluded from the sitemap.
 - Consistent author identity and public social profiles using Person, ProfilePage, and WebSite structured data. Articles include author name and profile URL, publication dates when known, description, original source, and relevant images. Collections expose their entries through ItemList. BreadcrumbList matches the existing page navigation.
 - The Galton explainer has a crawlable HTML link from every shared footer, its own canonical URL, Article and WebPage structured data, and a two-level breadcrumb. No publication date was invented.

@@ -29,6 +29,15 @@ h1 { font-size: 32px; font-weight: 550; line-height: 1.7; margin: 0 0 2px; lette
 .identity h1 { font-size: 36px; font-weight: 600; }
 .english { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 4px 0 0; text-align: right; letter-spacing: .2px; }
 .site-address { font-size: 13px; color: var(--muted); padding-top: 17px; letter-spacing: .5px; }
+.site-tools { display: flex; align-items: center; gap: 12px; padding-top: 17px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.site-tools .site-address { padding-top: 0; }
+.language-switch a { color: var(--foreground); text-decoration: none; }
+.language-switch a:hover { text-decoration: underline; }
+.page-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.page-top .site-tools { padding-top: 0; }
+html[lang="en"] .english { text-align: left; }
+html[lang="en"] .site-footer { text-align: left; }
+.work-calendar-note { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
 .intro { max-width: 625px; font-size: 18px; line-height: 2.2; }
 p { margin: 0 0 14px; }
 .intro p:last-child { color: var(--muted); font-size: 16px; margin-bottom: 0; }
@@ -88,10 +97,13 @@ bdi { unicode-bidi: isolate; }
   main, .home { width: calc(100% - 48px); padding-top: 38px; padding-bottom: 40px; }
   body { font-size: 16px; }
   h1 { font-size: 28px; }
-  .identity { margin-bottom: 29px; }
+  .identity { margin-bottom: 29px; flex-wrap: wrap; gap: 8px 18px; }
   .identity h1 { font-size: 29px; }
   .english { font-size: 13px; }
   .site-address { display: none; }
+  .site-tools .site-address { display: inline; }
+  .site-tools { padding-top: 0; }
+  .page-top { flex-wrap: wrap; }
   .intro { font-size: 17px; line-height: 2.15; }
   .intro p:last-child { font-size: 15px; }
   .home-index { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }

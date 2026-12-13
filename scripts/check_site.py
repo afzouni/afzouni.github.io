@@ -25,9 +25,15 @@ class Page(HTMLParser):
         self.canonical_count = 0
         self.schemas = []
         self.images = []
+        self.lang = None
+        self.direction = None
+        self.alternates = {}
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == 'html':
+            self.lang = values.get('lang')
+            self.direction = values.get('dir')
         if tag == 'meta' and values.get('http-equiv') == 'refresh':
             self.redirect = True
         if tag == 'title':
@@ -50,6 +56,11 @@ class Page(HTMLParser):
         if tag == 'link' and values.get('rel') == 'canonical':
             self.canonical = values.get('href')
             self.canonical_count += 1
+        if tag == 'link' and values.get('rel') == 'alternate' and values.get('hreflang'):
+            language = values['hreflang']
+            if language in self.alternates:
+                raise ValueError(f'duplicate hreflang {language}')
+            self.alternates[language] = values.get('href')
         if tag == 'script' and values.get('type') == 'application/ld+json':
             self.json_script = True
             self.json_text = ''
@@ -79,6 +90,8 @@ def check_site(root):
             raise ValueError(f'{path}: expected one h1 and unique IDs')
         if page.canonical_count != 1 or not page.canonical or not page.canonical.startswith('https://'):
             raise ValueError(f'{path}: missing canonical URL')
+        if page.lang not in {'fa', 'en'} or page.direction != ('rtl' if page.lang == 'fa' else 'ltr'):
+            raise ValueError(f'{path}: invalid document language or direction')
         if not set(page.labelled) <= set(page.ids):
             raise ValueError(f'{path}: aria-labelledby references a missing ID')
         if not page.title.strip() or len(page.meta.get('description', [])) != 1 or not page.meta['description'][0].strip():
@@ -94,6 +107,16 @@ def check_site(root):
                 raise ValueError(f'{path}: raster image needs explicit dimensions')
         parsed[path] = page
     primary = [page for path,page in parsed.items() if path.name != '404.html' and not page.redirect]
+    by_canonical = {page.canonical: page for page in primary}
+    for path, page in parsed.items():
+        if not page.alternates:
+            continue
+        if set(page.alternates) != {'fa', 'en'} or page.alternates[page.lang] != page.canonical:
+            raise ValueError(f'{path}: incomplete or mismatched language alternatives')
+        for language, target in page.alternates.items():
+            other = by_canonical.get(target)
+            if other is None or other.lang != language or other.alternates != page.alternates:
+                raise ValueError(f'{path}: language alternative is not reciprocal: {target}')
     for field,values in [('titles',[page.title for page in primary]),('descriptions',[page.meta['description'][0] for page in primary])]:
         if len(values) != len(set(values)):
             raise ValueError(f'Duplicate page {field}')

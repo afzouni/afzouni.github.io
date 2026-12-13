@@ -25,6 +25,8 @@ SITE_ENGLISH = 'Seyed Mustafa Afzouni'
 CSS_VERSION = sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:10]
 DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
+LANG_PAIRS = {'/': '/en/', '/contact/': '/en/contact/', '/work/': '/en/work/', '/galton/': '/en/galton/'}
+LANG_PAIRS.update({english: persian for persian, english in list(LANG_PAIRS.items())})
 
 def jalali(iso):
     # Gregorian to Jalali, based on the standard 33-year cycle algorithm.
@@ -60,10 +62,27 @@ def external_link_policy(html):
         return tag[:-1] + ' target="_blank" rel="nofollow noopener noreferrer">'
     return re.sub(r'<a\b[^>]*>', update, html, flags=re.I)
 
-def shell(title, description, path, body, schema, prefix='./', image=None, og_type=None):
+def language_tools(path, lang):
+    other = LANG_PAIRS[path]
+    switch = ('<a href="'+other+'" hreflang="en" lang="en">English</a><span aria-hidden="true"> / </span><span lang="fa">فارسی</span>'
+              if lang == 'fa' else
+              '<span lang="en">English</span><span aria-hidden="true"> / </span><a href="'+other+'" hreflang="fa" lang="fa">فارسی</a>')
+    return '<div class="site-tools"><span class="language-switch" aria-label="'+('زبان' if lang == 'fa' else 'Language')+'">'+switch+'</span><span class="site-address" lang="en" dir="ltr">'+e(urlsplit(BASE).netloc)+'</span></div>'
+
+
+def page_top(path, lang, home_label):
+    return '<div class="page-top"><a class="back" href="'+('/en/' if lang == 'en' else '/')+'">'+e(home_label)+'</a>'+language_tools(path, lang)+'</div>'
+
+
+def shell(title, description, path, body, schema, prefix='./', image=None, og_type=None, lang='fa'):
     graph = list(schema) if isinstance(schema, list) else [schema]
     graph.append({'@context':'https://schema.org','@type':'WebSite','@id':BASE+'/#website','url':BASE+'/',
-                  'name':SITE_NAME,'alternateName':SITE_ENGLISH,'inLanguage':'fa', 'publisher':{'@id':BASE+'/#person'}})
+                  'name':SITE_NAME,'alternateName':SITE_ENGLISH,'inLanguage':['fa', 'en'], 'publisher':{'@id':BASE+'/#person'}})
+    alternates = ''
+    if path in LANG_PAIRS:
+        fa_path = path if lang == 'fa' else LANG_PAIRS[path]
+        en_path = LANG_PAIRS[path] if lang == 'fa' else path
+        alternates = f'<link rel="alternate" hreflang="fa" href="{BASE}{fa_path}">\n  <link rel="alternate" hreflang="en" href="{BASE}{en_path}">'
     image_tags = ''
     if image:
         image_tags = f'<meta property="og:image" content="{e(image["url"], quote=True)}">'
@@ -74,15 +93,16 @@ def shell(title, description, path, body, schema, prefix='./', image=None, og_ty
             if image.get(key):
                 image_tags += f'<meta property="og:image:{key}" content="{image[key]}">'
     return external_link_policy(f'''<!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="{lang}" dir="{'rtl' if lang == 'fa' else 'ltr'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description, quote=True)}">
   <link rel="canonical" href="{BASE}{path}">
+  {alternates}
   <meta property="og:type" content="{og_type or ('article' if path.startswith('/writings/') and path != '/writings/' else 'website')}">
-  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale" content="{'fa_IR' if lang == 'fa' else 'en_US'}">
   <meta property="og:site_name" content="{e(SITE_NAME, quote=True)}">
   <meta property="og:title" content="{e(title, quote=True)}">
   <meta property="og:description" content="{e(description, quote=True)}">
@@ -99,10 +119,10 @@ def shell(title, description, path, body, schema, prefix='./', image=None, og_ty
   <script type="application/ld+json">{jsonld(graph)}</script>
 </head>
 <body>
-  <a class="skip" href="#content">رفتن به محتوا</a>
+  <a class="skip" href="#content">{'رفتن به محتوا' if lang == 'fa' else 'Skip to content'}</a>
   <canvas class="ambient" aria-hidden="true"></canvas>
   {body}
-  <footer class="site-footer"><a href="/galton/">دربارهٔ این بارش</a></footer>
+  <footer class="site-footer"><a href="{'/galton/' if lang == 'fa' else '/en/galton/'}">{'دربارهٔ این بارش' if lang == 'fa' else 'About this falling pattern'}</a></footer>
   <script src="{prefix}assets/ambient.js?v={sha256((ROOT/"assets/ambient.js").read_bytes()).hexdigest()[:10]}" defer></script>
 </body>
 </html>
@@ -195,7 +215,7 @@ def build():
     social_icons = {'توییتر':'twitter', 'اینستاگرام':'instagram', 'تلگرام':'telegram'}
     socials = ''.join(f'<a href="{e(link["url"], quote=True)}">{icon(social_icons[link["title"]])}<span>{e(link["title"])}</span></a>' for link in data.get('socialLinks', []))
     body = f'''<main id="content" class="home">
-    <header class="identity"><div><h1>{e(data['name'])}</h1><p class="english" lang="en" dir="ltr">{e(data['englishName'])}</p></div><span class="site-address" lang="en" dir="ltr">{e(urlsplit(BASE).netloc)}</span></header>
+    <header class="identity"><div><h1>{e(data['name'])}</h1><p class="english" lang="en" dir="ltr">{e(data['englishName'])}</p></div>{language_tools('/', 'fa')}</header>
     {('<div class="intro">'+intro+'</div>') if intro else ''}
     <nav class="home-index" aria-label="بخش‌های سایت">
       <a href="./writings/">{icon("writing")}<span class="nav-title">یادداشت‌ها</span><span class="nav-caption">متن‌ها و نوشته‌های منتشرشده</span></a>
@@ -223,7 +243,8 @@ def build():
                 separator = ' یا ' if i == len(keys)-1 and i else '، ' if i else ''
                 choices.append(separator+f'<a href="?topic={key}" data-topic-select="{key}">{TOPICS[key]}</a>')
             filters = '<div class="filter-sentence" data-filter-ui hidden><span>از دریچهٔ '+''.join(choices)+'</span><a class="filter-reset" href="?" data-topic-select="all" hidden>همه را ببین</a></div><p class="filter-status" role="status" aria-live="polite" data-filter-status></p><p class="filter-empty" data-filter-empty hidden>در این موضوع هنوز مطلبی ثبت نشده است.</p>'
-        page_body = f'''<main id="content" class="collection"><a class="back" href="../">{e(data['name'])}</a>
+        top = page_top(path, 'fa', data['name']) if path == '/work/' else '<a class="back" href="../">'+e(data['name'])+'</a>'
+        page_body = f'''<main id="content" class="collection">{top}
         <header class="collection-header">{icon({"/writings/":"writing", "/presentations/":"presentation", "/work/":"work"}[path])}<h1>{title}</h1></header>{filters}{content}
         </main>'''
         schema = {'@context':'https://schema.org', '@type':'CollectionPage', '@id':BASE+path+'#page', 'name':title, 'description':description, 'url':BASE+path, 'inLanguage':'fa', 'isPartOf':{'@id':BASE+'/#website'}}
@@ -250,7 +271,7 @@ def build():
     index_page('/work/', 'فعالیت‌های شغلی', 'فعالیت‌های شغلی سید مصطفی افزونی؛ مدیرعامل لاین و هم‌بنیان‌گذار و رئیس هیئت‌مدیرهٔ طلاین، همراه با سوابق توسعهٔ نرم‌افزار و زیرساخت.', '<ul>'+''.join(work_entries)+'</ul>')
     contact_path = '/contact/'
     contact_description = 'راه‌های ارتباط با سید مصطفی افزونی: ایمیل، لینکدین، توییتر، اینستاگرام و تلگرام.'
-    contact_body = f'''<main id="content" class="collection contact-page"><a class="back" href="../">{e(data['name'])}</a>
+    contact_body = f'''<main id="content" class="collection contact-page">{page_top(contact_path, 'fa', data['name'])}
       <header class="collection-header">{icon('mail')}<h1>ارتباط</h1></header>
       <div class="contact-links"><a href="mailto:{e(data['email'], quote=True)}">{icon('mail')}<bdi dir="ltr" lang="en">{e(data['email'])}</bdi></a><a href="{e(data['linkedin'], quote=True)}">{icon('linkedin')}<span>لینکدین</span></a>{socials}</div>
     </main>'''
@@ -347,11 +368,80 @@ def build():
         dest.mkdir(parents=True, exist_ok=True)
         item.update(_source=source, _root=ROOT)
         rendered = render_markdown(item, dest)
-        page_body = f'<main id="content" class="article"><a class="back" href="../">{e(data["name"])}</a><article><header><h1>{e(item["title"])}</h1></header><div class="prose">{rendered}</div></article></main>'
+        top = page_top(path, 'fa', data['name']) if path == '/galton/' else '<a class="back" href="../">'+e(data['name'])+'</a>'
+        page_body = f'<main id="content" class="article">{top}<article><header><h1>{e(item["title"])}</h1></header><div class="prose">{rendered}</div></article></main>'
         page_schema = {'@context':'https://schema.org','@type':'WebPage','@id':BASE+path+'#page','name':item['title'],'description':item['description'],'url':BASE+path,'inLanguage':'fa','isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+path+'#article'}}
         article_schema = {'@context':'https://schema.org','@type':'Article','@id':BASE+path+'#article','headline':item['title'],'description':item['description'],'url':BASE+path,'inLanguage':'fa','author':{'@id':BASE+'/#person'},'mainEntityOfPage':{'@id':BASE+path+'#page'}}
         (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, page_body, [person,page_schema,article_schema,breadcrumbs(BASE,path,item['title'])], '../', og_type='article'))
         urls.append(path)
+    # The four English counterparts use the same components and independent URLs.
+    from content import read_json
+    english = read_json(ROOT/'content/en/settings.json')
+    en_name = data['englishName']
+    person_en = dict(person, name=en_name, description=english['description'])
+    english_social_names = {'توییتر': 'X', 'اینستاگرام': 'Instagram', 'تلگرام': 'Telegram'}
+    english_socials = ''.join(f'<a href="{e(link["url"], quote=True)}">{icon(social_icons[link["title"]])}<span>{english_social_names[link["title"]]}</span></a>' for link in data.get('socialLinks', []))
+    english_contacts = f'<div class="contact-links"><a href="mailto:{e(data["email"], quote=True)}">{icon("mail")}<bdi dir="ltr">{e(data["email"])}</bdi></a><a href="{e(data["linkedin"], quote=True)}">{icon("linkedin")}<span>LinkedIn</span></a>{english_socials}</div>'
+    english_home = f'''<main id="content" class="home">
+    <header class="identity"><div><h1>{e(en_name)}</h1><p class="english" lang="fa" dir="rtl">{e(data['name'])}</p></div>{language_tools('/en/', 'en')}</header>
+    <nav class="home-index" aria-label="Site sections">
+      <a href="/writings/">{icon('writing')}<span class="nav-title">Writings</span><span class="nav-caption">Published texts in Persian</span></a>
+      <a href="/presentations/">{icon('presentation')}<span class="nav-title">Presentations</span><span class="nav-caption">Slides and conversations in Persian</span></a>
+      <a href="./work/">{icon('work')}<span class="nav-title">Professional work</span><span class="nav-caption">Roles and career history</span></a>
+    </nav>
+    <section class="contact" aria-labelledby="contact-en"><h2 id="contact-en"><a href="./contact/">Contact</a></h2>{english_contacts}</section>
+    <footer class="personal-footer"><p dir="ltr"><abbr title="Excel Engineer">EE</abbr><span>Excel Engineer :)</span></p><span class="handwritten-name" role="img" aria-label="Handwritten signature of Seyed Mustafa Afzouni"></span></footer>
+  </main>'''
+    en_root = OUT/'en'
+    en_root.mkdir()
+    home_schema_en = {'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/en/#profile','url':BASE+'/en/','name':en_name,'inLanguage':'en','mainEntity':{'@id':BASE+'/#person'},'isPartOf':{'@id':BASE+'/#website'}}
+    (en_root/'index.html').write_text(shell(en_name+' | Personal website', english['description'], '/en/', english_home, [person_en,home_schema_en], '../', lang='en'))
+    urls.append('/en/')
+
+    def english_breadcrumb(path, title):
+        return {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'Home','item':BASE+'/en/'},
+            {'@type':'ListItem','position':2,'name':title,'item':BASE+path}]}
+
+    en_contact_path = '/en/contact/'
+    en_contact_body = f'''<main id="content" class="collection contact-page">{page_top(en_contact_path, 'en', en_name)}
+      <header class="collection-header">{icon('mail')}<h1>Contact</h1></header>{english_contacts}</main>'''
+    en_contact_schema = {'@context':'https://schema.org','@type':'ContactPage','@id':BASE+en_contact_path+'#page','name':'Contact','description':english['contactDescription'],'url':BASE+en_contact_path,'inLanguage':'en','isPartOf':{'@id':BASE+'/#website'},'about':{'@id':BASE+'/#person'}}
+    en_contact_dest = en_root/'contact'
+    en_contact_dest.mkdir()
+    (en_contact_dest/'index.html').write_text(shell('Contact | '+en_name, english['contactDescription'], en_contact_path, en_contact_body, [person_en,en_contact_schema,english_breadcrumb(en_contact_path,'Contact')], '../../', lang='en'))
+    urls.append(en_contact_path)
+
+    en_work_path = '/en/work/'
+    work_entries_en = []
+    for work in english['work']:
+        legal = '<p class="work-legal">'+e(work['legalName'])+'</p>' if work.get('legalName') else ''
+        roles = ''.join('<li><span>'+e(role['title'])+'</span><span class="work-period">'+e(role['period'])+'</span></li>' for role in work['roles'])
+        work_entries_en.append(f'<li class="work-entry"><h2 class="work-name"><a href="{e(work["url"], quote=True)}">{e(work["title"])}</a></h2>{legal}<ul class="work-roles">{roles}</ul></li>')
+    en_work_body = f'''<main id="content" class="collection">{page_top(en_work_path, 'en', en_name)}
+      <header class="collection-header">{icon('work')}<h1>Professional work</h1></header>
+      <p class="work-calendar-note">Years follow the Solar Hijri calendar (SH).</p><ul>{''.join(work_entries_en)}</ul></main>'''
+    en_work_schema = {'@context':'https://schema.org','@type':'CollectionPage','@id':BASE+en_work_path+'#page','name':'Professional work','description':english['workDescription'],'url':BASE+en_work_path,'inLanguage':'en','isPartOf':{'@id':BASE+'/#website'}}
+    en_work_dest = en_root/'work'
+    en_work_dest.mkdir()
+    (en_work_dest/'index.html').write_text(shell('Professional work | '+en_name, english['workDescription'], en_work_path, en_work_body, [person_en,en_work_schema,english_breadcrumb(en_work_path,'Professional work')], '../../', lang='en'))
+    urls.append(en_work_path)
+
+    en_galton_source = ROOT/'content/pages/en/galton.md'
+    en_galton_item, en_galton_markdown = read_markdown(en_galton_source)
+    if not all(isinstance(en_galton_item.get(key), str) and en_galton_item[key].strip() for key in ('title','description')):
+        raise ValueError(f'{en_galton_source}: title and description are required')
+    en_galton_item.update(markdown=en_galton_markdown, _source=en_galton_source, _root=ROOT, _lang='en')
+    en_galton_path = '/en/galton/'
+    en_galton_dest = en_root/'galton'
+    en_galton_dest.mkdir()
+    en_galton_html = render_markdown(en_galton_item, en_galton_dest)
+    en_galton_body = f'''<main id="content" class="article">{page_top(en_galton_path, 'en', en_name)}<article>
+      <header><h1>{e(en_galton_item['title'])}</h1></header><div class="prose">{en_galton_html}</div></article></main>'''
+    en_galton_page_schema = {'@context':'https://schema.org','@type':'WebPage','@id':BASE+en_galton_path+'#page','name':en_galton_item['title'],'description':en_galton_item['description'],'url':BASE+en_galton_path,'inLanguage':'en','isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+en_galton_path+'#article'}}
+    en_galton_article_schema = {'@context':'https://schema.org','@type':'Article','@id':BASE+en_galton_path+'#article','headline':en_galton_item['title'],'description':en_galton_item['description'],'url':BASE+en_galton_path,'inLanguage':'en','author':{'@id':BASE+'/#person'},'mainEntityOfPage':{'@id':BASE+en_galton_path+'#page'}}
+    (en_galton_dest/'index.html').write_text(shell(en_galton_item['title']+' | '+en_name, en_galton_item['description'], en_galton_path, en_galton_body, [person_en,en_galton_page_schema,en_galton_article_schema,english_breadcrumb(en_galton_path,en_galton_item['title'])], '../../', og_type='article', lang='en'))
+    urls.append(en_galton_path)
     for path in urls:
         images = ''.join('<image:image><image:loc>'+e(image['url'])+'</image:loc></image:image>' for image in page_images.get(path, []))
         sitemap_entries.append('<url><loc>'+BASE+path+'</loc>'+images+'</url>')

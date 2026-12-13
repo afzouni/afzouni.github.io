@@ -125,6 +125,7 @@ class PublishingTests(unittest.TestCase):
     def test_full_build_has_pdf_page_and_excludes_drafts(self):
         shutil.copytree(ROOT/'assets',self.root/'assets')
         shutil.copytree(ROOT/'content/pages',self.root/'content/pages')
+        shutil.copytree(ROOT/'content/en',self.root/'content/en')
         article = self.item('writings','article',kind='local',originalUrl='https://virgool.ir/@afzouni/original',aliases=['old-article'])
         self.body(article, '## عنوان\n\nمتن منتشرشده.')
         talk = self.item('presentations','talk',pdf='/files/slides.pdf')

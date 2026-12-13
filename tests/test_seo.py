@@ -75,6 +75,26 @@ class SEOTests(unittest.TestCase):
         self.assertNotIn('datePublished', article)
         self.assertTrue(any(schema['@type'] == 'BreadcrumbList' for schema in page.schemas))
 
+    def test_english_pages_have_reciprocal_languages_and_matching_navigation(self):
+        pairs = [('', 'en/'), ('contact/', 'en/contact/'), ('work/', 'en/work/'), ('galton/', 'en/galton/')]
+        for persian_path, english_path in pairs:
+            with self.subTest(page=english_path):
+                persian = (self.output/persian_path/'index.html').read_text()
+                english = (self.output/english_path/'index.html').read_text()
+                self.assertIn('<html lang="fa" dir="rtl">', persian)
+                self.assertIn('<html lang="en" dir="ltr">', english)
+                self.assertIn(f'href="/{english_path}" hreflang="en"', persian)
+                self.assertIn(f'href="/{persian_path}" hreflang="fa"', english)
+                for html in (persian, english):
+                    self.assertIn(f'hreflang="fa" href="https://afzouni.ir/{persian_path}"', html)
+                    self.assertIn(f'hreflang="en" href="https://afzouni.ir/{english_path}"', html)
+                    self.assertLess(html.index('class="language-switch"'), html.index('class="site-address"'))
+                    self.assertIn('class="ambient"', html)
+        galton = self.page('en/galton/index.html')
+        self.assertEqual(galton.meta['og:type'], ['article'])
+        self.assertIn('<math', (self.output/'en/galton/index.html').read_text())
+        self.assertIn('https://afzouni.ir/en/galton/', (self.output/'sitemap.xml').read_text())
+
     def test_external_links_and_ambient_pattern_across_pages(self):
         class Anchors(HTMLParser):
             def __init__(self):
@@ -86,7 +106,10 @@ class SEOTests(unittest.TestCase):
         for page in self.output.rglob('*.html'):
             html = page.read_text()
             self.assertEqual(html.count('class="ambient"'), 1, page)
-            self.assertIn('<footer class="site-footer"><a href="/galton/">دربارهٔ این بارش</a></footer>', html, page)
+            footer = ('<footer class="site-footer"><a href="/en/galton/">About this falling pattern</a></footer>'
+                      if '<html lang="en"' in html else
+                      '<footer class="site-footer"><a href="/galton/">دربارهٔ این بارش</a></footer>')
+            self.assertIn(footer, html, page)
             anchors = Anchors()
             anchors.feed(html)
             for attrs in anchors.items:

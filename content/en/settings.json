@@ -1,0 +1,51 @@
+{
+  "description": "The personal website of Seyed Mustafa Afzouni, an electrical engineer and entrepreneur. Writing, presentations, and professional work in technology and business.",
+  "workDescription": "Professional experience of Seyed Mustafa Afzouni across digital commodity markets, software engineering, and infrastructure.",
+  "contactDescription": "Contact Seyed Mustafa Afzouni by email, LinkedIn, X, Instagram, or Telegram.",
+  "work": [
+    {
+      "title": "Line",
+      "legalName": "Daraei Novin Lian Nik",
+      "url": "https://lineapp.ir",
+      "roles": [
+        {"title": "CEO and board member", "period": "1405 SH–present"}
+      ]
+    },
+    {
+      "title": "Taline",
+      "legalName": "Tolou Lian Yazd Nik",
+      "url": "https://taline.ir",
+      "roles": [
+        {"title": "Co-founder and chair of the board", "period": "1399 SH–present"},
+        {"title": "Director", "period": "1404–1405 SH"},
+        {"title": "Chief technology officer", "period": "1402–1404 SH"}
+      ]
+    },
+    {
+      "title": "Sotoon",
+      "legalName": "Hezardastan Cloud Computing",
+      "url": "https://sotoon.ir",
+      "roles": [
+        {"title": "DevOps engineer and team lead", "period": "1400–1402 SH"}
+      ]
+    },
+    {
+      "title": "Dotin",
+      "legalName": "Datis Arian Qeshm",
+      "url": "https://dotin.ir",
+      "roles": [
+        {"title": "DevOps engineer", "period": "1400 SH"}
+      ]
+    },
+    {
+      "title": "Amn Pardazan Kavir Yazd",
+      "legalName": null,
+      "url": "https://apk-group.net",
+      "roles": [
+        {"title": "Chief technology officer", "period": "1399–1400 SH"},
+        {"title": "Team lead", "period": "1397–1399 SH"},
+        {"title": "Software developer", "period": "1395–1397 SH"}
+      ]
+    }
+  ]
+}

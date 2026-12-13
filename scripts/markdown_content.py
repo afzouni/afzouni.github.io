@@ -27,6 +27,7 @@ class ReadingHTML(HTMLParser):
         self.heading_shift = heading_shift
         self.previous_heading = 1
         self.heading_stack = []
+        self.lang = item.get('_lang', 'fa')
 
     def handle_starttag(self, tag, attrs):
         if tag == 'h1':
@@ -92,7 +93,7 @@ class ReadingHTML(HTMLParser):
 
     def handle_data(self, value):
         value = escape(value, quote=False)
-        if not self.code_depth and not self.math_depth:
+        if self.lang == 'fa' and not self.code_depth and not self.math_depth:
             value = LATIN.sub(lambda match: '<bdi lang="en" dir="ltr">'+match.group()+'</bdi>', value)
         self.output.append(value)
 
