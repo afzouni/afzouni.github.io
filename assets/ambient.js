@@ -1,5 +1,5 @@
 (() => {
-  const config = { desktop: 22, mobile: 10, duration: 48, opacity: .24, accumulation: 32, mobileAccumulation: 14, desktopSize: [16, 22], mobileSize: [14, 18], spacing: 26, fps: 24, steps: 12 };
+  const config = { desktop: 22, mobile: 10, duration: 48 / 1.3, opacity: .264, accumulation: 72, mobileAccumulation: 32, rows: 6, mobileRows: 4, hold: 140, fade: 100, desktopSize: [16, 22], mobileSize: [14, 18], spacing: 26, fps: 24, steps: 12 };
   const canvas = document.querySelector('canvas.ambient');
   if (!canvas) return;
   const context = canvas.getContext('2d');
@@ -52,16 +52,16 @@
       context.font = `${p.size}px Vazirmatn, serif`;
       context.fillText(p.symbol, x, y);
       if (progress === 1 && deposits.length < (mobile ? config.mobileAccumulation : config.accumulation)) {
-        const column = Math.round(x / config.spacing);
+        const column = Math.round((x - width / 2) / config.spacing);
         const occupied = deposits.filter(d => d.column === column).map(d => d.row);
-        const row = [0, 1, 2].find(value => !occupied.includes(value));
-        if (row !== undefined) deposits.push({ x: column * config.spacing, y: height - 18 - row * config.spacing, symbol: p.symbol, size: p.size, row, column, age: 0, life: 75 + Math.random() * 35 });
+        const row = Array.from({ length: mobile ? config.mobileRows : config.rows }, (_, index) => index).find(value => !occupied.includes(value));
+        if (row !== undefined) deposits.push({ x: width / 2 + column * config.spacing, y: height - 18 - row * config.spacing, symbol: p.symbol, size: p.size, row, column, age: 0, life: config.hold + config.fade + Math.random() * 30 });
       }
     }
     particles = particles.filter(p => p.age < p.duration);
     for (const d of deposits) {
       d.age += dt;
-      context.globalAlpha = config.opacity * .7 * Math.max(0, 1 - d.age / d.life);
+      context.globalAlpha = config.opacity * .7 * Math.max(0, 1 - Math.max(0, d.age - config.hold) / (d.life - config.hold));
       context.font = `${d.size}px Vazirmatn, serif`;
       context.fillText(d.symbol, d.x, d.y);
     }

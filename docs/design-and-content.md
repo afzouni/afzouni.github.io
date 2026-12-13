@@ -13,3 +13,5 @@ The shared background uses one 2D canvas with a capped Galton walk: independent 
 The ambient canvas uses the Galton walk with 80% dots, 20% math/electrical symbols, and bounded fading dot accumulation. Particles are seeded along their paths on entry so the background is visible immediately. The same rendering, accessibility, visibility and cleanup limits apply.
 
 The Galton animation now uses only the configured mathematical/electrical characters, including accumulation. Fixed lifetime sizes are 16–22px on desktop and 14–18px on mobile. Deposits occupy non-overlapping 26px grid cells with at most three rows, fade out, and retain strict desktop/mobile limits. No dots are drawn.
+
+Galton deposits now retain full subtle opacity for 140 seconds before a 100–130 second fade. Independent landing decisions fill a centered histogram, capped at six rows / 72 characters on desktop and four rows / 32 on mobile. Brightness increased 10%; travel duration is divided by 1.3 for 30% faster movement.
