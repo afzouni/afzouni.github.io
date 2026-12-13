@@ -334,6 +334,20 @@ def build():
                 redirect_html = redirect_html.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={path}">')
                 (old_dest/'index.html').write_text(redirect_html)
     sitemap_entries = []
+    # Standalone pages are deliberately absent from navigation and collections.
+    from content import read_markdown
+    for source in sorted((ROOT/'content/pages').glob('*.md')):
+        item, markdown_body = read_markdown(source)
+        item['markdown'] = markdown_body
+        path = '/'+source.stem+'/'
+        dest = OUT/source.stem
+        dest.mkdir(parents=True, exist_ok=True)
+        item.update(_source=source, _root=ROOT)
+        rendered = render_markdown(item, dest)
+        page_body = f'<main id="content" class="article"><a class="back" href="../">{e(data["name"])}</a><article><header><h1>{e(item["title"])}</h1></header><div class="prose">{rendered}</div></article></main>'
+        schema = {'@context':'https://schema.org','@type':'WebPage','name':item['title'],'url':BASE+path,'inLanguage':'fa'}
+        (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, page_body, [person,schema], '../'))
+        urls.append(path)
     for path in urls:
         images = ''.join('<image:image><image:loc>'+e(image['url'])+'</image:loc></image:image>' for image in page_images.get(path, []))
         sitemap_entries.append('<url><loc>'+BASE+path+'</loc>'+images+'</url>')

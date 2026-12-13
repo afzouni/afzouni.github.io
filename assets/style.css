@@ -173,3 +173,5 @@ main { position: relative; z-index: 1; }
 .related-writings li { margin-block: 10px; font-size: 15px; }
 
 @media (prefers-reduced-motion: reduce) { canvas.ambient { display: none; } }
+
+.math-formula { direction: ltr; unicode-bidi: isolate; text-align: left; overflow-x: auto; white-space: nowrap; margin-block: 24px; padding: 14px 18px; border-inline-start: 1px solid var(--subtle); font-family: Cambria, 'Times New Roman', serif; font-size: 19px; line-height: 2; }
