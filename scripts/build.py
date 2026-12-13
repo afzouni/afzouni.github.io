@@ -379,7 +379,7 @@ def build():
     english = read_json(ROOT/'content/en/settings.json')
     en_name = data['englishName']
     person_en = dict(person, name=en_name, description=english['description'])
-    english_social_names = {'توییتر': 'X', 'اینستاگرام': 'Instagram', 'تلگرام': 'Telegram'}
+    english_social_names = {'توییتر': 'X (formerly Twitter)', 'اینستاگرام': 'Instagram', 'تلگرام': 'Telegram'}
     english_socials = ''.join(f'<a href="{e(link["url"], quote=True)}">{icon(social_icons[link["title"]])}<span>{english_social_names[link["title"]]}</span></a>' for link in data.get('socialLinks', []))
     english_contacts = f'<div class="contact-links"><a href="mailto:{e(data["email"], quote=True)}">{icon("mail")}<bdi dir="ltr">{e(data["email"])}</bdi></a><a href="{e(data["linkedin"], quote=True)}">{icon("linkedin")}<span>LinkedIn</span></a>{english_socials}</div>'
     english_home = f'''<main id="content" class="home">
