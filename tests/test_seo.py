@@ -56,6 +56,14 @@ class SEOTests(unittest.TestCase):
         for loc in locations:
             self.assertTrue((self.output/loc.text.removeprefix('https://afzouni.ir/')).is_file())
 
+    def test_contact_page_is_linked_and_crawlable(self):
+        home = self.page('index.html')
+        contact = self.page('contact/index.html')
+        self.assertTrue(any(link.endswith('contact/') for link in home.links))
+        self.assertEqual(contact.canonical, 'https://afzouni.ir/contact/')
+        self.assertTrue(any(schema['@type'] == 'ContactPage' for schema in contact.schemas))
+        self.assertIn('https://afzouni.ir/contact/', (self.output/'sitemap.xml').read_text())
+
     def test_images_have_dimensions_and_loading_priority(self):
         page = self.page('writings/deploying-flask-in-production/index.html')
         self.assertEqual(len(page.images), 7)

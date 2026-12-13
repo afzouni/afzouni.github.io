@@ -185,14 +185,14 @@ def build():
       <a href="./presentations/">{icon("presentation")}<span class="nav-title">ارائه‌ها</span><span class="nav-caption">سخنرانی‌ها و گفت‌وگوها</span></a>
       <a href="./work/">{icon("work")}<span class="nav-title">فعالیت‌های شغلی</span><span class="nav-caption">مسئولیت‌ها و مسیر حرفه‌ای</span></a>
     </nav>
-    <section class="contact" aria-labelledby="contact"><h2 id="contact">ارتباط</h2>
+    <section class="contact" aria-labelledby="contact"><h2 id="contact"><a href="./contact/">ارتباط</a></h2>
       <div class="contact-links"><a href="mailto:{e(data['email'], quote=True)}">{icon("mail")}<bdi dir="ltr" lang="en">{e(data['email'])}</bdi></a><a href="{e(data['linkedin'], quote=True)}">{icon("linkedin")}<span>لینکدین</span></a>{socials}</div>
     </section>
     <footer class="personal-footer"><p lang="en" dir="ltr"><abbr title="Excel Engineer">EE</abbr><span>Excel Engineer</span></p><span class="handwritten-name" role="img" aria-label="دست‌خط سید مصطفی افزونی"></span></footer>
   </main>
 '''
     (OUT/'index.html').write_text(shell(data['name']+' | '+data['englishName'], data['description'], '/', body, [person, {'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/#profile','url':BASE+'/', 'name':data['name'], 'mainEntity':{'@id':BASE+'/#person'},'isPartOf':{'@id':BASE+'/#website'}}]))
-    urls = ['/', '/writings/', '/presentations/', '/work/']
+    urls = ['/', '/writings/', '/presentations/', '/work/', '/contact/']
     page_images = {}
     def index_page(path, title, description, content):
         dest = OUT/path.strip('/')
@@ -231,6 +231,16 @@ def build():
         roles = ''.join('<li><span>'+e(role['title'])+'</span><span class="work-period">'+e(role['period'])+'</span></li>' for role in work['roles'])
         work_entries.append(f'''<li class="work-entry"><h2 class="work-name"><a href="{e(work['url'], quote=True)}">{e(work['title'])}</a></h2>{legal}<ul class="work-roles">{roles}</ul></li>''')
     index_page('/work/', 'فعالیت‌های شغلی', 'فعالیت‌های شغلی سید مصطفی افزونی؛ مدیرعامل لاین و هم‌بنیان‌گذار و رئیس هیئت‌مدیرهٔ طلاین، همراه با سوابق توسعهٔ نرم‌افزار و زیرساخت.', '<ul>'+''.join(work_entries)+'</ul>')
+    contact_path = '/contact/'
+    contact_description = 'راه‌های ارتباط با سید مصطفی افزونی: ایمیل، لینکدین، توییتر، اینستاگرام و تلگرام.'
+    contact_body = f'''<main id="content" class="collection contact-page"><a class="back" href="../">{e(data['name'])}</a>
+      <header class="collection-header">{icon('mail')}<h1>ارتباط</h1></header>
+      <div class="contact-links"><a href="mailto:{e(data['email'], quote=True)}">{icon('mail')}<bdi dir="ltr" lang="en">{e(data['email'])}</bdi></a><a href="{e(data['linkedin'], quote=True)}">{icon('linkedin')}<span>لینکدین</span></a>{socials}</div>
+    </main>'''
+    contact_schema = {'@context':'https://schema.org', '@type':'ContactPage', '@id':BASE+contact_path+'#page', 'name':'ارتباط', 'description':contact_description, 'url':BASE+contact_path, 'inLanguage':'fa', 'isPartOf':{'@id':BASE+'/#website'}, 'about':{'@id':BASE+'/#person'}}
+    contact_dest = OUT/'contact'
+    contact_dest.mkdir(parents=True)
+    (contact_dest/'index.html').write_text(shell('ارتباط | '+data['name'], contact_description, contact_path, contact_body, [person, contact_schema, breadcrumbs(BASE,contact_path,'ارتباط')], '../'))
     for kind, heading in [('writings', 'یادداشت‌ها'), ('presentations', 'ارائه‌ها')]:
         for item in data[kind]:
             if not item.get('_local'):

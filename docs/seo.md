@@ -4,7 +4,7 @@ Reviewed on 2026-12-13 (Asia/Tehran). The approved design and author’s article
 
 ## Implemented
 
-- Unique titles and page-specific Persian descriptions across 26 canonical pages. All 13 writings and nine presentations have explicit descriptions in their Markdown front matter. Archive and career descriptions identify their actual content.
+- Unique titles and page-specific Persian descriptions across 27 canonical pages, including the contact page. All 13 writings and nine presentations have explicit descriptions in their Markdown front matter. Archive and career descriptions identify their actual content.
 - Stable HTTPS canonical URLs. Topic query parameters consolidate to their archive URL. Twelve old writing URLs keep immediate redirects and canonical targets, with noindex; they are excluded from the sitemap.
 - Consistent author identity and public social profiles using Person, ProfilePage, and WebSite structured data. Articles include author name and profile URL, publication dates when known, description, original source, and relevant images. Collections expose their entries through ItemList. BreadcrumbList matches the existing page navigation.
 - Open Graph and Twitter cards, with relevant article images and image dimensions where available. Pages without a relevant image do not advertise a fabricated cover.

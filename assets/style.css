@@ -43,12 +43,17 @@ ul { padding: 0; margin: 0; list-style: none; }
 .nav-caption { color: var(--muted); font-size: 13px; margin-top: 7px; line-height: 1.9; }
 .contact { margin-top: 54px; }
 .contact h2 { margin-bottom: 15px; font-size: 13px; }
+.contact h2 a { color: inherit; text-decoration: none; }
+.contact h2 a:hover { color: var(--foreground); text-decoration: underline; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .contact-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 14px; text-decoration: none; }
 .contact-links .icon { width: 19px; height: 19px; color: var(--muted); }
 .contact-links a:hover span, .contact-links a:hover bdi { text-decoration: underline; text-underline-offset: .3em; }
 .contact-links a:hover .icon { color: var(--foreground); }
 .contact-links bdi { font-size: 13px; }
+.contact-page .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.contact-page .contact-links a { font-size: 16px; }
+.contact-page .contact-links bdi { font-size: 15px; }
 .entry + .entry { margin-top: 28px; }
 .entry-title { font-size: 18px; font-weight: 450; line-height: 1.95; margin: 0; }
 .entry-title a { text-decoration: none; }
