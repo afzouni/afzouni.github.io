@@ -1,0 +1,76 @@
+(() => {
+  const config = { desktop: 30, mobile: 14, symbolRatio: .2, duration: 48, opacity: .055, symbolOpacity: .032, accumulation: 100, mobileAccumulation: 40, fps: 24, steps: 12 };
+  const canvas = document.querySelector('canvas.ambient');
+  if (!canvas) return;
+  const context = canvas.getContext('2d');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const symbols = [...'∫∑∂π∞Δ∇ωφΩμελ'];
+  let width, height, mobile, particles = [], deposits = [], frame = 0, last = 0, visible = true, disposed = false, elapsed = 0, next = 0;
+  let content;
+  function resize() {
+    width = innerWidth; height = innerHeight; mobile = width <= 600;
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const rect = document.querySelector('main')?.getBoundingClientRect();
+    content = rect && { left: rect.left - 16, right: rect.right + 16 };
+    particles = []; deposits = []; elapsed = 0; next = 0;
+  }
+  function spawn() {
+    const points = [width / 2 + (Math.random() - .5) * 12];
+    const stride = Math.min(width * .065, 52);
+    for (let i = 0; i < config.steps; i++) points.push(points.at(-1) + (Math.random() < .5 ? -stride : stride));
+    particles.push({ points, age: 0, duration: config.duration * (.85 + Math.random() * .3), symbol: Math.random() < config.symbolRatio ? symbols[Math.floor(Math.random() * symbols.length)] : '', radius: .55 + Math.random() * .35 });
+  }
+  function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; }
+  function sync() {
+    stop();
+    if (!disposed && !document.hidden && visible && !motion.matches) frame = requestAnimationFrame(draw);
+    if (motion.matches) context.clearRect(0, 0, width, height);
+  }
+  function draw(now) {
+    frame = requestAnimationFrame(draw);
+    if (last && now - last < 1000 / config.fps) return;
+    const dt = last ? Math.min((now - last) / 1000, .15) : 0;
+    last = now; elapsed += dt;
+    const limit = mobile ? config.mobile : config.desktop;
+    if (elapsed >= next && particles.length < limit) { spawn(); next = elapsed + config.duration / limit; }
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = '#F0F0FA'; context.font = '10px Vazirmatn, serif';
+    for (const p of particles) {
+      p.age += dt;
+      const progress = Math.min(p.age / p.duration, 1);
+      const position = progress * config.steps, index = Math.min(Math.floor(position), config.steps - 1), t = position - index;
+      const smooth = t * t * (3 - 2 * t);
+      const x = p.points[index] + (p.points[index + 1] - p.points[index]) * smooth;
+      const y = progress * (height - 20);
+      const quiet = content && x > content.left && x < content.right ? .35 : 1;
+      context.globalAlpha = (p.symbol ? config.symbolOpacity * Math.max(0, 1 - progress * 1.3) : config.opacity) * quiet * Math.min(progress * 12, 1);
+      if (p.symbol) context.fillText(p.symbol, x, y);
+      else { context.beginPath(); context.arc(x, y, p.radius, 0, Math.PI * 2); context.fill(); }
+      if (progress === 1 && !p.symbol && deposits.length < (mobile ? config.mobileAccumulation : config.accumulation)) {
+        const column = Math.round(x / 10);
+        const stack = deposits.filter(d => d.column === column).length;
+        deposits.push({ x: column * 10 + Math.random() * 8, y: height - 8 - Math.min(stack, 10) * 2 - Math.random() * 6, age: 0, life: 70 + Math.random() * 50, column });
+      }
+    }
+    particles = particles.filter(p => p.age < p.duration);
+    for (const d of deposits) {
+      d.age += dt; context.globalAlpha = config.opacity * .65 * Math.sin(Math.PI * Math.min(d.age / d.life, 1));
+      context.beginPath(); context.arc(d.x, d.y, .65, 0, Math.PI * 2); context.fill();
+    }
+    deposits = deposits.filter(d => d.age < d.life);
+  }
+  const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); });
+  observer.observe(canvas);
+  const removal = new MutationObserver(() => { if (!canvas.isConnected) cleanup(); });
+  removal.observe(canvas.parentNode, { childList: true });
+  function cleanup() {
+    disposed = true; stop(); observer.disconnect(); removal.disconnect();
+    removeEventListener('resize', resize); document.removeEventListener('visibilitychange', sync);
+    motion.removeEventListener('change', sync); removeEventListener('pagehide', cleanup);
+  }
+  addEventListener('resize', resize, { passive: true }); document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync); addEventListener('pagehide', cleanup, { once: true });
+  resize(); sync();
+})();

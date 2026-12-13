@@ -100,8 +100,9 @@ def shell(title, description, path, body, schema, prefix='./', image=None):
 </head>
 <body>
   <a class="skip" href="#content">رفتن به محتوا</a>
-  <div class="ambient" aria-hidden="true"><span></span></div>
+  <canvas class="ambient" aria-hidden="true"></canvas>
   {body}
+  <script src="{prefix}assets/ambient.js?v={sha256((ROOT/"assets/ambient.js").read_bytes()).hexdigest()[:10]}" defer></script>
 </body>
 </html>
 ''')
