@@ -205,7 +205,7 @@ def build():
     OUT.mkdir()
     shutil.copytree(ROOT/'assets', OUT/'assets')
     (OUT/'.nojekyll').touch()
-    person = {'@context':'https://schema.org', '@type':'Person', '@id':BASE+'/#person', 'name': data['name'], 'alternateName':[data['englishName'],'مصطفی افزونی','Mustafa Afzouni'], 'url':BASE+'/', 'sameAs':[data['linkedin']] + [link['url'] for link in data.get('socialLinks', [])], 'description':data['description']}
+    person = {'@context':'https://schema.org', '@type':'Person', '@id':BASE+'/#person', 'name': data['name'], 'alternateName':[data['name'],'مصطفی افزونی','Mustafa Afzouni',data['englishName']], 'url':BASE+'/', 'sameAs':[data['linkedin']] + [link['url'] for link in data.get('socialLinks', [])], 'description':data['description']}
     person['mainEntityOfPage'] = {'@id':BASE+'/#profile'}
     intro = ''.join(f'<p>{text(p)}</p>' for p in data['intro'])
     for work in data.get('workLinks', []):
