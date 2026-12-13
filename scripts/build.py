@@ -103,7 +103,7 @@ def shell(title, description, path, body, schema, prefix='./', image=None, og_ty
   {alternates}
   <meta property="og:type" content="{og_type or ('article' if path.startswith('/writings/') and path != '/writings/' else 'website')}">
   <meta property="og:locale" content="{'fa_IR' if lang == 'fa' else 'en_US'}">
-  <meta property="og:site_name" content="{e(SITE_NAME, quote=True)}">
+  <meta property="og:site_name" content="{e(SITE_ENGLISH if lang == 'en' else SITE_NAME, quote=True)}">
   <meta property="og:title" content="{e(title, quote=True)}">
   <meta property="og:description" content="{e(description, quote=True)}">
   <meta property="og:url" content="{BASE}{path}">
