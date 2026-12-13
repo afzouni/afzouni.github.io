@@ -190,10 +190,8 @@ main { position: relative; z-index: 1; }
 .pdf-controls button:disabled { color: var(--subtle); cursor: default; }
 .pdf-count { min-width: 145px; color: var(--muted); font-size: 13px; text-align: center; }
 .pdf-error { color: var(--muted); font-size: 13px; text-align: center; }
-.pdf-zoom-hint { display: none; }
 @media (max-width: 600px) {
   .pdf-page { min-height: 0; }
-  .pdf-zoom-hint { display: block; margin: 8px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
   .pdf-controls button { width: 44px; height: 44px; }
 }
 @media print { .pdf-viewer { display: none; } }

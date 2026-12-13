@@ -307,7 +307,6 @@ def build():
                     <span class="pdf-count" role="status" aria-live="polite">صفحهٔ ۱ از {str(slide_count).translate(DIGITS)}</span>
                     <button type="button" data-pdf-next{' disabled' if slide_count == 1 else ''} aria-label="صفحهٔ بعد">←</button>
                   </nav>
-                  <p class="pdf-zoom-hint">برای بزرگ‌نمایی، روی اسلاید بزنید.</p>
                   <p class="pdf-error" hidden>نمایش اسلاید ممکن نشد. از پیوند «مشاهدهٔ PDF» استفاده کنید.</p>
                 </section>'''
             page_images[path] = images
