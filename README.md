@@ -121,10 +121,12 @@ Optional examples use `.venv/bin/python scripts/build.py --demo`, generating a s
 
 1. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Do not choose “Deploy from a branch.”
 2. Commit source changes to `master`.
-3. The **Build and publish website** workflow installs pinned dependencies, runs the tests, builds the site, uploads only `dist/`, and deploys it to GitHub Pages. Pull requests run validation without deployment.
+3. The **Build and publish website** workflow installs pinned dependencies, runs the tests, builds the site, uploads only `dist/`, and deploys it to GitHub Pages. Pull requests run validation without deployment. On `master`, a separate job also rebuilds the checked site and publishes it to the Arvan S3 bucket for testing at `https://s3.afzouni.ir`.
 4. Set the custom domain to `afzouni.ir` and enable HTTPS when available.
 
 GitHub Actions is the automated build-and-publish mechanism for this repository. GitHub Pages itself serves static HTML; it does not run this Python build. You could build and upload HTML manually instead, but that is unnecessary with this workflow.
+
+The Arvan job uses repository secrets `S3_ACCESS_KEY` and `S3_SECRET_KEY`, endpoint `https://s3.ir-central1.arvanstorage.ir`, and bucket `afzouni`. It uploads public files with their correct MIME type and cache headers, skips unchanged files, and removes previously managed files that disappear from the build (including withdrawn drafts). Its private `.site-manifest.json` tracks managed objects. `CNAME` and `.nojekyll` are specific to GitHub Pages and are not uploaded to S3. The canonical site remains `https://afzouni.ir`; the S3 domain is a test copy. A failure in the Arvan job does not block GitHub Pages deployment.
 
 All legacy Jekyll theme files and workflows have been removed. `.nojekyll` is included in the deployment output. If an old “pages build and deployment” workflow still runs, the repository is still configured to deploy from a branch: change Source to GitHub Actions. Deleting source files cannot change that repository setting.
 
