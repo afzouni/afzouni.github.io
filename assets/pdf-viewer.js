@@ -1,5 +1,6 @@
 for (const viewer of document.querySelectorAll('.pdf-viewer')) {
   const slide = viewer.querySelector('.pdf-page img');
+  const zoom = viewer.querySelector('.pdf-zoom');
   const count = viewer.querySelector('.pdf-count');
   const previous = viewer.querySelector('[data-pdf-prev]');
   const next = viewer.querySelector('[data-pdf-next]');
@@ -9,7 +10,10 @@ for (const viewer of document.querySelectorAll('.pdf-viewer')) {
   function show(number) {
     if (number < 1 || number > total) return;
     page = number;
-    slide.src = `${viewer.dataset.slidePath}${number}.webp`;
+    const imageUrl = `${viewer.dataset.slidePath}${number}.webp`;
+    slide.src = imageUrl;
+    zoom.href = imageUrl;
+    zoom.setAttribute('aria-label', `باز کردن اسلاید ${number.toLocaleString('fa-IR')} برای بزرگ‌نمایی`);
     slide.alt = `اسلاید ${number.toLocaleString('fa-IR')}: ${viewer.dataset.slideTitle}`;
     count.textContent = `صفحهٔ ${number.toLocaleString('fa-IR')} از ${total.toLocaleString('fa-IR')}`;
     previous.disabled = number === 1;

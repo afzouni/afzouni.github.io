@@ -301,12 +301,13 @@ def build():
                 images.insert(0, {'url': BASE+slide_path+'1.webp', 'alt': 'اسلاید نخست: '+item['title'],
                                   'width': slide_width, 'height': slide_height})
                 pdf_viewer = f'''<section class="pdf-viewer" data-slide-path="{slide_path}" data-page-count="{slide_count}" data-slide-title="{e(item['title'], quote=True)}" aria-label="{e('نمایش صفحه‌به‌صفحهٔ PDF: '+item['title'], quote=True)}">
-                  <div class="pdf-page"><img src="{slide_path}1.webp" width="{slide_width}" height="{slide_height}" alt="اسلاید ۱: {e(item['title'], quote=True)}" decoding="async"></div>
+                  <div class="pdf-page"><a class="pdf-zoom" href="{slide_path}1.webp" target="_blank" rel="noopener" aria-label="باز کردن اسلاید ۱ برای بزرگ‌نمایی"><img src="{slide_path}1.webp" width="{slide_width}" height="{slide_height}" alt="اسلاید ۱: {e(item['title'], quote=True)}" decoding="async"></a></div>
                   <nav class="pdf-controls" aria-label="ورق‌زدن ارائه">
                     <button type="button" data-pdf-prev disabled aria-label="صفحهٔ قبل">→</button>
                     <span class="pdf-count" role="status" aria-live="polite">صفحهٔ ۱ از {str(slide_count).translate(DIGITS)}</span>
                     <button type="button" data-pdf-next{' disabled' if slide_count == 1 else ''} aria-label="صفحهٔ بعد">←</button>
                   </nav>
+                  <p class="pdf-zoom-hint">برای بزرگ‌نمایی، روی اسلاید بزنید.</p>
                   <p class="pdf-error" hidden>نمایش اسلاید ممکن نشد. از پیوند «مشاهدهٔ PDF» استفاده کنید.</p>
                 </section>'''
             page_images[path] = images
