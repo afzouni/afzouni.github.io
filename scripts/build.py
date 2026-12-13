@@ -203,7 +203,7 @@ def build():
     <section class="contact" aria-labelledby="contact"><h2 id="contact"><a href="./contact/">ارتباط</a></h2>
       <div class="contact-links"><a href="mailto:{e(data['email'], quote=True)}">{icon("mail")}<bdi dir="ltr" lang="en">{e(data['email'])}</bdi></a><a href="{e(data['linkedin'], quote=True)}">{icon("linkedin")}<span>لینکدین</span></a>{socials}</div>
     </section>
-    <footer class="personal-footer"><p lang="en" dir="ltr"><abbr title="Excel Engineer">EE</abbr><span>Excel Engineer</span></p><span class="handwritten-name" role="img" aria-label="دست‌خط سید مصطفی افزونی"></span></footer>
+    <footer class="personal-footer"><p lang="en" dir="ltr"><abbr title="Excel Engineer">EE</abbr><span>Excel Engineer :)</span></p><span class="handwritten-name" role="img" aria-label="دست‌خط سید مصطفی افزونی"></span></footer>
   </main>
 '''
     (OUT/'index.html').write_text(shell(data['name']+' | '+data['englishName'], data['description'], '/', body, [person, {'@context':'https://schema.org','@type':'ProfilePage','@id':BASE+'/#profile','url':BASE+'/', 'name':data['name'], 'mainEntity':{'@id':BASE+'/#person'},'isPartOf':{'@id':BASE+'/#website'}}]))
