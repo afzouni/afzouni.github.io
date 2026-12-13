@@ -111,9 +111,16 @@ bdi { unicode-bidi: isolate; }
   .skip { display: none; }
   section, .entry { break-inside: avoid; }
 }
-/* A quiet circuit diagram moves along one coordinate axis at a time. */
+/* The shared Canvas stays behind content and never intercepts input. */
 .ambient { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 main { position: relative; z-index: 1; }
+.site-footer { position: relative; z-index: 1; width: min(100% - 64px, 680px); margin: -30px auto 24px; text-align: right; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; color: #B8B8C0; font-size: 13px; text-decoration: none; transition: color 160ms ease; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--foreground); }
+.site-footer a:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.home + .site-footer { text-align: center; }
+@media (max-width: 600px) { .site-footer { width: calc(100% - 48px); margin-top: -18px; } }
+@media (prefers-reduced-motion: reduce) { .site-footer a { transition: none; } }
 .personal-footer { margin-top: 49px; padding-top: 22px; }
 .personal-footer p { display: flex; align-items: baseline; gap: 12px; margin: 0; color: var(--muted); font-size: 12px; letter-spacing: .25px; }
 .personal-footer abbr { text-decoration: none; color: var(--foreground); font-size: 14px; font-weight: 500; }

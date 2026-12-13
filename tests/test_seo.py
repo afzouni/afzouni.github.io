@@ -77,6 +77,7 @@ class SEOTests(unittest.TestCase):
         for page in self.output.rglob('*.html'):
             html = page.read_text()
             self.assertEqual(html.count('class="ambient"'), 1, page)
+            self.assertIn('<footer class="site-footer"><a href="/galton/">دربارهٔ این بارش</a></footer>', html, page)
             anchors = Anchors()
             anchors.feed(html)
             for attrs in anchors.items:

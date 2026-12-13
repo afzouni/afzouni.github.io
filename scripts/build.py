@@ -102,6 +102,7 @@ def shell(title, description, path, body, schema, prefix='./', image=None):
   <a class="skip" href="#content">رفتن به محتوا</a>
   <canvas class="ambient" aria-hidden="true"></canvas>
   {body}
+  <footer class="site-footer"><a href="/galton/">دربارهٔ این بارش</a></footer>
   <script src="{prefix}assets/ambient.js?v={sha256((ROOT/"assets/ambient.js").read_bytes()).hexdigest()[:10]}" defer></script>
 </body>
 </html>
