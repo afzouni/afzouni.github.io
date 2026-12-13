@@ -66,6 +66,15 @@ class SEOTests(unittest.TestCase):
         self.assertTrue(any(schema['@type'] == 'ContactPage' for schema in contact.schemas))
         self.assertIn('https://afzouni.ir/contact/', (self.output/'sitemap.xml').read_text())
 
+    def test_galton_explainer_has_article_metadata(self):
+        page = self.page('galton/index.html')
+        self.assertEqual(page.canonical, 'https://afzouni.ir/galton/')
+        self.assertEqual(page.meta['og:type'], ['article'])
+        article = next(schema for schema in page.schemas if schema['@type'] == 'Article')
+        self.assertEqual(article['author']['@id'], 'https://afzouni.ir/#person')
+        self.assertNotIn('datePublished', article)
+        self.assertTrue(any(schema['@type'] == 'BreadcrumbList' for schema in page.schemas))
+
     def test_external_links_and_ambient_pattern_across_pages(self):
         class Anchors(HTMLParser):
             def __init__(self):

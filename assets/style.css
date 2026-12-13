@@ -114,8 +114,8 @@ bdi { unicode-bidi: isolate; }
 /* The shared Canvas stays behind content and never intercepts input. */
 .ambient { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 main { position: relative; z-index: 1; }
-.site-footer { position: relative; z-index: 1; width: min(100% - 64px, 680px); margin: -30px auto 24px; padding-top: 12px; border-top: 1px solid var(--subtle); text-align: right; }
-.site-footer a { display: inline-flex; align-items: center; min-height: 44px; color: #B8B8C0; font-size: 13px; text-decoration: none; transition: color 160ms ease; }
+.site-footer { position: relative; z-index: 1; width: min(100% - 64px, 680px); margin: -30px auto 24px; text-align: right; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; padding-top: 12px; border-top: 1px solid var(--subtle); color: #b8b8c073; font-size: 13px; text-decoration: none; transition: color 160ms ease; }
 .site-footer a:hover, .site-footer a:focus-visible { color: var(--foreground); }
 .site-footer a:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
 .home + .site-footer { text-align: center; }
@@ -131,7 +131,7 @@ main { position: relative; z-index: 1; }
 @media (max-width: 600px) { .handwritten-name { width: 112px; height: 112px; } }
 .personal-footer { flex-direction: column; justify-content: flex-start; gap: 13px; }
 .personal-footer p { justify-content: center; }
-.handwritten-name { width: 92px; height: 92px; }
+.handwritten-name { width: 74px; height: 74px; }
 .filter-sentence { font-size: 16px; line-height: 2.2; color: var(--muted); margin: -8px 0 15px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 22px; }
 .filter-sentence a { color: var(--muted); text-decoration-style: dotted; text-underline-offset: .4em; }
 .filter-sentence a:hover, .filter-sentence a[aria-current] { color: var(--foreground); text-decoration-style: solid; text-decoration-color: var(--foreground); }
@@ -141,7 +141,7 @@ main { position: relative; z-index: 1; }
 .topic-link:hover, .topic-link[aria-current] { color: var(--foreground); }
 [hidden] { display: none !important; }
 @media (max-width: 600px) {
-  .handwritten-name { width: 78px; height: 78px; }
+  .handwritten-name { width: 62px; height: 62px; }
   .filter-sentence { font-size: 15px; column-gap: 16px; }
 }
 @media print { .filter-sentence, .filter-status { display: none; } }

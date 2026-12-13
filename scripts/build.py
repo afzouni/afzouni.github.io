@@ -60,7 +60,7 @@ def external_link_policy(html):
         return tag[:-1] + ' target="_blank" rel="nofollow noopener noreferrer">'
     return re.sub(r'<a\b[^>]*>', update, html, flags=re.I)
 
-def shell(title, description, path, body, schema, prefix='./', image=None):
+def shell(title, description, path, body, schema, prefix='./', image=None, og_type=None):
     graph = list(schema) if isinstance(schema, list) else [schema]
     graph.append({'@context':'https://schema.org','@type':'WebSite','@id':BASE+'/#website','url':BASE+'/',
                   'name':SITE_NAME,'alternateName':SITE_ENGLISH,'inLanguage':'fa', 'publisher':{'@id':BASE+'/#person'}})
@@ -81,7 +81,7 @@ def shell(title, description, path, body, schema, prefix='./', image=None):
   <title>{e(title)}</title>
   <meta name="description" content="{e(description, quote=True)}">
   <link rel="canonical" href="{BASE}{path}">
-  <meta property="og:type" content="{'article' if path.startswith('/writings/') and path != '/writings/' else 'website'}">
+  <meta property="og:type" content="{og_type or ('article' if path.startswith('/writings/') and path != '/writings/' else 'website')}">
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="{e(SITE_NAME, quote=True)}">
   <meta property="og:title" content="{e(title, quote=True)}">
@@ -339,6 +339,8 @@ def build():
     from content import read_markdown
     for source in sorted((ROOT/'content/pages').glob('*.md')):
         item, markdown_body = read_markdown(source)
+        if not all(isinstance(item.get(key), str) and item[key].strip() for key in ('title', 'description')):
+            raise ValueError(f'{source}: standalone pages need a title and description')
         item['markdown'] = markdown_body
         path = '/'+source.stem+'/'
         dest = OUT/source.stem
@@ -346,8 +348,9 @@ def build():
         item.update(_source=source, _root=ROOT)
         rendered = render_markdown(item, dest)
         page_body = f'<main id="content" class="article"><a class="back" href="../">{e(data["name"])}</a><article><header><h1>{e(item["title"])}</h1></header><div class="prose">{rendered}</div></article></main>'
-        schema = {'@context':'https://schema.org','@type':'WebPage','name':item['title'],'url':BASE+path,'inLanguage':'fa'}
-        (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, page_body, [person,schema], '../'))
+        page_schema = {'@context':'https://schema.org','@type':'WebPage','@id':BASE+path+'#page','name':item['title'],'description':item['description'],'url':BASE+path,'inLanguage':'fa','isPartOf':{'@id':BASE+'/#website'},'mainEntity':{'@id':BASE+path+'#article'}}
+        article_schema = {'@context':'https://schema.org','@type':'Article','@id':BASE+path+'#article','headline':item['title'],'description':item['description'],'url':BASE+path,'inLanguage':'fa','author':{'@id':BASE+'/#person'},'mainEntityOfPage':{'@id':BASE+path+'#page'}}
+        (dest/'index.html').write_text(shell(item['title']+' | '+data['name'], item['description'], path, page_body, [person,page_schema,article_schema,breadcrumbs(BASE,path,item['title'])], '../', og_type='article'))
         urls.append(path)
     for path in urls:
         images = ''.join('<image:image><image:loc>'+e(image['url'])+'</image:loc></image:image>' for image in page_images.get(path, []))
