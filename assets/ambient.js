@@ -1,5 +1,5 @@
 (() => {
-  const config = { desktop: 30, mobile: 14, symbolRatio: .2, duration: 48, opacity: .08, symbolOpacity: .046, accumulation: 100, mobileAccumulation: 40, fps: 24, steps: 12 };
+  const config = { desktop: 30, mobile: 14, symbolRatio: .2, duration: 48, opacity: .22, symbolOpacity: .13, accumulation: 100, mobileAccumulation: 40, fps: 24, steps: 12 };
   const canvas = document.querySelector('canvas.ambient');
   if (!canvas) return;
   const context = canvas.getContext('2d');
@@ -15,6 +15,8 @@
     const rect = document.querySelector('main')?.getBoundingClientRect();
     content = rect && { left: rect.left - 16, right: rect.right + 16 };
     particles = []; deposits = []; elapsed = 0; next = 0;
+    const initial = mobile ? 10 : 22;
+    for (let i = 0; i < initial; i++) { spawn(); const particle = particles[particles.length - 1]; particle.age = particle.duration * (i + 1) / (initial + 1); }
   }
   function spawn() {
     const points = [width / 2 + (Math.random() - .5) * 12];
@@ -44,7 +46,7 @@
       const smooth = t * t * (3 - 2 * t);
       const x = p.points[index] + (p.points[index + 1] - p.points[index]) * smooth;
       const y = progress * (height - 20);
-      const quiet = content && x > content.left && x < content.right ? .35 : 1;
+      const quiet = content && x > content.left && x < content.right ? .6 : 1;
       context.globalAlpha = (p.symbol ? config.symbolOpacity * Math.max(0, 1 - progress * 1.3) : config.opacity) * quiet * Math.min(progress * 12, 1);
       if (p.symbol) context.fillText(p.symbol, x, y);
       else { context.beginPath(); context.arc(x, y, p.radius, 0, Math.PI * 2); context.fill(); }
