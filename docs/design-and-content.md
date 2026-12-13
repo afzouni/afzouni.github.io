@@ -10,4 +10,4 @@ A configured PDF generates per-page slide images during the build so the desktop
 
 The shared background uses one 2D canvas with a capped Galton walk: independent equal-probability left/right decisions, sparse mathematical symbols, and a bounded fading dot accumulation. Configuration is at the top of assets/ambient.js. Rendering is capped at 24 fps and pixel ratio 1.5; mobile limits are lower. Visibility, reduced motion, removal and page lifecycle stop and clean up the loop.
 
-The ambient canvas now renders sparse falling math/electrical symbols across the viewport, with no trails or accumulation. The same rendering, accessibility, visibility and cleanup limits apply.
+The ambient canvas uses the Galton walk with 80% dots, 20% math/electrical symbols, and bounded fading dot accumulation. Particles are seeded along their paths on entry so the background is visible immediately. The same rendering, accessibility, visibility and cleanup limits apply.
