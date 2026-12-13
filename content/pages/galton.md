@@ -9,18 +9,18 @@ description: مدل ریاضی انیمیشن گالتون، ارتباط توز
 
 فرض کنیم یک ذره در هر مرحله، مستقل از مرحله‌های قبلی، یکی از دو جهت چپ یا راست را انتخاب کند. احتمال هر جهت برابر با یک‌دوم است.
 
-برای مرحلهٔ i متغیر Bᵢ را تعریف می‌کنیم:
+برای مرحلهٔ <span dir="ltr">i</span> متغیر <span dir="ltr">Bᵢ</span> را تعریف می‌کنیم:
 
 - اگر حرکت به راست باشد، Bᵢ = ۱.
 - اگر حرکت به چپ باشد، Bᵢ = ۰.
 
-هر Bᵢ یک متغیر برنولی با پارامتر ۱/۲ است. تعداد حرکت‌های راست پس از n مرحله برابر است با:
+هر <span dir="ltr">Bᵢ</span> یک متغیر برنولی با پارامتر <span dir="ltr">۱/۲</span> است. تعداد حرکت‌های راست پس از <span dir="ltr">n</span> مرحله برابر است با:
 
 <div class="math-formula" dir="ltr">R = B₁ + B₂ + … + Bₙ<br>R ~ Binomial(n, 1/2)</div>
 
-برای اینکه دقیقاً k حرکت راست داشته باشیم، باید k مرحله از n مرحله را برای حرکت راست انتخاب کنیم. تعداد این انتخاب‌ها C(n,k) است. احتمال هر دنبالهٔ مشخص نیز (۱/۲)ⁿ است؛ بنابراین:
+برای اینکه دقیقاً k حرکت راست داشته باشیم، باید k مرحله از n مرحله را برای حرکت راست انتخاب کنیم. تعداد این انتخاب‌ها <span dir="ltr">C(n,k)</span> است. احتمال هر دنبالهٔ مشخص نیز <span dir="ltr">(۱/۲)ⁿ</span> است؛ بنابراین:
 
-<div class="math-formula" dir="ltr">P(R = k) = C(n,k) × (1/2)ⁿ<br>C(n,k) = n! / [k! (n-k)!]</div>
+<div class="math-formula" dir="ltr">P(R = k) = C(n,k) × (<span class="math-frac"><span>1</span><span>2</span></span>)ⁿ<br>C(n,k) = <span class="math-frac"><span>n!</span><span>k! (n−k)!</span></span></div>
 
 نزدیک مرکز، ترتیب‌های بیشتری به یک نتیجه می‌رسند. مثلاً در ۱۲ مرحله، رسیدن به ۶ حرکت راست و ۶ حرکت چپ، ۹۲۴ ترتیب ممکن دارد؛ اما ۱۲ حرکت راست فقط یک ترتیب دارد. پس مرکز بسیار محتمل‌تر از کناره‌هاست.
 
@@ -30,19 +30,19 @@ description: مدل ریاضی انیمیشن گالتون، ارتباط توز
 
 برای R با توزیع دوجمله‌ای و احتمال راست‌رفتن p داریم:
 
-<div class="math-formula" dir="ltr">E[R] = np<br>Var(R) = np(1-p)<br>Z = (R - np) / √(np(1-p))</div>
+<div class="math-formula" dir="ltr">E[R] = np<br>Var(R) = np(1-p)<br>Z = <span class="math-frac"><span>R − np</span><span><span class="math-root">√<span>np(1−p)</span></span></span></span></div>
 
 وقتی n بزرگ می‌شود و p ثابت و بین صفر و یک است، توزیع Z به نرمال استاندارد N(0,1) میل می‌کند. در حالت متقارن p = ۱/۲:
 
-<div class="math-formula" dir="ltr">E[R] = n/2<br>Var(R) = n/4<br>Z = (R - n/2) / (√(n)/2)</div>
+<div class="math-formula" dir="ltr">E[R] = <span class="math-frac"><span>n</span><span>2</span></span><br>Var(R) = <span class="math-frac"><span>n</span><span>4</span></span><br>Z = <span class="math-frac"><span>R − n/2</span><span><span class="math-frac"><span><span class="math-root">√<span>n</span></span></span><span>2</span></span></span></span></div>
 
 در نتیجه، برای تعداد مرحلهٔ کافی می‌توان نوشت:
 
-<div class="math-formula" dir="ltr">R ≈ Normal(n/2, n/4)</div>
+<div class="math-formula" dir="ltr">R ≈ Normal(<span class="math-frac"><span>n</span><span>2</span></span>, <span class="math-frac"><span>n</span><span>4</span></span>)</div>
 
 پارامتر دوم این نمادگذاری واریانس است. چگالی نرمال به‌صورت زیر است:
 
-<div class="math-formula" dir="ltr">f(x) = 1 / [σ √(2π)] × exp(-(x-μ)² / (2σ²))</div>
+<div class="math-formula" dir="ltr">f(x) = <span class="math-frac"><span>1</span><span>σ<span class="math-root">√<span>2π</span></span></span></span> × exp(<span class="math-frac"><span>−(x−μ)²</span><span>2σ²</span></span>)</div>
 
 عامل نمایی باعث می‌شود بیشترین تراکم نزدیک میانگین باشد و با فاصله‌گرفتن از آن، تراکم به‌طور نرم کاهش یابد؛ همان فرم زنگوله‌ای.
 
@@ -87,7 +87,7 @@ X₀ موقعیت شروع و s طول گام افقی است. اگر موقعی
 
 چرخش نیز صرفاً بصری است:
 
-<div class="math-formula" dir="ltr">angle(t) = sin(4πt) × π/18</div>
+<div class="math-formula" dir="ltr">angle(t) = sin(4πt) × <span class="math-frac"><span>π</span><span>18</span></span></div>
 
 t پیشرفت کل مسیر بین صفر و یک است و π/۱۸ رادیان برابر ۱۰ درجه است. کاراکتر تا حدود ۱۰ درجه به هر سمت متمایل می‌شود و هنگام فرود دوباره زاویهٔ صفر دارد. اندازهٔ آن در طول مسیر ثابت می‌ماند.
 
