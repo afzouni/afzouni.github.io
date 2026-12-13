@@ -46,6 +46,20 @@ def jalali(iso):
 def jsonld(data):
     return json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
 
+def external_link_policy(html):
+    site_host = urlsplit(BASE).hostname.removeprefix('www.')
+    def update(match):
+        tag = match.group()
+        href = re.search(r'\bhref\s*=\s*(["\'])(.*?)\1', tag, re.I | re.S)
+        if not href:
+            return tag
+        url = urlsplit(href.group(2).replace('&amp;', '&'))
+        if url.scheme not in ('http', 'https') or not url.hostname or url.hostname.removeprefix('www.').lower() == site_host.lower():
+            return tag
+        tag = re.sub(r'\s(?:target|rel)\s*=\s*(["\']).*?\1', '', tag, flags=re.I | re.S)
+        return tag[:-1] + ' target="_blank" rel="nofollow noopener noreferrer">'
+    return re.sub(r'<a\b[^>]*>', update, html, flags=re.I)
+
 def shell(title, description, path, body, schema, prefix='./', image=None):
     graph = list(schema) if isinstance(schema, list) else [schema]
     graph.append({'@context':'https://schema.org','@type':'WebSite','@id':BASE+'/#website','url':BASE+'/',
@@ -59,7 +73,7 @@ def shell(title, description, path, body, schema, prefix='./', image=None):
         for key in ['width','height']:
             if image.get(key):
                 image_tags += f'<meta property="og:image:{key}" content="{image[key]}">'
-    return f'''<!doctype html>
+    return external_link_policy(f'''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
@@ -86,10 +100,11 @@ def shell(title, description, path, body, schema, prefix='./', image=None):
 </head>
 <body>
   <a class="skip" href="#content">رفتن به محتوا</a>
+  <div class="ambient" aria-hidden="true"><span></span></div>
   {body}
 </body>
 </html>
-'''
+''')
 
 def validate(items):
     slugs = set()
@@ -137,12 +152,13 @@ def entries(items, writing_prefix='./writings/', title_tag='h3'):
     return '\n'.join(result)
 
 def icon(name):
+    if name == 'linkedin':
+        return '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.264 2.37 4.264 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.554V9h3.565v11.452z"/></svg>'
     paths = {
         'writing': '<path d="M5 3h11l3 3v15H5z"/><path d="M15 3v4h4M9 11h6M9 15h6"/>',
         'presentation': '<path d="M3 4h18M5 4v12h14V4M12 16v5M8 21l4-3 4 3"/><path d="m8 12 3-3 3 2 3-4"/>',
         'work': '<rect x="3" y="7" width="18" height="14" rx="1"/><path d="M8 7V3h8v4M3 12c6 4 12 4 18 0M10 14h4"/>',
         'mail': '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/>',
-        'linkedin': '<path d="M5 9v11M5 4v.1M10 20V9h4v2c2-4 6-2 6 2v7M10 9v11"/>',
         'twitter': '<path d="m4 3 12 18h4L8 3H4ZM4 21l7-8M20 3l-7 8"/>',
         'instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.1"/>',
         'telegram': '<path d="m3 10 18-7-4 18-6-7-4 3 1-5 13-9M8 12l3 2"/>'
@@ -176,8 +192,7 @@ def build():
         intro = '<p><strong>نسخهٔ آزمایشی طراحی — یادداشت نمونه، نوشتهٔ واقعی صاحب سایت نیست.</strong></p>' + intro
     social_icons = {'توییتر':'twitter', 'اینستاگرام':'instagram', 'تلگرام':'telegram'}
     socials = ''.join(f'<a href="{e(link["url"], quote=True)}">{icon(social_icons[link["title"]])}<span>{e(link["title"])}</span></a>' for link in data.get('socialLinks', []))
-    body = f'''<div class="ambient" aria-hidden="true"><span></span></div>
-  <main id="content" class="home">
+    body = f'''<main id="content" class="home">
     <header class="identity"><div><h1>{e(data['name'])}</h1><p class="english" lang="en" dir="ltr">{e(data['englishName'])}</p></div><span class="site-address" lang="en" dir="ltr">{e(urlsplit(BASE).netloc)}</span></header>
     {('<div class="intro">'+intro+'</div>') if intro else ''}
     <nav class="home-index" aria-label="بخش‌های سایت">

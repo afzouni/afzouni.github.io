@@ -111,19 +111,23 @@ bdi { unicode-bidi: isolate; }
   .skip { display: none; }
   section, .entry { break-inside: avoid; }
 }
-/* Slow, low-contrast paper-like dot field, isolated from reading pages. */
+/* A quiet circuit diagram moves along one coordinate axis at a time. */
 .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .ambient span { position: absolute; inset: -288px; background-image: url('./pattern.svg'); opacity: .22; animation: ambient-drift 120s linear infinite; }
 main { position: relative; z-index: 1; }
 .personal-footer { margin-top: 49px; padding-top: 22px; }
 .personal-footer p { display: flex; align-items: baseline; gap: 12px; margin: 0; color: var(--muted); font-size: 12px; letter-spacing: .25px; }
 .personal-footer abbr { text-decoration: none; color: var(--foreground); font-size: 14px; font-weight: 500; }
-@keyframes ambient-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(288px,288px,0); } }
+@keyframes ambient-drift {
+  0% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(288px,0,0); }
+  100% { transform: translate3d(288px,288px,0); }
+}
 @media (prefers-reduced-motion: reduce) { .ambient span { animation: none; } }
 @media (max-width: 600px) { .personal-footer { margin-top: 32px; padding-top: 10px; } }
 @media print { .ambient { display: none; } }
 .personal-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.handwritten-name { display: block; width: 132px; height: 132px; flex: 0 0 auto; background: var(--background) url('./handwritten-name-v3.png') center / contain no-repeat; }
+.handwritten-name { display: block; width: 132px; height: 132px; flex: 0 0 auto; background: var(--background) url('./handwritten-name-v3.webp') center / contain no-repeat; }
 @media (max-width: 600px) { .handwritten-name { width: 112px; height: 112px; } }
 .personal-footer { flex-direction: column; justify-content: flex-start; gap: 13px; }
 .personal-footer p { justify-content: center; }

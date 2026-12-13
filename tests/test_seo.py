@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -63,6 +65,26 @@ class SEOTests(unittest.TestCase):
         self.assertEqual(contact.canonical, 'https://afzouni.ir/contact/')
         self.assertTrue(any(schema['@type'] == 'ContactPage' for schema in contact.schemas))
         self.assertIn('https://afzouni.ir/contact/', (self.output/'sitemap.xml').read_text())
+
+    def test_external_links_and_ambient_pattern_across_pages(self):
+        class Anchors(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.items = []
+            def handle_starttag(self, tag, attrs):
+                if tag == 'a':
+                    self.items.append(dict(attrs))
+        for page in self.output.rglob('*.html'):
+            html = page.read_text()
+            self.assertEqual(html.count('class="ambient"'), 1, page)
+            anchors = Anchors()
+            anchors.feed(html)
+            for attrs in anchors.items:
+                url = urlsplit(attrs.get('href', ''))
+                if url.scheme in ('http', 'https') and url.hostname not in ('afzouni.ir', 'www.afzouni.ir'):
+                    self.assertEqual(attrs.get('target'), '_blank', (page, url.geturl()))
+                    self.assertTrue({'nofollow', 'noopener', 'noreferrer'} <= set(attrs.get('rel', '').split()), (page, url.geturl()))
+        self.assertIn('fill="currentColor"', (self.output/'index.html').read_text())
 
     def test_images_have_dimensions_and_loading_priority(self):
         page = self.page('writings/deploying-flask-in-production/index.html')
