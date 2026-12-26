@@ -52,7 +52,7 @@ class SEOTests(unittest.TestCase):
     def test_crawlable_archives_and_image_sitemap(self):
         archive = self.page('writings/index.html')
         collection = next(x for x in archive.schemas if x['@type'] == 'CollectionPage')
-        self.assertEqual(len(collection['mainEntity']['itemListElement']), 13)
+        self.assertEqual(len(collection['mainEntity']['itemListElement']), 14)
         locations = ET.parse(self.output/'sitemap.xml').findall('.//{http://www.google.com/schemas/sitemap-image/1.1}loc')
         self.assertEqual(len(locations), 55)
         for loc in locations:
